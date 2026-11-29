@@ -184,6 +184,7 @@ civic, or as the Incubators. Then check:
     then shows the Armstrong Jumpstrike decision on the capital.
 15. Friends: `event stella_tts_friends.2` (Asami), `.4` (Asaka), `.6` (Nadya), `.8` (Patricia),
     `.10` (Clarisse van Rossum), `.12` (Sayaka), `.14` (Simona).
+16. Homura's faction: `event stella_tts_homura.2` (the letter), `event stella_tts_homura.3` (contact).
 
 ## Installing locally
 

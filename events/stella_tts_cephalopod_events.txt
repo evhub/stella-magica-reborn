@@ -401,6 +401,7 @@ country_event = {
 			effect = {
 				set_owner = root
 				set_fleet_flag = stella_tts_ceph_raiders
+				set_fleet_flag = stella_tts_ceph_incursion
 				while = {
 					count = 2
 					create_ship = {
@@ -429,6 +430,14 @@ country_event = {
 			limit = { exists = event_target:tts_ceph_first_target }
 			event_target:tts_ceph_first_target = {
 				country_event = { id = stella_tts_ceph.13 }
+				# An ally of Divine-seeking may not let this happen (50%).
+				if = {
+					limit = { has_country_flag = stella_tts_homura_allied }
+					random_list = {
+						50 = { }
+						50 = { country_event = { id = stella_tts_homura.7 days = 30 } }
+					}
+				}
 			}
 		}
 	}

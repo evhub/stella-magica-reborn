@@ -331,7 +331,10 @@ country_event = {
 		has_valid_civic = civic_magical_legacy
 		exists = capital_scope
 		NOT = { has_country_flag = stella_tts_simona_joined }
-		has_country_flag = stella_tts_homura_evidence
+		OR = {
+			has_country_flag = stella_tts_homura_evidence
+			has_country_flag = stella_tts_homura_allied
+		}
 		any_owned_leader = { has_leader_flag = stella_tts_ryouko }
 	}
 

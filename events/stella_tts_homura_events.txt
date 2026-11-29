@@ -1,0 +1,173 @@
+# To the Stars content: Homura's hidden faction
+# Akemi Homura vanished from the MSY in 2440. In the fic she lived for years as Joanne Valentin,
+# director of the Prometheus Institute, and leads a hidden faction with cloaked ships and agents
+# such as Misa Virani and Simona del Mago. Here, an empire that has found her evidence (the hidden
+# war, stella_tts_hidden) or her recording (the TCF Conspiracy, stella_tts_tcf.11) can go looking
+# for her. Inspired by Hieronym's "To the Stars". The text is original. See docs/TTS_CONTENT.md.
+
+namespace = stella_tts_homura
+
+# Yearly roll: the Valentin letter surfaces.
+country_event = {
+	id = stella_tts_homura.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_valid_civic = civic_magical_legacy
+		exists = capital_scope
+		OR = {
+			has_country_flag = stella_tts_homura_evidence
+			has_country_flag = stella_tts_laplace_known
+		}
+		NOT = { has_country_flag = stella_tts_homura_letter }
+	}
+
+	immediate = {
+		random_list = {
+			90 = { }
+			10 = {
+				set_country_flag = stella_tts_homura_letter
+				country_event = { id = stella_tts_homura.2 }
+			}
+		}
+	}
+}
+
+# The Valentin letter.
+country_event = {
+	id = stella_tts_homura.2
+	title = stella_tts_homura.2.name
+	desc = stella_tts_homura.2.desc
+	picture = GFX_evt_friendly_infiltration
+	is_triggered_only = yes
+
+	# Find her.
+	option = {
+		name = stella_tts_homura.2.a
+		country_event = { id = stella_tts_homura.3 days = 720 random = 360 }
+		ai_chance = { factor = 2 }
+	}
+	# If she wanted to be found, she would have been.
+	option = {
+		name = stella_tts_homura.2.b
+		add_resource = { unity = 300 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Contact: someone we buried comes back with a message.
+country_event = {
+	id = stella_tts_homura.3
+	title = stella_tts_homura.3.name
+	desc = stella_tts_homura.3.desc
+	picture = GFX_evt_operative_chase
+	is_triggered_only = yes
+
+	# Accept her terms: no questions about where she is.
+	option = {
+		name = stella_tts_homura.3.a
+		set_country_flag = stella_tts_homura_allied
+		add_modifier = { modifier = stella_tts_homura_network days = -1 }
+		create_leader = {
+			class = commander
+			species = owner_main_species
+			name = "NAME_tts_misa"
+			gender = female
+			skill = 4
+			randomize_traits = no
+		}
+		last_created_leader = {
+			set_leader_flag = stella_tts_misa
+			set_leader_flag = stella_tts_magical_girl
+			set_immortal = yes	# magical girls do not age
+			add_trait = { trait = leader_trait_tts_many_bodies show_message = no }
+			add_trait = { trait = leader_trait_tts_taccomp show_message = no }
+		}
+		ai_chance = { factor = 2 }
+	}
+	# Tell her to come in person, or not at all.
+	option = {
+		name = stella_tts_homura.3.b
+		add_resource = { unity = 200 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Yearly roll during a Cephalopod campaign: her cloaked ships strike the raiding swarms.
+country_event = {
+	id = stella_tts_homura.5
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = stella_tts_homura_allied
+		has_global_flag = stella_tts_ceph_war
+		exists = event_target:tts_thinker_empire
+		NOT = { has_country_flag = stella_tts_homura_strike_recent }
+	}
+
+	immediate = {
+		random_list = {
+			80 = { }
+			20 = {
+				set_timed_country_flag = { flag = stella_tts_homura_strike_recent days = 1800 }
+				country_event = { id = stella_tts_homura.6 }
+			}
+		}
+	}
+}
+
+# Cloaked allies.
+country_event = {
+	id = stella_tts_homura.6
+	title = stella_tts_homura.6.name
+	desc = stella_tts_homura.6.desc
+	picture = GFX_evt_unknown_ships
+	is_triggered_only = yes
+
+	immediate = {
+		event_target:tts_thinker_empire = {
+			every_owned_fleet = {
+				limit = {
+					has_fleet_flag = stella_tts_ceph_raiders
+					NOT = { has_fleet_flag = stella_tts_ceph_incursion }
+				}
+				destroy_fleet = this
+			}
+			add_modifier = { modifier = stella_tts_ceph_ambushed days = 360 }
+		}
+	}
+
+	option = {
+		name = stella_tts_homura.6.a
+	}
+}
+
+# The Incursion (from stella_tts_ceph.13): she comes herself.
+country_event = {
+	id = stella_tts_homura.7
+	title = stella_tts_homura.7.name
+	desc = stella_tts_homura.7.desc
+	picture = GFX_evt_stella
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = stella_tts_homura_allied
+		exists = event_target:tts_thinker_empire
+	}
+
+	immediate = {
+		event_target:tts_thinker_empire = {
+			every_owned_fleet = {
+				limit = { has_fleet_flag = stella_tts_ceph_incursion }
+				destroy_fleet = this
+			}
+		}
+	}
+
+	option = {
+		name = stella_tts_homura.7.a
+		add_resource = { unity = 500 }
+	}
+}

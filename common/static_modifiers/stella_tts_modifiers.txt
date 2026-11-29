@@ -186,3 +186,17 @@ stella_tts_jumpstruck = {
 	ship_fire_rate_mult = -0.25
 	icon = "gfx/interface/icons/planet_modifiers/pm_unrest.dds"
 }
+
+# Allied with Divine-seeking's hidden network.
+stella_tts_homura_network = {
+	intel_decryption_add = 1
+	intel_encryption_add = 1
+	ship_evasion_add = 2
+	icon = "gfx/interface/icons/planet_modifiers/pm_consecrated_worlds.dds"
+}
+
+# Cephalopods: ambushed by ships nobody could see.
+stella_tts_ceph_ambushed = {
+	ship_fire_rate_mult = -0.15
+	icon = "gfx/interface/icons/planet_modifiers/pm_unrest.dds"
+}

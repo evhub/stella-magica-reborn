@@ -390,3 +390,23 @@ leader_trait_tts_yuma_medal = {
 	leader_class = { commander }
 	ai_weight = 100
 }
+
+# Many Bodies: a soul split across several bodies, a technique of Divine-seeking's people. When one
+# body falls, she simply wakes up in another (soul gem recovery is all but certain).
+leader_trait_tts_many_bodies = {
+	inline_script = {
+		script = trait/icon
+		CLASS = commander
+		ICON = "GFX_leader_trait_shroud_warped"
+		RARITY = paragon
+		COUNCIL = no
+		TIER = none
+	}
+	randomized = no
+	fleet_modifier = {
+		ship_evasion_add = 5
+		ship_fire_rate_mult = 0.05
+	}
+	leader_class = { commander }
+	ai_weight = 100
+}

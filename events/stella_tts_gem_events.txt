@@ -49,6 +49,7 @@ country_event = {
 						if = { limit = { from = { has_leader_flag = stella_tts_simona } } set_leader_flag = stella_tts_simona }
 						if = { limit = { from = { has_leader_flag = stella_tts_misa } } set_leader_flag = stella_tts_misa }
 						if = { limit = { from = { has_leader_flag = stella_tts_meiqing } } set_leader_flag = stella_tts_meiqing }
+						if = { limit = { from = { has_leader_flag = stella_tts_sacnite } } set_leader_flag = stella_tts_sacnite }
 						save_global_event_target_as = tts_recovered_girl
 					}
 				}

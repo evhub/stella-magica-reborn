@@ -57,3 +57,21 @@ special_project = {
 
 	on_fail = {}
 }
+
+# Task Force Rhamnusia raids the X-25 colony (event stella_tts_x25.2).
+special_project = {
+	key = "TTS_X25_RAID"
+	cost = 1500
+	tech_department = society_technology
+	timelimit = -1
+	picture = GFX_evt_ground_combat
+	icon = "gfx/interface/icons/situation_log/situation_log_tick.dds"
+
+	event_scope = country_event
+
+	on_success = {
+		owner = { country_event = { id = stella_tts_x25.3 } }
+	}
+
+	on_fail = {}
+}

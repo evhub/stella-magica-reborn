@@ -1,0 +1,123 @@
+# To the Stars content: the X-25 colony
+# An unregistered colony run by a cult leader, Grigori DeWitt, who tried to make magical girls of
+# his own: cloned girls in a bunker, failed contractees turned into implant-controlled guards, and a
+# captive soul mage, Sacnite Tafani. MagOps Task Force Rhamnusia raids it. Kyubey later says DeWitt
+# believed he had seen Akemi Homura alive. Inspired by Hieronym's "To the Stars". The text is
+# original. See docs/TTS_CONTENT.md.
+
+namespace = stella_tts_x25
+
+# Yearly roll (Magical Legacy, MagOps founded).
+country_event = {
+	id = stella_tts_x25.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_valid_civic = civic_magical_legacy
+		has_country_flag = stella_tts_magops_founded
+		years_passed >= 30
+		exists = capital_scope
+		NOT = { has_country_flag = stella_tts_x25_found }
+	}
+
+	immediate = {
+		random_list = {
+			95 = { }
+			5 = {
+				set_country_flag = stella_tts_x25_found
+				country_event = { id = stella_tts_x25.2 }
+			}
+		}
+	}
+}
+
+# Off the registry.
+country_event = {
+	id = stella_tts_x25.2
+	title = stella_tts_x25.2.name
+	desc = stella_tts_x25.2.desc
+	picture = GFX_evt_alien_city
+	is_triggered_only = yes
+
+	# Send Task Force Rhamnusia.
+	option = {
+		name = stella_tts_x25.2.a
+		enable_special_project = {
+			name = "TTS_X25_RAID"
+			location = capital_scope
+			owner = root
+		}
+		ai_chance = { factor = 3 }
+	}
+	# Leave it to Colonial Affairs.
+	option = {
+		name = stella_tts_x25.2.b
+		add_resource = { unity = -100 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# The bunker (special project TTS_X25_RAID complete).
+country_event = {
+	id = stella_tts_x25.3
+	title = stella_tts_x25.3.name
+	desc = {
+		trigger = { has_country_flag = stella_tts_x25_trap }
+		text = stella_tts_x25.3.desc.trap
+	}
+	desc = {
+		trigger = { NOT = { has_country_flag = stella_tts_x25_trap } }
+		text = stella_tts_x25.3.desc
+	}
+	picture = GFX_evt_clones
+	is_triggered_only = yes
+
+	immediate = {
+		random_list = {
+			70 = { }
+			30 = {
+				set_country_flag = stella_tts_x25_trap
+				add_resource = { grief_cube = -50 }
+			}
+		}
+	}
+
+	# Bring them all home, Sacnite first.
+	option = {
+		name = stella_tts_x25.3.a
+		add_resource = { unity = 400 }
+		create_leader = {
+			class = scientist
+			species = owner_main_species
+			name = "NAME_tts_sacnite"
+			gender = female
+			skill = 2
+			randomize_traits = no
+		}
+		last_created_leader = {
+			set_leader_flag = stella_tts_sacnite
+			set_leader_flag = stella_tts_magical_girl
+			set_immortal = yes	# magical girls do not age
+			add_trait = { trait = leader_trait_tts_soul_mage show_message = no }
+		}
+		country_event = { id = stella_tts_x25.4 days = 60 }
+	}
+}
+
+# Kyubey's remark.
+country_event = {
+	id = stella_tts_x25.4
+	title = stella_tts_x25.4.name
+	desc = stella_tts_x25.4.desc
+	picture = GFX_evt_stella
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = stella_tts_homura_rumour
+	}
+
+	option = {
+		name = stella_tts_x25.4.a
+	}
+}

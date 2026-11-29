@@ -19,6 +19,7 @@ country_event = {
 		OR = {
 			has_country_flag = stella_tts_homura_evidence
 			has_country_flag = stella_tts_laplace_known
+			has_country_flag = stella_tts_homura_rumour
 		}
 		NOT = { has_country_flag = stella_tts_homura_letter }
 	}

@@ -187,6 +187,7 @@ civic, or as the Incubators. Then check:
 16. Homura's faction: `event stella_tts_homura.2` (the letter), `event stella_tts_homura.3` (contact).
 17. Bodies and families: `event stella_tts_eden.11` (the Matriarchies); Reformat fires on its own
     (needs MSY Divisions and a magical girl commander).
+18. X-25: `event stella_tts_x25.2` (the colony; then finish the Task Force Rhamnusia project).
 
 ## Installing locally
 

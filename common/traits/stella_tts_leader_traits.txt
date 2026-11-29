@@ -472,3 +472,22 @@ leader_trait_tts_terrain_mage = {
 	leader_class = { commander }
 	ai_weight = 100
 }
+
+# Soul Mage: senses soul gems, and the souls inside them. The X-25 cult wanted her for that.
+leader_trait_tts_soul_mage = {
+	inline_script = {
+		script = trait/icon
+		CLASS = scientist
+		ICON = "GFX_leader_trait_psionic_communion"
+		RARITY = paragon
+		COUNCIL = no
+		TIER = none
+	}
+	randomized = no
+	modifier = {
+		ship_anomaly_generation_chance_mult = 0.10
+		science_ship_survey_speed = 0.10
+	}
+	leader_class = { scientist }
+	ai_weight = 100
+}

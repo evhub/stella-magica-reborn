@@ -36,13 +36,16 @@ the content makes its own choices. Every TtS object uses the `tts_` prefix (even
 | 21. Friends and allies | seven more legendary magical girls (Magical Legacy empires; ageless, soul gems recoverable): Nakihara Asami (Gravity Mage; Ryouko serving; her wells raise the Armstrong Jumpstrike's direct-hit chance), Shirou Asaka (Barrier Mage; during or after the Cephalopod War), Nadya Antipova (Telekinetic; during a campaign), Patricia von Rohr (Drone Summoner scientist; Version Two TacComps), Clarisse van Rossum (MSY Historian councilor; Church recognised), Shizuki Sayaka (MSY Finance councilor; MSY Divisions) and Simona del Mago (Mind Reader; Homura's evidence and Ryouko serving). Medals: the Akemi Homura Medal (Ryouko's mothership strike, or a jumpstrike that destroys the mothership) and the Chitose Yuma Medal (a commander, when a campaign is defeated) | static checks |
 | 22. Homura's hidden faction | an empire with Divine-seeking's evidence or the TCF recording finds the Valentin letter: Joanne Valentin, the vanished Prometheus director, was Akemi Homura. Look for her, and a year or two later Misa Virani (thought dead) brings her terms: stop looking, and gain Divine-seeking's Network (intel, evasion) and Misa as a commander with Many Bodies (soul split across bodies: soul gem recovery all but certain). Allied empires: during campaigns her cloaked ships can wipe out the raiding swarms (20%/year, 5-year cooldown); when an Incursion arrives, 50% chance she destroys it herself with her bow. Simona can also join through the network | static checks |
 | 23. Bodies, minds and families | techs Project Eden (clinical immortality: leader lifespan +30, happiness; favoured by Governance) and Clone Bodies (Magical Legacy; soul gem recovery x1.5). The MHD offers a struggling magical girl commander Reformat (Reformatted trait) or minders and time (300 unity; Remembers Everything trait). Every decade or so the Kuroi, Shizuki and Zhou Matriarchies court the government: back one for 10 years (army and intel / energy and trade / building speed and minerals) or none (unity); the first time the Zhou are backed, Zhou Meiqing (Terrain Mage) joins | static checks |
+| 24. The X-25 colony | Magical Legacy empires with MagOps (from year 30) find an unregistered cult colony run by Grigori DeWitt, where would-be magical girls have been disappearing. The special project Task Force Rhamnusia raids it: a bunker of cloned girls and implant-controlled guards (30% chance of a stealthed nuclear trap that costs grief cubes); rescuing the captive soul mage Sacnite Tafani gives a scientist leader (Soul Mage). Kyubey then mentions DeWitt believed he saw Homura alive, which opens the way to Homura's faction (wave 22). Also: The Unified Earth's description now mentions the Emergency Defense Committee and Projects Janus, Eden and Icarus | static checks |
 
 Every wave passed `tools/validate.py` and `tools/test_validator.py` before it was committed.
 
 ## Ideas for later waves
 
 - A MagOps tradition tree or ascension perk. Needs icon art.
+- A Blink Cannon weapon component (needs a reusable weapon entity).
 - More Cephalopod War events: refugees.
+- The Aurora massacre as the opening of the first campaign.
 
 ## Testing
 

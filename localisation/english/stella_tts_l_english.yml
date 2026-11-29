@@ -157,7 +157,7 @@
  TTS_SOUL_GEM_RESONATOR_DESC:0 "A cube-fed crystal lattice that echoes a magical girl's barrier magic across the hull. Nobody fully understands why it works. The MSY prefers not to discuss where the cubes go."
  # --- Origin ---
  origin_tts_unified_earth:0 "The Unified Earth"
- origin_tts_unified_earth_desc:0 "Our homeworld's last great war ended not in conquest but in a promise: one government for everyone, advised by the intelligences we built and answerable to all of us. The scars of that war are remembered, and so is what it took to end it."
+ origin_tts_unified_earth_desc:0 "Our homeworld's last great war ended not in conquest but in a promise: one government for everyone, advised by the intelligences we built and answerable to all of us. The scars of that war are remembered, and so is what it took to end it. The Emergency Defense Committee that won it went on to build the projects that made us what we are: Janus, which opened the way to the stars; Eden, which ended ageing; and Icarus, which caught the light of the sun."
  origin_tooltip_tts_unified_earth_effects:0 "Start with §YCortical Implants§! researched. Includes §YGovernance§!: the same effects as the Governance civic, without using a civic slot."
 
  # --- Prescripted empire ---
@@ -569,3 +569,20 @@
  stella_tts_matriarchy_shizuki_desc:0 "The Shizuki family, money and industry, has the government's ear."
  stella_tts_matriarchy_zhou:0 "The Zhou Matriarchy"
  stella_tts_matriarchy_zhou_desc:0 "The Zhou family, builders and colonists, has the government's ear."
+ # Wave 24: the X-25 colony
+ NAME_tts_sacnite:0 "Sacnite Tafani"
+ stella_tts_x25.2.name:0 "Off the Registry"
+ stella_tts_x25.2.desc:0 "A survey drone has found a colony that does not exist. It has no registration, no Governance representative and no name, only the catalogue number of its world: X-25. Intercepted traffic says it is run by a man called Grigori DeWitt, and that its people worship him.\n\nThe MSY has a more specific worry. Several girls from nearby systems who were about to contract have gone missing in the last few years. Some of the traffic mentions them by name."
+ stella_tts_x25.2.a:0 "Send Task Force Rhamnusia."
+ stella_tts_x25.2.b:0 "It is a matter for Colonial Affairs."
+ stella_tts_x25.3.name:0 "The Bunker"
+ stella_tts_x25.3.desc:0 "Task Force Rhamnusia found what DeWitt was hiding under X-25: a bunker full of cloned girls, grown to be the right age to contract. The ones whose contracts failed had been fitted with implants and turned into his guards. They did not stop fighting until the implants were cut.\n\nIn the deepest room, kept alive and kept quiet, was a real magical girl: Sacnite Tafani, a soul mage DeWitt had been using to find girls with potential. She is free now, and so are the others."
+ stella_tts_x25.3.desc.trap:0 "Task Force Rhamnusia found what DeWitt was hiding under X-25: a bunker full of cloned girls, grown to be the right age to contract, and guards made of the ones whose contracts failed. It also found his last trap: a stealthed nuclear device under the bunker floor. The girls of the task force contained most of the blast. It cost them dearly in grief cubes.\n\nIn the deepest room was a real magical girl: Sacnite Tafani, a soul mage DeWitt had been using to find girls with potential. She is free now, and so are the others."
+ stella_tts_x25.3.a:0 "Bring them all home."
+ stella_tts_x25.4.name:0 "Something Kyubey Said"
+ stella_tts_x25.4.desc:0 "A week after the raid, an Incubator turned up in the task force's quarters, as they do. Asked about DeWitt, it said that he had been a very determined man, and that he had believed he once saw Akemi Homura alive, on a world called Optatum.\n\nAsked whether that was true, it tilted its head and said it could not possibly comment."
+ stella_tts_x25.4.a:0 "Someone should look into that."
+ TTS_X25_RAID:0 "Task Force Rhamnusia"
+ TTS_X25_RAID_DESC:0 "Plan and carry out a MagOps raid on the unregistered X-25 colony."
+ leader_trait_tts_soul_mage:0 "Soul Mage"
+ leader_trait_tts_soul_mage_desc:0 "Senses soul gems, and the souls inside them."

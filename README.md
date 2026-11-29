@@ -185,6 +185,8 @@ civic, or as the Incubators. Then check:
 15. Friends: `event stella_tts_friends.2` (Asami), `.4` (Asaka), `.6` (Nadya), `.8` (Patricia),
     `.10` (Clarisse van Rossum), `.12` (Sayaka), `.14` (Simona).
 16. Homura's faction: `event stella_tts_homura.2` (the letter), `event stella_tts_homura.3` (contact).
+17. Bodies and families: `event stella_tts_eden.11` (the Matriarchies); Reformat fires on its own
+    (needs MSY Divisions and a magical girl commander).
 
 ## Installing locally
 

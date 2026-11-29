@@ -47,6 +47,8 @@ on_yearly_pulse_country = {
 		stella_tts_tcf.1
 		stella_tts_homura.1
 		stella_tts_homura.5
+		stella_tts_eden.1
+		stella_tts_eden.10
 		stella_tts_friends.1
 		stella_tts_friends.3
 		stella_tts_friends.5

@@ -24,6 +24,8 @@ country_event = {
 			70 = {
 				# Soul Gem Medicine (ascension perk): recovery becomes far more likely.
 				modifier = { factor = 3 has_country_flag = stella_tts_soul_gem_medicine }
+				# Clone Bodies: a body is always waiting.
+				modifier = { factor = 1.5 has_technology = tech_tts_clone_bodies }
 				# Many Bodies (Misa Virani): her soul is spread across several bodies.
 				modifier = { factor = 100 from = { has_trait = leader_trait_tts_many_bodies } }
 				from = { set_leader_flag = leader_death_events_blocked }
@@ -46,6 +48,7 @@ country_event = {
 						if = { limit = { from = { has_leader_flag = stella_tts_sayaka } } set_leader_flag = stella_tts_sayaka }
 						if = { limit = { from = { has_leader_flag = stella_tts_simona } } set_leader_flag = stella_tts_simona }
 						if = { limit = { from = { has_leader_flag = stella_tts_misa } } set_leader_flag = stella_tts_misa }
+						if = { limit = { from = { has_leader_flag = stella_tts_meiqing } } set_leader_flag = stella_tts_meiqing }
 						save_global_event_target_as = tts_recovered_girl
 					}
 				}

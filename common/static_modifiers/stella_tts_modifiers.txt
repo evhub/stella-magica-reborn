@@ -200,3 +200,24 @@ stella_tts_ceph_ambushed = {
 	ship_fire_rate_mult = -0.15
 	icon = "gfx/interface/icons/planet_modifiers/pm_unrest.dds"
 }
+
+# The Kuroi Matriarchy has the government's ear: soldiers and spies.
+stella_tts_matriarchy_kuroi = {
+	army_damage_mult = 0.10
+	intel_encryption_add = 1
+	icon = "gfx/interface/icons/planet_modifiers/pm_consecrated_worlds.dds"
+}
+
+# The Shizuki Matriarchy has the government's ear: money and industry.
+stella_tts_matriarchy_shizuki = {
+	country_energy_produces_mult = 0.05
+	country_trade_produces_mult = 0.10
+	icon = "gfx/interface/icons/planet_modifiers/pm_consecrated_worlds.dds"
+}
+
+# The Zhou Matriarchy has the government's ear: builders and colonists.
+stella_tts_matriarchy_zhou = {
+	planet_building_build_speed_mult = 0.15
+	country_minerals_produces_mult = 0.05
+	icon = "gfx/interface/icons/planet_modifiers/pm_consecrated_worlds.dds"
+}

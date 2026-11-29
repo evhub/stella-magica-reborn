@@ -1,0 +1,159 @@
+# To the Stars content: bodies, minds and families
+# Project Eden gave humanity clinical immortality; the MSY keeps clone bodies ready for girls whose
+# bodies are lost. Its Mental Health Division (MHD) offers Reformat, the erasure of a trauma from
+# one's own mind, as Mami, Asaka and others chose. And within the MSY the great Matriarchies (the
+# Kuroi, Shizuki and Zhou families founded by magical girls) compete for influence.
+# Inspired by Hieronym's "To the Stars". The text is original. See docs/TTS_CONTENT.md.
+
+namespace = stella_tts_eden
+
+# Yearly roll (MSY Divisions researched): a magical girl veteran is struggling. The MHD offers Reformat.
+country_event = {
+	id = stella_tts_eden.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_technology = tech_tts_msy_divisions
+		NOT = { has_country_flag = stella_tts_mhd_recent }
+		any_owned_leader = {
+			has_leader_flag = stella_tts_magical_girl
+			leader_class = commander
+			NOR = {
+				has_trait = leader_trait_tts_reformatted
+				has_trait = leader_trait_tts_remembers
+			}
+		}
+	}
+
+	immediate = {
+		random_list = {
+			92 = { }
+			8 = {
+				set_timed_country_flag = { flag = stella_tts_mhd_recent days = 3600 }
+				random_owned_leader = {
+					limit = {
+						has_leader_flag = stella_tts_magical_girl
+						leader_class = commander
+						NOR = {
+							has_trait = leader_trait_tts_reformatted
+							has_trait = leader_trait_tts_remembers
+						}
+					}
+					save_event_target_as = tts_mhd_girl
+				}
+				country_event = { id = stella_tts_eden.2 }
+			}
+		}
+	}
+}
+
+# Reformat.
+country_event = {
+	id = stella_tts_eden.2
+	title = stella_tts_eden.2.name
+	desc = stella_tts_eden.2.desc
+	picture = GFX_evt_clones
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:tts_mhd_girl }
+
+	# Reformat: the memory goes, and the weight with it.
+	option = {
+		name = stella_tts_eden.2.a
+		event_target:tts_mhd_girl = {
+			add_trait = { trait = leader_trait_tts_reformatted show_message = no }
+		}
+		ai_chance = { factor = 1 }
+	}
+	# MHD minders and time: she keeps everything, and learns to carry it.
+	option = {
+		name = stella_tts_eden.2.b
+		trigger = { has_resource = { type = unity amount >= 300 } }
+		add_resource = { unity = -300 }
+		event_target:tts_mhd_girl = {
+			add_trait = { trait = leader_trait_tts_remembers show_message = no }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Yearly roll (MSY Divisions researched): the Matriarchies court the government, every decade or so.
+country_event = {
+	id = stella_tts_eden.10
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_valid_civic = civic_magical_legacy
+		has_technology = tech_tts_msy_divisions
+		NOR = {
+			has_modifier = stella_tts_matriarchy_kuroi
+			has_modifier = stella_tts_matriarchy_shizuki
+			has_modifier = stella_tts_matriarchy_zhou
+			has_country_flag = stella_tts_matriarchy_recent
+		}
+	}
+
+	immediate = {
+		random_list = {
+			85 = { }
+			15 = {
+				set_timed_country_flag = { flag = stella_tts_matriarchy_recent days = 1800 }
+				country_event = { id = stella_tts_eden.11 }
+			}
+		}
+	}
+}
+
+# The Matriarchies.
+country_event = {
+	id = stella_tts_eden.11
+	title = stella_tts_eden.11.name
+	desc = stella_tts_eden.11.desc
+	picture = GFX_evt_board_meeting
+	is_triggered_only = yes
+
+	# The Kuroi: soldiers and spies, Kuroi Kana's family.
+	option = {
+		name = stella_tts_eden.11.a
+		add_modifier = { modifier = stella_tts_matriarchy_kuroi days = 3600 }
+		ai_chance = { factor = 1 modifier = { factor = 2 is_at_war = yes } }
+	}
+	# The Shizuki: money and industry, Shizuki Sayaka's family.
+	option = {
+		name = stella_tts_eden.11.b
+		add_modifier = { modifier = stella_tts_matriarchy_shizuki days = 3600 }
+		ai_chance = { factor = 1 }
+	}
+	# The Zhou: builders and colonists. Their daughter Meiqing moves mountains.
+	option = {
+		name = stella_tts_eden.11.c
+		add_modifier = { modifier = stella_tts_matriarchy_zhou days = 3600 }
+		if = {
+			limit = { NOT = { has_country_flag = stella_tts_meiqing_joined } }
+			set_country_flag = stella_tts_meiqing_joined
+			create_leader = {
+				class = commander
+				species = owner_main_species
+				name = "NAME_tts_meiqing"
+				gender = female
+				skill = 3
+				randomize_traits = no
+			}
+			last_created_leader = {
+				set_leader_flag = stella_tts_meiqing
+				set_leader_flag = stella_tts_magical_girl
+				set_immortal = yes	# magical girls do not age
+				add_trait = { trait = leader_trait_tts_terrain_mage show_message = no }
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+	# None of them. The government answers to Governance, not to families.
+	option = {
+		name = stella_tts_eden.11.d
+		add_resource = { unity = 250 }
+		ai_chance = { factor = 0.5 }
+	}
+}

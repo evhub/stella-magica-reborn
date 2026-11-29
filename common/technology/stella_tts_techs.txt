@@ -252,3 +252,56 @@ tech_tts_project_armstrong = {
 		weight = 2
 	}
 }
+
+# Project Eden: clinical immortality. Nobody needs to grow old any more.
+tech_tts_project_eden = {
+	area = society
+	category = { biology }
+	tier = 3
+	cost = @tier3cost2
+	weight = @tier3weight2
+	icon = "tech_gene_expressions"
+
+	prerequisites = { "tech_tts_cortical_implants" "tech_gene_tailoring" }
+
+	modifier = {
+		leader_lifespan_add = 30
+		pop_happiness = 0.03
+	}
+
+	weight_modifier = {
+		modifier = {
+			factor = 1.5
+			tts_has_governance = yes
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+	}
+}
+
+# Clone Bodies: a body kept ready for every magical girl. If her soul gem is recovered, she wakes up
+# in it. Soul gems of fallen magical girl leaders are recovered more often.
+tech_tts_clone_bodies = {
+	area = society
+	category = { biology }
+	tier = 4
+	cost = @tier4cost1
+	weight = @tier4weight1
+	icon = "tech_cloning"
+
+	prerequisites = { "tech_tts_project_eden" "tech_cloning" }
+
+	potential = {
+		has_valid_civic = civic_magical_legacy
+	}
+
+	modifier = {
+		army_health = 0.10
+	}
+
+	ai_weight = {
+		weight = 1
+	}
+}

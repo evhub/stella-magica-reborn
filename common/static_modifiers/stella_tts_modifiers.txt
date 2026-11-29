@@ -173,3 +173,16 @@ stella_tts_goddess_guidance = {
 	country_unity_produces_mult = 0.10
 	icon = "gfx/interface/icons/planet_modifiers/pm_consecrated_worlds.dds"
 }
+
+# Cephalopods: a spacetime harvester at a pulsar powers their blink drives.
+stella_tts_blink_mining = {
+	ship_speed_mult = 0.15
+	ship_evasion_add = 5
+	icon = "gfx/interface/icons/planet_modifiers/pm_obelisk_curse.dds"
+}
+
+# Cephalopods: hit by an Armstrong jumpstrike.
+stella_tts_jumpstruck = {
+	ship_fire_rate_mult = -0.25
+	icon = "gfx/interface/icons/planet_modifiers/pm_unrest.dds"
+}

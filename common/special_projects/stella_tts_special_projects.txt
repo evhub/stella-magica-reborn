@@ -35,3 +35,25 @@ special_project = {
 
 	on_fail = {}
 }
+
+# Strike the Cephalopod spacetime harvester at a pulsar (event stella_tts_ceph.60).
+special_project = {
+	key = "TTS_PULSAR_STRIKE"
+	cost = 0
+	days_to_research = 90
+	tech_department = engineering_technology
+	timelimit = -1
+	picture = GFX_evt_unknown_ships
+
+	event_scope = ship_event
+
+	requirements = {
+		shipclass_military = 1
+	}
+
+	on_success = {
+		owner = { country_event = { id = stella_tts_ceph.61 } }
+	}
+
+	on_fail = {}
+}

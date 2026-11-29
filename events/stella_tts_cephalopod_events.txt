@@ -170,6 +170,39 @@ country_event = {
 			}
 			set_variable = { which = stella_tts_ceph_cycles value = 0 }
 			country_event = { id = stella_tts_ceph.10 days = 720 }
+			# A spacetime harvester at a pulsar powers their blink drives for the campaign.
+			# Prefer one within reach of the target; otherwise any unclaimed pulsar.
+			random_system = {
+				limit = {
+					is_star_class = sc_pulsar
+					NOT = { exists = owner }
+					distance = {
+						source = event_target:tts_ceph_first_target.capital_scope.solar_system
+						use_bypasses = no
+						max_jumps = 20
+					}
+				}
+				save_global_event_target_as = tts_ceph_mine_system
+			}
+			if = {
+				limit = { NOT = { exists = event_target:tts_ceph_mine_system } }
+				random_system = {
+					limit = {
+						is_star_class = sc_pulsar
+						NOT = { exists = owner }
+					}
+					save_global_event_target_as = tts_ceph_mine_system
+				}
+			}
+			if = {
+				limit = { exists = event_target:tts_ceph_mine_system }
+				set_global_flag = stella_tts_ceph_mine_active
+				event_target:tts_ceph_mine_system = { set_star_flag = stella_tts_ceph_mine }
+				add_modifier = { modifier = stella_tts_blink_mining days = -1 }
+				event_target:tts_ceph_first_target = {
+					country_event = { id = stella_tts_ceph.60 days = 90 }
+				}
+			}
 			event_target:tts_ceph_first_target = {
 				country_event = { id = stella_tts_ceph.3 days = 10 }
 			}
@@ -206,6 +239,7 @@ country_event = {
 		if = {
 			limit = { has_global_flag = stella_tts_ceph_disabled }
 			remove_global_flag = stella_tts_ceph_war
+			tts_ceph_remove_mine = yes
 		}
 		else_if = {
 			limit = { any_owned_fleet = { has_fleet_flag = stella_tts_ceph_mothership } }
@@ -229,6 +263,7 @@ country_event = {
 		else = {
 			# The mothership is gone: this campaign is over.
 			remove_global_flag = stella_tts_ceph_war
+			tts_ceph_remove_mine = yes
 			set_global_flag = stella_tts_ceph_won
 			set_timed_global_flag = { flag = stella_tts_ceph_cooldown days = 7200 }
 			if = {
@@ -258,7 +293,22 @@ country_event = {
 				set_owner = root
 				set_fleet_flag = stella_tts_ceph_raiders
 				while = {
-					count = 4
+					count = 3
+					create_ship = {
+						name = random
+						design = "NAME_tts_Ceph_Skirmisher"
+						graphical_culture = "molluscoid_01"
+					}
+				}
+				# Blink interdictors (tech_tts_blink_interdiction) catch part of every swarm.
+				if = {
+					limit = {
+						NOT = {
+							event_target:tts_ceph_first_target = {
+								has_technology = tech_tts_blink_interdiction
+							}
+						}
+					}
 					create_ship = {
 						name = random
 						design = "NAME_tts_Ceph_Skirmisher"
@@ -438,5 +488,113 @@ country_event = {
 			limit = { NOT = { has_technology = tech_shields_3 } }
 			add_research_option = tech_shields_3
 		}
+	}
+}
+
+# The harvester found (target empire, 90 days into a campaign).
+country_event = {
+	id = stella_tts_ceph.60
+	title = stella_tts_ceph.60.name
+	desc = stella_tts_ceph.60.desc
+	picture = GFX_evt_unknown_ships
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = stella_tts_ceph_mine_active
+		exists = event_target:tts_ceph_mine_system
+	}
+
+	option = {
+		name = stella_tts_ceph.60.a
+		enable_special_project = {
+			name = "TTS_PULSAR_STRIKE"
+			location = event_target:tts_ceph_mine_system.star
+			owner = root
+		}
+	}
+}
+
+# The Dying Light: the harvester destroyed (special project TTS_PULSAR_STRIKE).
+country_event = {
+	id = stella_tts_ceph.61
+	title = stella_tts_ceph.61.name
+	desc = stella_tts_ceph.61.desc
+	picture = GFX_evt_debris
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = stella_tts_blink_samples
+		tts_ceph_remove_mine = yes
+	}
+
+	# Gather what is left of their blink machinery.
+	option = {
+		name = stella_tts_ceph.61.a
+		give_technology = { tech = tech_tts_blink_theory }
+	}
+}
+
+# Armstrong jumpstrike (decision_tts_armstrong_jumpstrike): a strike team through a long-range
+# wormhole, straight at the mothership.
+country_event = {
+	id = stella_tts_ceph.62
+	title = stella_tts_ceph.62.name
+	desc = {
+		trigger = { has_country_flag = stella_tts_jumpstrike_kill }
+		text = stella_tts_ceph.62.desc.kill
+	}
+	desc = {
+		trigger = { has_country_flag = stella_tts_jumpstrike_hit }
+		text = stella_tts_ceph.62.desc.hit
+	}
+	desc = {
+		trigger = {
+			NOR = {
+				has_country_flag = stella_tts_jumpstrike_kill
+				has_country_flag = stella_tts_jumpstrike_hit
+			}
+		}
+		text = stella_tts_ceph.62.desc.miss
+	}
+	picture = GFX_evt_wormhole
+	is_triggered_only = yes
+
+	immediate = {
+		random_list = {
+			25 = {
+				# A teleporter on the strike team makes a direct hit far more likely.
+				modifier = {
+					factor = 2
+					any_owned_leader = { has_leader_flag = stella_tts_ryouko }
+				}
+				set_country_flag = stella_tts_jumpstrike_kill
+				event_target:tts_thinker_empire = {
+					every_owned_fleet = {
+						limit = { has_fleet_flag = stella_tts_ceph_mothership }
+						destroy_fleet = this
+					}
+				}
+			}
+			50 = {
+				set_country_flag = stella_tts_jumpstrike_hit
+				event_target:tts_thinker_empire = {
+					add_modifier = { modifier = stella_tts_jumpstruck days = 720 }
+					every_owned_fleet = {
+						limit = { has_fleet_flag = stella_tts_ceph_raiders }
+						destroy_fleet = this
+					}
+				}
+			}
+			25 = { }
+		}
+	}
+
+	option = {
+		name = stella_tts_ceph.62.a
+	}
+
+	after = {
+		remove_country_flag = stella_tts_jumpstrike_kill
+		remove_country_flag = stella_tts_jumpstrike_hit
 	}
 }

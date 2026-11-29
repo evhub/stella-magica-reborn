@@ -187,3 +187,68 @@ tech_tts_taccomp_v2 = {
 		weight = 2
 	}
 }
+
+# Blink Theory: how the Cephalopods jump without hyperlanes, learned from their harvesters or
+# their wrecks.
+tech_tts_blink_theory = {
+	area = physics
+	category = { particles }
+	tier = 4
+	cost = @tier4cost1
+	weight = @tier4weight1
+	icon = "tech_jump_drive_1"
+	is_rare = yes
+
+	potential = {
+		OR = {
+			has_country_flag = stella_tts_blink_samples
+			has_technology = tech_tts_cephalopod_analysis
+		}
+	}
+
+	modifier = {
+		ship_evasion_add = 3
+	}
+
+	ai_weight = {
+		weight = 2
+	}
+}
+
+# Blink Interdiction: fields that pull blinking ships out of their jumps. Every Cephalopod raiding
+# swarm sent against us arrives one ship short.
+tech_tts_blink_interdiction = {
+	area = engineering
+	category = { voidcraft }
+	tier = 4
+	cost = @tier4cost1
+	weight = @tier4weight1
+	icon = "tech_starbase_4"
+
+	prerequisites = { "tech_tts_blink_theory" }
+
+	modifier = {
+		starbase_defense_platform_capacity_add = 1
+	}
+
+	ai_weight = {
+		weight = 2
+	}
+}
+
+# Project Armstrong: long-range wormholes, stable long enough to send a strike team through.
+# Unlocks the Armstrong Jumpstrike decision.
+tech_tts_project_armstrong = {
+	area = physics
+	category = { particles }
+	tier = 4
+	cost = @tier4cost2
+	weight = @tier4weight2
+	icon = "tech_wormhole_stabilization"
+
+	prerequisites = { "tech_tts_blink_theory" "tech_wormhole_stabilization" }
+
+	ai_weight = {
+		weight = 2
+	}
+}

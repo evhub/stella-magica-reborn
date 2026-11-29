@@ -179,6 +179,9 @@ civic, or as the Incubators. Then check:
 12. Grief Cube Crisis: run a grief cube deficit; the situation should start on its own.
 13. TCF Conspiracy (Governance empires): `event stella_tts_tcf.2` starts the situation; pick an
     approach and watch for the stage events and the Rogue Planet special project at the end.
+14. Blink and Armstrong: during a Cephalopod campaign, a pulsar harvester event follows ~90 days
+    after launch (needs an unclaimed pulsar). `research_technology tech_tts_project_armstrong`
+    then shows the Armstrong Jumpstrike decision on the capital.
 
 ## Installing locally
 

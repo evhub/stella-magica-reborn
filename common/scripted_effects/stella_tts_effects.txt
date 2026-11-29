@@ -1,0 +1,16 @@
+# To the Stars content: shared effects. Inspired by Hieronym's "To the Stars".
+
+# Tear down the Cephalopod spacetime harvester (pulsar mine): the campaign ended, the Consensus
+# recalled the task force, or it was destroyed (stella_tts_ceph.61).
+tts_ceph_remove_mine = {
+	remove_global_flag = stella_tts_ceph_mine_active
+	if = {
+		limit = { exists = event_target:tts_ceph_mine_system }
+		event_target:tts_ceph_mine_system = { remove_star_flag = stella_tts_ceph_mine }
+	}
+	clear_global_event_target = tts_ceph_mine_system
+	if = {
+		limit = { exists = event_target:tts_thinker_empire }
+		event_target:tts_thinker_empire = { remove_modifier = stella_tts_blink_mining }
+	}
+}

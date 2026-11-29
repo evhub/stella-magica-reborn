@@ -245,6 +245,7 @@ country_event = {
 				}
 			}
 			remove_global_flag = stella_tts_ceph_war
+			tts_ceph_remove_mine = yes
 			# It stands down: its wars end (a purifier has no allies, so it is alone on its
 			# side), and it gives us a truce.
 			every_war = {

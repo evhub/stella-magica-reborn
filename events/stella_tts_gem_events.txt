@@ -36,6 +36,13 @@ country_event = {
 						if = { limit = { from = { has_leader_flag = stella_tts_yuma } } set_leader_flag = stella_tts_yuma }
 						if = { limit = { from = { has_leader_flag = stella_tts_kana } } set_leader_flag = stella_tts_kana }
 						if = { limit = { from = { has_leader_flag = stella_tts_kyouko } } set_leader_flag = stella_tts_kyouko }
+						if = { limit = { from = { has_leader_flag = stella_tts_asami } } set_leader_flag = stella_tts_asami }
+						if = { limit = { from = { has_leader_flag = stella_tts_asaka } } set_leader_flag = stella_tts_asaka }
+						if = { limit = { from = { has_leader_flag = stella_tts_nadya } } set_leader_flag = stella_tts_nadya }
+						if = { limit = { from = { has_leader_flag = stella_tts_patricia } } set_leader_flag = stella_tts_patricia }
+						if = { limit = { from = { has_leader_flag = stella_tts_clarisse_vr } } set_leader_flag = stella_tts_clarisse_vr }
+						if = { limit = { from = { has_leader_flag = stella_tts_sayaka } } set_leader_flag = stella_tts_sayaka }
+						if = { limit = { from = { has_leader_flag = stella_tts_simona } } set_leader_flag = stella_tts_simona }
 						save_global_event_target_as = tts_recovered_girl
 					}
 				}

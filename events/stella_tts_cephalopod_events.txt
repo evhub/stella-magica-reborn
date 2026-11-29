@@ -344,6 +344,18 @@ country_event = {
 
 	option = {
 		name = stella_tts_ceph.20.a
+		# The Chitose Yuma Medal, for the commander who held the line.
+		random_owned_leader = {
+			limit = {
+				leader_class = commander
+				NOT = { has_trait = leader_trait_tts_yuma_medal }
+			}
+			weights = {
+				base = 1
+				modifier = { factor = 3 has_leader_flag = stella_tts_magical_girl }
+			}
+			add_trait = { trait = leader_trait_tts_yuma_medal show_message = no }
+		}
 		if = {
 			limit = { NOT = { has_country_flag = stella_tts_ceph_wreck_studied } }
 			enable_special_project = {
@@ -567,6 +579,11 @@ country_event = {
 					factor = 2
 					any_owned_leader = { has_leader_flag = stella_tts_ryouko }
 				}
+				# A gravity mage holds the wormhole open.
+				modifier = {
+					factor = 1.5
+					any_owned_leader = { has_leader_flag = stella_tts_asami }
+				}
 				set_country_flag = stella_tts_jumpstrike_kill
 				event_target:tts_thinker_empire = {
 					every_owned_fleet = {
@@ -591,6 +608,21 @@ country_event = {
 
 	option = {
 		name = stella_tts_ceph.62.a
+		# The Akemi Homura Medal, for the strike that turned the campaign.
+		if = {
+			limit = { has_country_flag = stella_tts_jumpstrike_kill }
+			random_owned_leader = {
+				limit = {
+					leader_class = commander
+					NOT = { has_trait = leader_trait_tts_homura_medal }
+				}
+				weights = {
+					base = 1
+					modifier = { factor = 10 has_leader_flag = stella_tts_ryouko }
+				}
+				add_trait = { trait = leader_trait_tts_homura_medal show_message = no }
+			}
+		}
 	}
 
 	after = {

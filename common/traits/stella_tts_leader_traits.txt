@@ -217,3 +217,176 @@ leader_trait_tts_clarisse = {
 	leader_class = { commander }
 	ai_weight = 100
 }
+
+# Gravity Mage: bends gravity itself, down to a black hole she can hold in her hand. Her wells keep a
+# teleporter's wormholes stable.
+leader_trait_tts_gravity_mage = {
+	inline_script = {
+		script = trait/icon
+		CLASS = commander
+		ICON = "GFX_leader_trait_psionic"
+		RARITY = paragon
+		COUNCIL = no
+		TIER = none
+	}
+	randomized = no
+	fleet_modifier = {
+		ship_weapon_damage = 0.10
+		ship_armor_mult = 0.10
+	}
+	leader_class = { commander }
+	ai_weight = 100
+}
+
+# Barrier Mage: a veteran general whose barriers have held more lines than anyone can count.
+leader_trait_tts_barrier_mage = {
+	inline_script = {
+		script = trait/icon
+		CLASS = commander
+		ICON = "GFX_leader_trait_paladin_defender"
+		RARITY = paragon
+		COUNCIL = no
+		TIER = none
+	}
+	randomized = no
+	fleet_modifier = {
+		ship_shield_mult = 0.15
+	}
+	army_modifier = {
+		army_health = 0.15
+	}
+	leader_class = { commander }
+	ai_weight = 100
+}
+
+# Telekinetic: strong enough to throw a frigate, careful enough to catch a falling teammate.
+leader_trait_tts_telekinetic = {
+	inline_script = {
+		script = trait/icon
+		CLASS = commander
+		ICON = "GFX_leader_trait_psionic_leader"
+		RARITY = paragon
+		COUNCIL = no
+		TIER = none
+	}
+	randomized = no
+	fleet_modifier = {
+		ship_fire_rate_mult = 0.10
+		ship_hull_mult = 0.05
+	}
+	leader_class = { commander }
+	ai_weight = 100
+}
+
+# Mind Reader: hears what people are about to do, and has learned not to say so.
+leader_trait_tts_mind_reader = {
+	inline_script = {
+		script = trait/icon
+		CLASS = commander
+		ICON = "GFX_leader_trait_whispering_mind"
+		RARITY = paragon
+		COUNCIL = no
+		TIER = none
+	}
+	randomized = no
+	fleet_modifier = {
+		ship_evasion_add = 10
+		ship_accuracy_add = 5
+	}
+	leader_class = { commander }
+	ai_weight = 100
+}
+
+# Drone Summoner: a magical girl and nanobiologist whose swarms of drones see everything.
+leader_trait_tts_drone_summoner = {
+	inline_script = {
+		script = trait/icon
+		CLASS = scientist
+		ICON = "GFX_leader_trait_robotist"
+		RARITY = paragon
+		COUNCIL = no
+		TIER = none
+	}
+	randomized = no
+	modifier = {
+		science_ship_survey_speed = 0.20
+		ship_anomaly_fail_risk = -0.10
+	}
+	leader_class = { scientist }
+	ai_weight = 100
+}
+
+# MSY Historian: the oldest living magical girl, keeper of the MSY's memory and of the Church's records.
+leader_trait_tts_msy_historian = {
+	inline_script = {
+		script = trait/icon
+		CLASS = official
+		ICON = "GFX_leader_trait_curator"
+		RARITY = paragon
+		COUNCIL = yes
+		TIER = none
+	}
+	randomized = no
+	councilor_modifier = {
+		country_unity_produces_mult = 0.05
+		country_society_research_produces_mult = 0.05
+	}
+	leader_class = { official }
+	ai_weight = 100
+}
+
+# MSY Finance: runs the mutual aid society's money, and a good part of everyone else's.
+leader_trait_tts_msy_finance = {
+	inline_script = {
+		script = trait/icon
+		CLASS = official
+		ICON = "GFX_leader_trait_financial"
+		RARITY = paragon
+		COUNCIL = yes
+		TIER = none
+	}
+	randomized = no
+	councilor_modifier = {
+		country_energy_produces_mult = 0.05
+		country_trade_produces_mult = 0.10
+	}
+	leader_class = { official }
+	ai_weight = 100
+}
+
+# Akemi Homura Medal: for an act that turned the course of a battle.
+leader_trait_tts_homura_medal = {
+	inline_script = {
+		script = trait/icon
+		CLASS = commander
+		ICON = "GFX_leader_trait_medal"
+		RARITY = veteran
+		COUNCIL = no
+		TIER = none
+	}
+	randomized = no
+	fleet_modifier = {
+		ship_fire_rate_mult = 0.05
+	}
+	leader_class = { commander }
+	ai_weight = 100
+}
+
+# Chitose Yuma Medal: for holding the line when everything depended on it.
+leader_trait_tts_yuma_medal = {
+	inline_script = {
+		script = trait/icon
+		CLASS = commander
+		ICON = "GFX_leader_trait_unification_hero"
+		RARITY = veteran
+		COUNCIL = no
+		TIER = none
+	}
+	randomized = no
+	fleet_modifier = {
+		ship_shield_mult = 0.05
+		ship_armor_mult = 0.05
+	}
+	leader_class = { commander }
+	ai_weight = 100
+}

@@ -45,6 +45,13 @@ on_yearly_pulse_country = {
 		stella_tts_gov.5
 		stella_tts_hidden.1
 		stella_tts_tcf.1
+		stella_tts_friends.1
+		stella_tts_friends.3
+		stella_tts_friends.5
+		stella_tts_friends.7
+		stella_tts_friends.9
+		stella_tts_friends.11
+		stella_tts_friends.13
 	}
 }
 

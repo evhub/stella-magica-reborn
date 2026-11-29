@@ -101,6 +101,14 @@ country_event = {
 				add_modifier = { modifier = stella_tts_ceph_sabotaged days = 720 }
 			}
 		}
+		# The Akemi Homura Medal, as in the fic.
+		random_owned_leader = {
+			limit = {
+				has_leader_flag = stella_tts_ryouko
+				NOT = { has_trait = leader_trait_tts_homura_medal }
+			}
+			add_trait = { trait = leader_trait_tts_homura_medal show_message = no }
+		}
 		ai_chance = { factor = 3 }
 	}
 	option = {

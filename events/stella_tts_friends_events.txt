@@ -1,0 +1,375 @@
+# To the Stars content: friends and allies
+# More of the fic's magical girls join the empire: Ryouko's squadmates Nakihara Asami and Simona del
+# Mago, the MagOps veterans Shirou Asaka and Nadya Antipova, Patricia von Rohr, the MSY Historian
+# Clarisse van Rossum and Shizuki Sayaka of MSY Finance. Like the Mitakihara Four they never age,
+# and their soul gems can be recovered (stella_tts_gem.1). Inspired by Hieronym's "To the Stars".
+# The text is original. See docs/TTS_CONTENT.md.
+
+namespace = stella_tts_friends
+
+# Nakihara Asami: a gravity mage joins Ryouko's squad (Ryouko serving).
+country_event = {
+	id = stella_tts_friends.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_valid_civic = civic_magical_legacy
+		exists = capital_scope
+		NOT = { has_country_flag = stella_tts_asami_joined }
+		has_country_flag = stella_tts_ryouko_joined
+		any_owned_leader = { has_leader_flag = stella_tts_ryouko }
+	}
+
+	immediate = {
+		random_list = {
+			85 = { }
+			15 = { country_event = { id = stella_tts_friends.2 } }
+		}
+	}
+}
+
+country_event = {
+	id = stella_tts_friends.2
+	title = stella_tts_friends.2.name
+	desc = stella_tts_friends.2.desc
+	picture = GFX_evt_stella
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = stella_tts_asami_joined
+	}
+
+	option = {
+		name = stella_tts_friends.2.a
+		create_leader = {
+			class = commander
+			species = owner_main_species
+			name = "NAME_tts_asami"
+			gender = female
+			skill = 2
+			randomize_traits = no
+		}
+		last_created_leader = {
+			set_leader_flag = stella_tts_asami
+			set_leader_flag = stella_tts_magical_girl
+			set_immortal = yes	# magical girls do not age
+			add_trait = { trait = leader_trait_tts_gravity_mage show_message = no }
+			add_trait = { trait = leader_trait_tts_taccomp show_message = no }
+		}
+	}
+}
+
+# Shirou Asaka: a Major General with a barrier no Cephalopod has broken (during or after the war).
+country_event = {
+	id = stella_tts_friends.3
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_valid_civic = civic_magical_legacy
+		exists = capital_scope
+		NOT = { has_country_flag = stella_tts_asaka_joined }
+		has_country_flag = stella_tts_magops_founded
+		OR = {
+			has_global_flag = stella_tts_ceph_war
+			has_global_flag = stella_tts_ceph_won
+		}
+	}
+
+	immediate = {
+		random_list = {
+			90 = { }
+			10 = { country_event = { id = stella_tts_friends.4 } }
+		}
+	}
+}
+
+country_event = {
+	id = stella_tts_friends.4
+	title = stella_tts_friends.4.name
+	desc = stella_tts_friends.4.desc
+	picture = GFX_evt_fleet_neutral
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = stella_tts_asaka_joined
+	}
+
+	option = {
+		name = stella_tts_friends.4.a
+		create_leader = {
+			class = commander
+			species = owner_main_species
+			name = "NAME_tts_asaka"
+			gender = female
+			skill = 5
+			randomize_traits = no
+		}
+		last_created_leader = {
+			set_leader_flag = stella_tts_asaka
+			set_leader_flag = stella_tts_magical_girl
+			set_immortal = yes	# magical girls do not age
+			add_trait = { trait = leader_trait_tts_barrier_mage show_message = no }
+			add_trait = { trait = leader_trait_tts_taccomp show_message = no }
+		}
+	}
+}
+
+# Nadya Antipova: the strongest telekinetic in MagOps (during a Cephalopod campaign).
+country_event = {
+	id = stella_tts_friends.5
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_valid_civic = civic_magical_legacy
+		exists = capital_scope
+		NOT = { has_country_flag = stella_tts_nadya_joined }
+		has_country_flag = stella_tts_magops_founded
+		has_global_flag = stella_tts_ceph_war
+	}
+
+	immediate = {
+		random_list = {
+			90 = { }
+			10 = { country_event = { id = stella_tts_friends.6 } }
+		}
+	}
+}
+
+country_event = {
+	id = stella_tts_friends.6
+	title = stella_tts_friends.6.name
+	desc = stella_tts_friends.6.desc
+	picture = GFX_evt_ground_combat
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = stella_tts_nadya_joined
+	}
+
+	option = {
+		name = stella_tts_friends.6.a
+		create_leader = {
+			class = commander
+			species = owner_main_species
+			name = "NAME_tts_nadya"
+			gender = female
+			skill = 4
+			randomize_traits = no
+		}
+		last_created_leader = {
+			set_leader_flag = stella_tts_nadya
+			set_leader_flag = stella_tts_magical_girl
+			set_immortal = yes	# magical girls do not age
+			add_trait = { trait = leader_trait_tts_telekinetic show_message = no }
+		}
+	}
+}
+
+# Patricia von Rohr: a drone summoner and nanobiologist (Version Two TacComps researched).
+country_event = {
+	id = stella_tts_friends.7
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_valid_civic = civic_magical_legacy
+		exists = capital_scope
+		NOT = { has_country_flag = stella_tts_patricia_joined }
+		has_technology = tech_tts_taccomp_v2
+	}
+
+	immediate = {
+		random_list = {
+			90 = { }
+			10 = { country_event = { id = stella_tts_friends.8 } }
+		}
+	}
+}
+
+country_event = {
+	id = stella_tts_friends.8
+	title = stella_tts_friends.8.name
+	desc = stella_tts_friends.8.desc
+	picture = GFX_evt_robot_assembly_plant
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = stella_tts_patricia_joined
+	}
+
+	option = {
+		name = stella_tts_friends.8.a
+		create_leader = {
+			class = scientist
+			species = owner_main_species
+			name = "NAME_tts_patricia"
+			gender = female
+			skill = 3
+			randomize_traits = no
+		}
+		last_created_leader = {
+			set_leader_flag = stella_tts_patricia
+			set_leader_flag = stella_tts_magical_girl
+			set_immortal = yes	# magical girls do not age
+			add_trait = { trait = leader_trait_tts_drone_summoner show_message = no }
+		}
+	}
+}
+
+# Clarisse van Rossum: the MSY Historian, oldest of them all (Church of Hope recognised).
+country_event = {
+	id = stella_tts_friends.9
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_valid_civic = civic_magical_legacy
+		exists = capital_scope
+		NOT = { has_country_flag = stella_tts_clarisse_vr_joined }
+		tts_has_church_of_hope = yes
+	}
+
+	immediate = {
+		random_list = {
+			90 = { }
+			10 = { country_event = { id = stella_tts_friends.10 } }
+		}
+	}
+}
+
+country_event = {
+	id = stella_tts_friends.10
+	title = stella_tts_friends.10.name
+	desc = stella_tts_friends.10.desc
+	picture = GFX_evt_temple_of_whispers
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = stella_tts_clarisse_vr_joined
+	}
+
+	option = {
+		name = stella_tts_friends.10.a
+		create_leader = {
+			class = official
+			species = owner_main_species
+			name = "NAME_tts_clarisse_vr"
+			gender = female
+			skill = 5
+			randomize_traits = no
+		}
+		last_created_leader = {
+			set_leader_flag = stella_tts_clarisse_vr
+			set_leader_flag = stella_tts_magical_girl
+			set_immortal = yes	# magical girls do not age
+			add_trait = { trait = leader_trait_tts_msy_historian show_message = no }
+		}
+	}
+}
+
+# Shizuki Sayaka: MSY Finance, founder of the Shizuki Matriarchy (MSY Divisions researched).
+country_event = {
+	id = stella_tts_friends.11
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_valid_civic = civic_magical_legacy
+		exists = capital_scope
+		NOT = { has_country_flag = stella_tts_sayaka_joined }
+		has_technology = tech_tts_msy_divisions
+	}
+
+	immediate = {
+		random_list = {
+			90 = { }
+			10 = { country_event = { id = stella_tts_friends.12 } }
+		}
+	}
+}
+
+country_event = {
+	id = stella_tts_friends.12
+	title = stella_tts_friends.12.name
+	desc = stella_tts_friends.12.desc
+	picture = GFX_evt_board_meeting
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = stella_tts_sayaka_joined
+	}
+
+	option = {
+		name = stella_tts_friends.12.a
+		create_leader = {
+			class = official
+			species = owner_main_species
+			name = "NAME_tts_sayaka"
+			gender = female
+			skill = 4
+			randomize_traits = no
+		}
+		last_created_leader = {
+			set_leader_flag = stella_tts_sayaka
+			set_leader_flag = stella_tts_magical_girl
+			set_immortal = yes	# magical girls do not age
+			add_trait = { trait = leader_trait_tts_msy_finance show_message = no }
+		}
+	}
+}
+
+# Simona del Mago: Divine-seeking's agent asks to serve beside Ryouko (Homura's evidence found, Ryouko serving).
+country_event = {
+	id = stella_tts_friends.13
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_valid_civic = civic_magical_legacy
+		exists = capital_scope
+		NOT = { has_country_flag = stella_tts_simona_joined }
+		has_country_flag = stella_tts_homura_evidence
+		any_owned_leader = { has_leader_flag = stella_tts_ryouko }
+	}
+
+	immediate = {
+		random_list = {
+			85 = { }
+			15 = { country_event = { id = stella_tts_friends.14 } }
+		}
+	}
+}
+
+country_event = {
+	id = stella_tts_friends.14
+	title = stella_tts_friends.14.name
+	desc = stella_tts_friends.14.desc
+	picture = GFX_evt_friendly_infiltration
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = stella_tts_simona_joined
+	}
+
+	option = {
+		name = stella_tts_friends.14.a
+		create_leader = {
+			class = commander
+			species = owner_main_species
+			name = "NAME_tts_simona"
+			gender = female
+			skill = 3
+			randomize_traits = no
+		}
+		last_created_leader = {
+			set_leader_flag = stella_tts_simona
+			set_leader_flag = stella_tts_magical_girl
+			set_immortal = yes	# magical girls do not age
+			add_trait = { trait = leader_trait_tts_mind_reader show_message = no }
+			add_trait = { trait = leader_trait_tts_taccomp show_message = no }
+		}
+	}
+}

@@ -182,6 +182,8 @@ civic, or as the Incubators. Then check:
 14. Blink and Armstrong: during a Cephalopod campaign, a pulsar harvester event follows ~90 days
     after launch (needs an unclaimed pulsar). `research_technology tech_tts_project_armstrong`
     then shows the Armstrong Jumpstrike decision on the capital.
+15. Friends: `event stella_tts_friends.2` (Asami), `.4` (Asaka), `.6` (Nadya), `.8` (Patricia),
+    `.10` (Clarisse van Rossum), `.12` (Sayaka), `.14` (Simona).
 
 ## Installing locally
 

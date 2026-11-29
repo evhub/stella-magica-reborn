@@ -1,36 +1,6 @@
 # To the Stars content: civics
 # Inspired by Hieronym's "To the Stars". See docs/TTS_CONTENT.md.
 
-# Governance: humanity's AI-advised representative government. Elected human
-# representatives and advisory intelligences deliberate together and publish their reasoning.
-civic_tts_governance = {
-	icon = "gfx/interface/icons/governments/civics/civic_technocracy.dds"
-	description = civic_tooltip_tts_governance_effects
-
-	potential = {
-		ethics = { NOT = { value = ethic_gestalt_consciousness } }
-		authority = { NOT = { value = auth_corporate } }
-		# The Unified Earth origin already includes Governance.
-		origin = { NOT = { value = origin_tts_unified_earth } }
-	}
-	possible = {
-		authority = {
-			OR = {
-				value = auth_democratic
-				value = auth_oligarchic
-			}
-		}
-	}
-
-	random_weight = { base = 5 }
-
-	modifier = {
-		country_admin_cap_add = 10
-		planet_stability_add = 3
-		country_edict_fund_add = 50
-	}
-}
-
 # Mahou Shoujo Youkai (MSY): the magical girls' mutual aid society, which shares grief cubes so
 # that no girl is left to despair alone and gives magical girls a voice in public affairs.
 civic_tts_msy = {
@@ -72,8 +42,8 @@ origin_tts_unified_earth = {
 
 	random_weight = { base = 2 }
 
-	# Governance grew out of the end of the Unification Wars: this origin includes it,
-	# with the same effects as the Governance civic, without using a civic slot.
+	# Governance grew out of the end of the Unification Wars: this origin is the only way to have
+	# it (tts_has_governance). It used to be a civic as well.
 	modifier = {
 		country_unity_produces_mult = 0.05
 		army_damage_mult = 0.10

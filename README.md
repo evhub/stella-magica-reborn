@@ -75,7 +75,7 @@ Every porting change is marked in the files with a `# PORT` comment explaining w
 
 | Setting | Choose | Why |
 |---|---|---|
-| Origin | **The Unified Earth** | Includes **Governance** (no civic slot needed) and starts with Cortical Implants |
+| Origin | **The Unified Earth** | Gives you **Governance** and starts with Cortical Implants |
 | Ethics | Anything **except Fanatic Xenophobe or Gestalt** | Those block Magical Legacy |
 | Civic 1 | **Magical Legacy** | Unlocks the original Stella Magica story and most TtS content: contracts and wishes, MagOps, Ryouko and the Consensus arc, the disclosure policy, rationing, the Church of Hope |
 | Civic 2 | **Mahou Shoujo Youkai** | Needs Magical Legacy. Unlocks the MSY office, recruitment drive and mentor event |
@@ -84,8 +84,8 @@ That build unlocks everything and still fits the 2 civic points you start with. 
 event asks whether to **recognise the Church of Hope**: say yes to unlock its tech, churches and
 visions (any ethics can).
 
-Without The Unified Earth origin, take the **Governance** civic instead. It needs Democratic or
-Oligarchic authority and a third civic point.
+**Governance** comes only with The Unified Earth origin. With any other origin, everything except
+the Directorate's priorities and the TCF Conspiracy still works.
 
 **The Cephalopods need no setup.** Their empire, the /Thinker-preserving Tentacle, always spawns at
 game start. From year 60 they send enforcement fleets against empires with **Magical Legacy**, so the

@@ -2,9 +2,6 @@
  # ===== To the Stars content (inspired by Hieronym's "To the Stars") =====
 
  # --- Civics ---
- civic_tts_governance:0 "Governance"
- civic_tts_governance_desc:0 "An AI-mediated, human-interpretable democracy. Every interest in society is given a Representative, some human and some artificial, and Representatives merge upward until a single Directorate decides. Every deliberation is recorded, and any citizen may review it."
- civic_tooltip_tts_governance_effects:0 "§YAI-advised deliberation§! makes the bureaucracy unusually efficient and the population unusually confident in it."
  civic_tts_msy:0 "Mahou Shoujo Youkai"
  civic_tts_msy_desc:0 "The MSY began as a handful of magical girls agreeing to share their grief cubes. It grew into a society of its own, with treasuries, schools and representatives, all built on one promise: no girl faces the dark alone."
  civic_tooltip_tts_msy_effects:0 "Requires §YMagical Legacy§!. Unlocks the §YMSY Regional Office§!."
@@ -157,8 +154,8 @@
  TTS_SOUL_GEM_RESONATOR_DESC:0 "A cube-fed crystal lattice that echoes a magical girl's barrier magic across the hull. Nobody fully understands why it works. The MSY prefers not to discuss where the cubes go."
  # --- Origin ---
  origin_tts_unified_earth:0 "The Unified Earth"
- origin_tts_unified_earth_desc:0 "Our homeworld's last great war ended not in conquest but in a promise: one government for everyone, advised by the intelligences we built and answerable to all of us. The scars of that war are remembered, and so is what it took to end it. The Emergency Defense Committee that won it went on to build the projects that made us what we are: Janus, which opened the way to the stars; Eden, which ended ageing; and Icarus, which caught the light of the sun."
- origin_tooltip_tts_unified_earth_effects:0 "Start with §YCortical Implants§! researched. Includes §YGovernance§!: the same effects as the Governance civic, without using a civic slot."
+ origin_tts_unified_earth_desc:0 "Our homeworld's last great war ended not in conquest but in a promise: one government for everyone, advised by the intelligences we built and answerable to all of us. The scars of that war are remembered, and so is what it took to end it. The Emergency Defense Committee that won it went on to build the projects that made us what we are: Janus, which opened the way to the stars; Eden, which ended ageing; and Icarus, which caught the light of the sun.\n\nToday we are ruled by §YGovernance§!, an AI-mediated, human-interpretable democracy. Every interest in society is given a Representative, some human and some artificial, and Representatives merge upward until a single Directorate decides. Every deliberation is recorded, and any citizen may review it."
+ origin_tooltip_tts_unified_earth_effects:0 "Start with §YCortical Implants§! researched. Our government is §YGovernance§!: AI-advised deliberation makes the bureaucracy unusually efficient and the population unusually confident in it. Unlocks the Directorate's priorities and the TCF Conspiracy."
 
  # --- Prescripted empire ---
  tts_united_earth:0 "United Earth"

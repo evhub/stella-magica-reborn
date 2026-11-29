@@ -17,3 +17,21 @@ special_project = {
 
 	on_fail = {}
 }
+
+# Find and seize the facility behind the TCF Conspiracy (event stella_tts_tcf.20).
+special_project = {
+	key = "TTS_LAPLACE_FACILITY"
+	cost = 3000
+	tech_department = society_technology
+	timelimit = -1
+	picture = GFX_evt_operative_chase
+	icon = "gfx/interface/icons/situation_log/situation_log_tick.dds"
+
+	event_scope = country_event
+
+	on_success = {
+		owner = { country_event = { id = stella_tts_tcf.21 } }
+	}
+
+	on_fail = {}
+}

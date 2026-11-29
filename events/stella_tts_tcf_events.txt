@@ -1,0 +1,288 @@
+# To the Stars content: the TCF Conspiracy
+# Someone has a backdoor into the Trusted Computing Framework, the safeguard every AI and implant
+# runs on. Defense platforms turn on the people they guard, AIs fail at the worst moment, grief
+# cubes are overloaded so demons spawn, and puppet magical girls attack their own side. Behind it
+# all is an enemy that seems to know what we will do before we do: "Laplace's Demon".
+# The investigation is the situation situation_tts_tcf_conspiracy. Inspired by Hieronym's
+# "To the Stars". The text is original. See docs/TTS_CONTENT.md.
+
+namespace = stella_tts_tcf
+
+# Yearly roll (Governance empires, mid-game).
+country_event = {
+	id = stella_tts_tcf.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		tts_has_governance = yes
+		years_passed >= 45
+		exists = capital_scope
+		NOT = { has_country_flag = stella_tts_tcf_started }
+	}
+
+	immediate = {
+		random_list = {
+			96 = {
+				modifier = { factor = 0.5 has_country_flag = stella_tts_homura_evidence }
+			}
+			4 = {
+				set_country_flag = stella_tts_tcf_started
+				country_event = { id = stella_tts_tcf.2 }
+			}
+		}
+	}
+}
+
+# Friendly fire: the investigation begins.
+country_event = {
+	id = stella_tts_tcf.2
+	title = stella_tts_tcf.2.name
+	desc = stella_tts_tcf.2.desc
+	picture = GFX_evt_robot_assembly_plant
+	is_triggered_only = yes
+
+	immediate = {
+		capital_scope = {
+			add_modifier = { modifier = stella_tts_tcf_attack days = 1800 }
+		}
+	}
+
+	option = {
+		name = stella_tts_tcf.2.a
+		start_situation = {
+			type = situation_tts_tcf_conspiracy
+			target = root
+		}
+	}
+}
+
+# Stage 2: puppet strings. Soul-gem drones, and a magical girl who answers to someone else.
+country_event = {
+	id = stella_tts_tcf.10
+	title = stella_tts_tcf.10.name
+	desc = stella_tts_tcf.10.desc
+	picture = GFX_evt_interior_battle
+	is_triggered_only = yes
+
+	# Bring her home and undo what was done to her.
+	option = {
+		name = stella_tts_tcf.10.a
+		add_resource = { society_research = 500 }
+		every_situation = {
+			limit = { is_situation_type = situation_tts_tcf_conspiracy }
+			add_situation_progress = 5
+		}
+		ai_chance = { factor = 2 }
+	}
+	# Take the drones apart and learn how they were built.
+	option = {
+		name = stella_tts_tcf.10.b
+		add_resource = { engineering_research = 750 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Stage 3: the recording. An old Prometheus lab, and a warning left by someone long gone.
+country_event = {
+	id = stella_tts_tcf.11
+	title = stella_tts_tcf.11.name
+	desc = {
+		trigger = { has_country_flag = stella_tts_homura_evidence }
+		text = stella_tts_tcf.11.desc.homura
+	}
+	desc = {
+		trigger = { NOT = { has_country_flag = stella_tts_homura_evidence } }
+		text = stella_tts_tcf.11.desc
+	}
+	picture = GFX_evt_derelict_interior
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = stella_tts_laplace_known
+		if = {
+			limit = { has_country_flag = stella_tts_homura_evidence }
+			every_situation = {
+				limit = { is_situation_type = situation_tts_tcf_conspiracy }
+				add_situation_progress = 10
+			}
+		}
+	}
+
+	option = {
+		name = stella_tts_tcf.11.a
+	}
+}
+
+# Stage 4: hijacked skies. The defense grid over one of our colonies turns on it.
+country_event = {
+	id = stella_tts_tcf.12
+	title = stella_tts_tcf.12.name
+	desc = stella_tts_tcf.12.desc
+	picture = GFX_evt_unknown_ships
+	is_triggered_only = yes
+
+	immediate = {
+		random_owned_planet = {
+			limit = { is_colony = yes }
+			save_event_target_as = tts_tcf_planet
+		}
+	}
+
+	# Shut the whole grid down until it is clean. Safe, and slow.
+	option = {
+		name = stella_tts_tcf.12.a
+		add_modifier = { modifier = stella_tts_tcf_grid_down days = 360 }
+		ai_chance = { factor = 1 }
+	}
+	# Send MagOps up to the platforms and take them back by hand.
+	option = {
+		name = stella_tts_tcf.12.b
+		trigger = { has_resource = { type = grief_cube amount >= 50 } }
+		add_resource = { grief_cube = -50 }
+		every_situation = {
+			limit = { is_situation_type = situation_tts_tcf_conspiracy }
+			add_situation_progress = 5
+		}
+		ai_chance = { factor = 2 }
+	}
+	# There is no time: we lose the colony's defenses and take the damage.
+	option = {
+		name = stella_tts_tcf.12.c
+		if = {
+			limit = { exists = event_target:tts_tcf_planet }
+			event_target:tts_tcf_planet = {
+				add_modifier = { modifier = stella_tts_tcf_attack days = 1800 }
+			}
+		}
+		ai_chance = { factor = 0 }
+	}
+}
+
+# The investigation is complete: the control signals lead to one place.
+country_event = {
+	id = stella_tts_tcf.20
+	title = stella_tts_tcf.20.name
+	desc = stella_tts_tcf.20.desc
+	picture = GFX_evt_operative_chase
+	is_triggered_only = yes
+
+	option = {
+		name = stella_tts_tcf.20.a
+		enable_special_project = {
+			name = "TTS_LAPLACE_FACILITY"
+			location = capital_scope
+			owner = root
+		}
+	}
+}
+
+# Laplace's Demon (special project complete).
+country_event = {
+	id = stella_tts_tcf.21
+	title = stella_tts_tcf.21.name
+	desc = stella_tts_tcf.21.desc
+	picture = GFX_evt_temple_of_whispers
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = stella_tts_laplace_broken
+	}
+
+	# Destroy it, and rebuild the Framework so this can never happen again.
+	option = {
+		name = stella_tts_tcf.21.a
+		add_modifier = { modifier = stella_tts_framework_restored days = 7200 }
+		ai_chance = { factor = 2 }
+	}
+	# Keep it. If the enemy could see the future, so can we.
+	option = {
+		name = stella_tts_tcf.21.b
+		add_resource = { physics_research = 1500 }
+		add_modifier = { modifier = stella_tts_laplace_insight days = 7200 }
+		ai_chance = { factor = 1 }
+	}
+	# The Goddess warned the Church about this. Let them decide what is done with it.
+	option = {
+		name = stella_tts_tcf.21.c
+		trigger = { tts_has_church_of_hope = yes }
+		add_modifier = { modifier = stella_tts_goddess_guidance days = 7200 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Monthly (situation): overloaded cubes. A grief cube shipment was saturated on purpose.
+situation_event = {
+	id = stella_tts_tcf.30
+	title = stella_tts_tcf.30.name
+	desc = stella_tts_tcf.30.desc
+	picture = GFX_evt_psionic_battle
+	is_triggered_only = yes
+	situation = this
+
+	trigger = {
+		owner = { NOT = { has_country_flag = stella_tts_tcf_recent } }
+	}
+
+	immediate = {
+		owner = {
+			set_timed_country_flag = { flag = stella_tts_tcf_recent days = 240 }
+			country_event = { id = stella_tts_wish.21 }
+		}
+	}
+
+	option = {
+		name = stella_tts_tcf.30.a
+	}
+}
+
+# Monthly (situation): a ghost in the machine. An AI administrator fails at the worst moment.
+situation_event = {
+	id = stella_tts_tcf.31
+	title = stella_tts_tcf.31.name
+	desc = stella_tts_tcf.31.desc
+	picture = GFX_evt_robot_assembly_plant
+	is_triggered_only = yes
+	situation = this
+
+	trigger = {
+		NOT = { current_situation_approach = tts_tcf_approach_patch }
+		owner = { NOT = { has_country_flag = stella_tts_tcf_recent } }
+	}
+
+	immediate = {
+		owner = {
+			set_timed_country_flag = { flag = stella_tts_tcf_recent days = 240 }
+			add_modifier = { modifier = stella_tts_tcf_blackout days = 360 }
+		}
+	}
+
+	option = {
+		name = stella_tts_tcf.31.a
+	}
+}
+
+# Monthly (situation): a lead. Someone made a mistake.
+situation_event = {
+	id = stella_tts_tcf.32
+	title = stella_tts_tcf.32.name
+	desc = stella_tts_tcf.32.desc
+	picture = GFX_evt_friendly_infiltration
+	is_triggered_only = yes
+	situation = this
+
+	trigger = {
+		owner = { NOT = { has_country_flag = stella_tts_tcf_recent } }
+	}
+
+	immediate = {
+		add_situation_progress = 5
+		owner = {
+			set_timed_country_flag = { flag = stella_tts_tcf_recent days = 240 }
+		}
+	}
+
+	option = {
+		name = stella_tts_tcf.32.a
+	}
+}

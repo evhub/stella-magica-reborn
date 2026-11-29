@@ -177,6 +177,8 @@ civic, or as the Incubators. Then check:
 11. Soul gems: kill a magical girl leader (`kill_leader` on Ryouko); her soul gem should
     usually be recovered a month later.
 12. Grief Cube Crisis: run a grief cube deficit; the situation should start on its own.
+13. TCF Conspiracy (Governance empires): `event stella_tts_tcf.2` starts the situation; pick an
+    approach and watch for the stage events and the Rogue Planet special project at the end.
 
 ## Installing locally
 

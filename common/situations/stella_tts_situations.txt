@@ -197,3 +197,168 @@ situation_tts_grief_cube_deficit = {
 		}
 	}
 }
+
+# The TCF Conspiracy: hunting whoever holds a backdoor into the Trusted Computing Framework.
+# Started by event stella_tts_tcf.2. Progress is the investigation; at 100 the trail leads to the
+# Laplace facility (special project TTS_LAPLACE_FACILITY). Sabotage events fire along the way.
+situation_tts_tcf_conspiracy = {
+	picture = GFX_evt_robot_assembly_plant
+	category = negative
+	fail_icon = GFX_situation_outcome_unknown
+	fail_icon_frame = GFX_situation_outcome_frame_red
+	complete_icon = GFX_situation_outcome_positive
+	complete_icon_frame = GFX_situation_outcome_frame_green
+	situation_log_category = urgent_matters
+
+	initial_progress = 0
+	stages = {
+		tts_tcf_stage_backdoor = {
+			icon = GFX_situation_stage_1
+			icon_background = GFX_situation_stage_frame_red
+			end = 25
+			modifier = {
+				planet_stability_add = -2
+				country_engineering_research_produces_mult = -0.05
+			}
+		}
+		tts_tcf_stage_puppets = {
+			icon = GFX_situation_stage_2
+			icon_background = GFX_situation_stage_frame_red
+			end = 50
+			modifier = {
+				planet_stability_add = -3
+				country_engineering_research_produces_mult = -0.05
+			}
+			on_first_enter = {
+				owner = { country_event = { id = stella_tts_tcf.10 } }
+			}
+		}
+		tts_tcf_stage_demon = {
+			icon = GFX_situation_stage_3
+			icon_background = GFX_situation_stage_frame_orange
+			end = 75
+			modifier = {
+				planet_stability_add = -3
+			}
+			on_first_enter = {
+				owner = { country_event = { id = stella_tts_tcf.11 } }
+			}
+		}
+		tts_tcf_stage_gambit = {
+			icon = GFX_situation_stage_4
+			icon_background = GFX_situation_stage_frame_orange
+			end = 100
+			modifier = {
+				planet_stability_add = -2
+			}
+			on_first_enter = {
+				owner = { country_event = { id = stella_tts_tcf.12 } }
+			}
+		}
+	}
+
+	# Laplace's Demon: while the conspiracy is loose, the Cephalopods always seem to know where
+	# our fleets will be.
+	triggered_modifier = {
+		potential = { has_global_flag = stella_tts_ceph_war }
+		modifier = {
+			ship_evasion_add = -5
+		}
+	}
+
+	on_progress_complete = {
+		custom_tooltip = situation_tts_tcf_conspiracy_complete_tooltip
+		hidden_effect = {
+			owner = { country_event = { id = stella_tts_tcf.20 } }
+			destroy_situation = this
+		}
+	}
+
+	monthly_progress = {
+		base = 1
+		modifier = {
+			add = 2
+			desc = tts_tcf_approach_patch
+			current_situation_approach = tts_tcf_approach_patch
+		}
+		modifier = {
+			add = 2
+			desc = tts_tcf_approach_monteagle
+			current_situation_approach = tts_tcf_approach_monteagle
+		}
+		modifier = {
+			add = 1
+			desc = tts_tcf_progress_church
+			owner = { tts_has_church_of_hope = yes }
+		}
+		modifier = {
+			add = 1
+			desc = tts_tcf_progress_black_heart
+			owner = { has_country_flag = stella_tts_kana_joined }
+		}
+		modifier = {
+			add = 1
+			desc = tts_tcf_progress_homura
+			owner = { has_country_flag = stella_tts_homura_evidence }
+		}
+	}
+
+	# Keep the investigation quiet and see who shows their hand.
+	approach = {
+		name = tts_tcf_approach_contain
+		icon = GFX_situation_approach_suspicious
+		icon_background = GFX_situation_approach_bg_yellow
+		default = yes
+		on_select = {
+			custom_tooltip = tts_tcf_approach_contain_tooltip
+		}
+		ai_weight = {
+			base = 1
+		}
+	}
+	# Audit and patch every AI and implant in the empire. Research crawls while it happens.
+	approach = {
+		name = tts_tcf_approach_patch
+		icon = GFX_situation_approach_research
+		icon_background = GFX_situation_approach_bg_green
+		modifier = {
+			all_technology_research_speed = -0.10
+		}
+		ai_weight = {
+			base = 2
+		}
+	}
+	# Task Force Monteagle: the MSY hunts the conspirators itself.
+	approach = {
+		name = tts_tcf_approach_monteagle
+		icon = GFX_situation_approach_sword
+		icon_background = GFX_situation_approach_bg_green
+		potential = {
+			owner = {
+				OR = {
+					has_valid_civic = civic_tts_msy
+					has_valid_civic = civic_magical_legacy
+				}
+			}
+		}
+		resources = {
+			category = situations
+			upkeep = {
+				energy = 20
+				grief_cube = 2
+			}
+		}
+		ai_weight = {
+			base = 2
+		}
+	}
+
+	on_monthly = {
+		random_events = {
+			80 = 0
+			6 = stella_tts_tcf.30
+			6 = stella_tts_tcf.31
+			8 = stella_tts_tcf.32
+		}
+	}
+}

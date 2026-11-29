@@ -89,7 +89,8 @@ Oligarchic authority and a third civic point.
 
 **The Cephalopods need no setup.** Their empire, the /Thinker-preserving Tentacle, always spawns at
 game start. From year 60 they send enforcement fleets against empires with **Magical Legacy**, so the
-build above makes you a target. They are Fanatic Purifiers: they never negotiate. They show up in your
+build above makes you a target. They are Fanatic Purifiers: they never negotiate, until Ryouko wins over the Consensus. Then they
+give up purification and become an ordinary xenophobic empire: their wars end and they sign a truce with you. They show up in your
 galaxy even if you don't build for TtS.
 
 **Designing your own Cephalopods.** In the empire editor, give any non-gestalt empire the

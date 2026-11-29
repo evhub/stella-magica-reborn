@@ -202,7 +202,12 @@ country_event = {
 	is_triggered_only = yes
 
 	immediate = {
+		# The Consensus withdrew the mandate mid-campaign (stella_tts_cons.8): the cycle stops.
 		if = {
+			limit = { has_global_flag = stella_tts_ceph_disabled }
+			remove_global_flag = stella_tts_ceph_war
+		}
+		else_if = {
 			limit = { any_owned_fleet = { has_fleet_flag = stella_tts_ceph_mothership } }
 			if = {
 				limit = {

@@ -209,7 +209,54 @@ country_event = {
 			limit = { exists = event_target:tts_thinker_empire }
 			event_target:tts_thinker_empire = {
 				add_modifier = { modifier = stella_tts_consensus_censure }
+				# Without the mandate it is no longer a purifier: fanatic or absolute xenophobia
+				# softens to xenophobia, which makes Fanatic Purifiers invalid, and invalid civics
+				# are removed. It becomes an ordinary (if unfriendly) empire that can negotiate.
+				if = {
+					limit = {
+						OR = {
+							has_ethic = ethic_fanatic_xenophobe
+							has_ethic = ethic_absolute_xenophobe
+						}
+					}
+					if = {
+						limit = { has_ethic = ethic_fanatic_xenophobe }
+						country_remove_ethic = ethic_fanatic_xenophobe
+					}
+					if = {
+						limit = { has_ethic = ethic_absolute_xenophobe }
+						country_remove_ethic = ethic_absolute_xenophobe
+					}
+					country_add_ethic = ethic_xenophobe
+				}
+				change_government = {
+					cooldown = no
+					remove_invalid_civics = yes
+				}
+				# Any task force still in the field is recalled.
+				every_owned_fleet = {
+					limit = {
+						OR = {
+							has_fleet_flag = stella_tts_ceph_mothership
+							has_fleet_flag = stella_tts_ceph_raiders
+						}
+					}
+					destroy_fleet = this
+				}
 			}
+			remove_global_flag = stella_tts_ceph_war
+			# It stands down: its wars end (a purifier has no allies, so it is alone on its
+			# side), and it gives us a truce.
+			every_war = {
+				limit = {
+					OR = {
+						is_war_participant = { who = event_target:tts_thinker_empire side = attackers }
+						is_war_participant = { who = event_target:tts_thinker_empire side = defenders }
+					}
+				}
+				end_war_effect = yes
+			}
+			set_truce = { target = event_target:tts_thinker_empire type = war }
 		}
 		custom_tooltip = stella_tts_cons.8.a.tooltip
 	}

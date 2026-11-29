@@ -221,7 +221,7 @@
  stella_tts_cons.8.desc.success:0 "The Tentacles meet, mind to mind, in a way no human could follow. Ryouko does her best anyway. /Somatic-diversity and /Eukleia-chasing speak for her, /Ahimsa-extending presents Homura's document, and /Thinker-preserving is asked to open its mind on the matter of the first contact.\n\nIt refuses. That is answer enough. The Consensus withdraws its mandate, and /Thinker-preserving will have to fight on without the rest of its civilization behind it.\n\nRyouko comes home changed. She still teleports into rooms mid-sentence."
  stella_tts_cons.8.desc.partial:0 "The Tentacles meet, mind to mind, and listen to Ryouko's case. Too few speak for her. The Consensus will not withdraw its mandate on one human's word, but it agrees to review the matter, and /Thinker-preserving is told to hold its next campaign while it does.\n\nRyouko comes home tired, with a head full of alien science and the conviction that next time she will win."
  stella_tts_cons.8.a:0 "The war against us is over. Theirs is just beginning."
- stella_tts_cons.8.a.tooltip:0 "The Cephalopods launch no more enforcement campaigns. /Thinker-preserving is §RCensured by the Consensus§!."
+ stella_tts_cons.8.a.tooltip:0 "The Cephalopods launch no more enforcement campaigns. /Thinker-preserving is §RCensured by the Consensus§!, gives up purification (no longer Fanatic Purifiers), ends its wars and signs a truce with us."
  stella_tts_cons.8.b:0 "It is a start."
  stella_tts_cons.8.b.tooltip:0 "The Cephalopods launch no new campaigns for 10 years."
 

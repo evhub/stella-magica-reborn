@@ -131,6 +131,17 @@ country_event = {
 		}
 		if = {
 			limit = { has_global_flag = stella_tts_ceph_war }
+			# Enforcement means war: make contact if needed, then declare it. Without a war the task
+			# force could not attack anything.
+			establish_communications_no_message = event_target:tts_ceph_first_target
+			event_target:tts_ceph_first_target = { establish_communications_no_message = root }
+			if = {
+				limit = { NOT = { is_at_war_with = event_target:tts_ceph_first_target } }
+				declare_war = {
+					target = event_target:tts_ceph_first_target
+					attacker_war_goal = wg_cleansing
+				}
+			}
 			# The mothership and its guard hold the forward position.
 			create_fleet = {
 				name = "NAME_tts_Ceph_Mothership_Fleet"
@@ -261,9 +272,29 @@ country_event = {
 			country_event = { id = stella_tts_ceph.10 days = 720 }
 		}
 		else = {
-			# The mothership is gone: this campaign is over.
+			# The mothership is gone: this campaign is over. The task force withdraws: the war with
+			# the target ends and a truce follows (the cooldown keeps the next campaign far off).
 			remove_global_flag = stella_tts_ceph_war
 			tts_ceph_remove_mine = yes
+			if = {
+				limit = { exists = event_target:tts_ceph_first_target }
+				every_war = {
+					limit = {
+						OR = {
+							AND = {
+								is_war_participant = { who = root side = attackers }
+								is_war_participant = { who = event_target:tts_ceph_first_target side = defenders }
+							}
+							AND = {
+								is_war_participant = { who = root side = defenders }
+								is_war_participant = { who = event_target:tts_ceph_first_target side = attackers }
+							}
+						}
+					}
+					end_war_effect = yes
+				}
+				set_truce = { target = event_target:tts_ceph_first_target type = war }
+			}
 			set_global_flag = stella_tts_ceph_won
 			set_timed_global_flag = { flag = stella_tts_ceph_cooldown days = 7200 }
 			if = {

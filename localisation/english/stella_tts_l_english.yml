@@ -66,7 +66,7 @@
  stella_tts_ceph.3.a:0 "Sound the alarm. Every fleet to readiness."
  stella_tts_ceph.3.b:0 "Release the MSY's emergency cube reserves to the front."
  stella_tts_ceph.20.name:0 "The Mothership Falls"
- stella_tts_ceph.20.desc:0 "The great Cephalopod vessel breaks apart under concentrated fire, venting something that is not quite atmosphere into the void. The raiding swarms falter almost at once, as if a single will had been severed.\n\nThe wreck is still out there: a mountain of alien biology and machinery that nobody has ever examined up close. Our engineers are already arguing about who gets to go first."
+ stella_tts_ceph.20.desc:0 "The great Cephalopod vessel breaks apart under concentrated fire, venting something that is not quite atmosphere into the void. The raiding swarms falter almost at once, as if a single will had been severed.\n\nThe wreck is still out there: a mountain of alien biology and machinery that nobody has ever examined up close. Our engineers are already arguing about who gets to go first.\n\nWithout their mothership, the rest of the task force withdraws, and the guns fall silent. For now, the war is over."
  stella_tts_ceph.20.a:0 "Secure the wreck and begin the analysis."
  stella_tts_ceph.30.name:0 "Lessons from the Wreck"
  stella_tts_ceph.30.desc:0 "Months of careful dissection have given us our first real understanding of the Cephalopods' ships: layered armor that regrows, weapons tuned to frequencies our shields handle poorly, and a command structure that seems to be grown rather than built.\n\nWe still do not know what they want. But now we know how to hurt them."

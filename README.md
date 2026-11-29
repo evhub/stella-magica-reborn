@@ -92,6 +92,20 @@ game start. From year 60 they send enforcement fleets against empires with **Mag
 build above makes you a target. They are Fanatic Purifiers: they never negotiate. They show up in your
 galaxy even if you don't build for TtS.
 
+**Designing your own Cephalopods.** In the empire editor, give any non-gestalt empire the
+**Consensus Vanguard** origin. That unlocks the Thinker species traits (Mind Backups,
+Empathize-Opening, Emotionless). Everything else is up to you: portrait, name, ethics, civics, flag.
+Then, in the empire list:
+
+1. Set your empire's spawn setting to **Spawning Forced**.
+2. Set the built-in **/Thinker-preserving Tentacle** to **Spawning Forbidden**.
+
+At game start, one Consensus Vanguard empire becomes the Tentacle. It launches the campaigns and is the
+empire the other arcs refer to. A custom empire is picked first, and the built-in one only if there is
+none. If both spawn, the built-in one is just an ordinary Fanatic Purifier AI and never
+launches campaigns. Forbidding the built-in
+empire without making your own turns the Cephalopod War off. You can also play as your Cephalopods.
+
 ## New content: To the Stars
 
 Beyond the port, the mod adds new content inspired by Hieronym's Madoka Magica fanfic

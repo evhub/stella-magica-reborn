@@ -8,18 +8,47 @@
 
 namespace = stella_tts_ceph
 
-# Game start (Thinker empire): register the empire, its designs and its technological head start.
+# Game start (on_game_start): choose the /Thinker-preserving Tentacle. Any empire with the Consensus
+# Vanguard origin can be it, so players can design their own Cephalopods in the empire editor.
+# A custom one is preferred; the built-in preset (tts_thinker_preserving, country flag
+# tts_thinker_preset) is the fallback. Only one empire is the Tentacle: it alone launches campaigns
+# and is the empire the other arcs refer to.
+event = {
+	id = stella_tts_ceph.41
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		random_playable_country = {
+			limit = {
+				has_origin = origin_tts_thinker_vanguard
+				NOT = { has_country_flag = tts_thinker_preset }
+			}
+			set_country_flag = tts_thinker_preserving
+			save_global_event_target_as = tts_thinker_empire
+		}
+		if = {
+			limit = { NOT = { exists = event_target:tts_thinker_empire } }
+			random_playable_country = {
+				limit = { has_country_flag = tts_thinker_preset }
+				set_country_flag = tts_thinker_preserving
+				save_global_event_target_as = tts_thinker_empire
+			}
+		}
+	}
+}
+
+# Game start (any Consensus Vanguard empire): its designs and its technological head start.
 country_event = {
 	id = stella_tts_ceph.40
 	hide_window = yes
 	is_triggered_only = yes
 
 	trigger = {
-		has_country_flag = tts_thinker_preserving
+		has_origin = origin_tts_thinker_vanguard
 	}
 
 	immediate = {
-		save_global_event_target_as = tts_thinker_empire
 		give_technology = { tech = tech_lasers_2 message = no }
 		give_technology = { tech = tech_shields_2 message = no }
 		give_technology = { tech = tech_strike_craft_1 message = no }

@@ -1,5 +1,11 @@
 # To the Stars content: on_action hooks (merged with every other mod's hooks by the game)
 
+on_game_start = {
+	events = {
+		stella_tts_ceph.41
+	}
+}
+
 on_game_start_country = {
 	events = {
 		stella_tts_inst.1

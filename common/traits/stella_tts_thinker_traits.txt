@@ -1,10 +1,12 @@
-# To the Stars content: Thinker (Cephalopod) species traits. Event/preset only.
+# To the Stars content: Thinker (Cephalopod) species traits. In the empire editor, available only with the
+# Consensus Vanguard origin; never added or removed by genetic modification.
 # Inspired by Hieronym's "To the Stars". See docs/TTS_CONTENT.md.
 
 # Mind Backups: Thinker minds are backed up; a lost body is "bodyloss", not death.
 trait_tts_thinker_backups = {
 	cost = 0
-	initial = no
+	initial = yes
+	allowed_origins = { origin_tts_thinker_vanguard }
 	randomized = no
 	icon = "gfx/interface/icons/traits/trait_venerable.dds"
 	allowed_archetypes = { BIOLOGICAL }
@@ -21,7 +23,8 @@ trait_tts_thinker_backups = {
 # The foundation of Thinker civilization.
 trait_tts_empathize_opening = {
 	cost = 0
-	initial = no
+	initial = yes
+	allowed_origins = { origin_tts_thinker_vanguard }
 	randomized = no
 	icon = "gfx/interface/icons/traits/trait_charismatic.dds"
 	allowed_archetypes = { BIOLOGICAL }
@@ -35,7 +38,8 @@ trait_tts_empathize_opening = {
 # Emotionless: Thinkers claim not to share the human notion of emotions.
 trait_tts_emotionless = {
 	cost = 0
-	initial = no
+	initial = yes
+	allowed_origins = { origin_tts_thinker_vanguard }
 	randomized = no
 	icon = "gfx/interface/icons/traits/trait_conformists.dds"
 	allowed_archetypes = { BIOLOGICAL }

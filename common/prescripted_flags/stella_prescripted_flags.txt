@@ -13,5 +13,7 @@ stella_empire_tts_united_earth = {
 }
 
 stella_empire_tts_thinkers = {
-	flags = { tts_thinker_preserving }
+	# Marks the built-in Cephalopods. stella_tts_ceph.41 picks the empire that gets
+	# tts_thinker_preserving (a custom Consensus Vanguard empire if one exists, else this one).
+	flags = { tts_thinker_preset }
 }

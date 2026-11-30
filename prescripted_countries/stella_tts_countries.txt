@@ -76,7 +76,9 @@ tts_united_earth = {
 tts_thinker_preserving = {
 	name = "tts_thinker_preserving"
 	adjective = "tts_thinker_preserving_adj"
-	spawn_enabled = always # yes / no / always
+	# Not forced, so a custom Consensus Vanguard empire can replace it (stella_tts_ceph.41 picks
+	# a custom one first). Spawns like any other preset when there is room.
+	spawn_enabled = yes # yes / no / always
 	ignore_portrait_duplication = yes
 
 	ship_prefix = ""

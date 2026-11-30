@@ -87,8 +87,9 @@ visions (any ethics can).
 **Governance** comes only with The Unified Earth origin. With any other origin, everything except
 the Directorate's priorities and the TCF Conspiracy still works.
 
-**The Cephalopods need no setup.** Their empire, the /Thinker-preserving Tentacle, always spawns at
-game start. From year 60 they send enforcement fleets against empires with **Magical Legacy**, so the
+**The Cephalopods need no setup.** Their empire, the /Thinker-preserving Tentacle, is a preset that
+spawns at game start like the other presets. To be sure it appears, set it to **Spawning Forced** in
+the empire list. From year 60 they send enforcement fleets against empires with **Magical Legacy**, so the
 build above makes you a target. Each campaign is a war they declare on you; destroying the
 mothership ends it with a truce. They are Fanatic Purifiers: they never negotiate, until Ryouko wins over the Consensus. Then they
 give up purification and become an ordinary xenophobic empire: their wars end and they sign a truce with you. They show up in your
@@ -100,7 +101,8 @@ Empathize-Opening, Emotionless). Everything else is up to you: portrait, name, e
 Then, in the empire list:
 
 1. Set your empire's spawn setting to **Spawning Forced**.
-2. Set the built-in **/Thinker-preserving Tentacle** to **Spawning Forbidden**.
+2. Optionally set the built-in **/Thinker-preserving Tentacle** to **Spawning Forbidden**, so it
+   doesn't also appear as an extra empire.
 
 At game start, one Consensus Vanguard empire becomes the Tentacle. It launches the campaigns and is the
 empire the other arcs refer to. A custom empire is picked first, and the built-in one only if there is

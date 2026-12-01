@@ -41,6 +41,17 @@ the content makes its own choices. Every TtS object uses the `tts_` prefix (even
 
 Every wave passed `tools/validate.py` and `tools/test_validator.py` before it was committed.
 
+## Puella Magi leaders and Grief Studies
+
+Every TtS magical girl leader is a Puella Magi, the way the original mod's girls are
+(`tts_become_puella_magi` in `common/scripted_effects/stella_tts_effects.txt`). Girls the
+original drew (Mami, Yuma, Kyouko, Sayaka) get its PuellaMagi species and portrait. The rest
+join a "Puella Magi" subspecies of their own species, created once per base species
+(species flag `tts_puella_magi_of@<base>`). All of them also get the class magi trait.
+`stella_tts_puella.1` (monthly) converts girls from games in progress. Magical Legacy and
+Entropic Wardens empires start with Grief Studies (`stella_tts_inst.6`), so the grief cube
+resource is visible from the start.
+
 ## Ideas for later waves
 
 - A MagOps tradition tree or ascension perk. Needs icon art.

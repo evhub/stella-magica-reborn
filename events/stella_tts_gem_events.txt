@@ -50,6 +50,7 @@ country_event = {
 						if = { limit = { from = { has_leader_flag = stella_tts_misa } } set_leader_flag = stella_tts_misa }
 						if = { limit = { from = { has_leader_flag = stella_tts_meiqing } } set_leader_flag = stella_tts_meiqing }
 						if = { limit = { from = { has_leader_flag = stella_tts_sacnite } } set_leader_flag = stella_tts_sacnite }
+						tts_become_puella_magi = yes
 						save_global_event_target_as = tts_recovered_girl
 					}
 				}

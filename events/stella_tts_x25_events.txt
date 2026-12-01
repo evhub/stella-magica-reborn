@@ -99,6 +99,7 @@ country_event = {
 			set_leader_flag = stella_tts_sacnite
 			set_leader_flag = stella_tts_magical_girl
 			set_immortal = yes	# magical girls do not age
+			tts_become_puella_magi = yes
 			add_trait = { trait = leader_trait_tts_soul_mage show_message = no }
 		}
 		country_event = { id = stella_tts_x25.4 days = 60 }

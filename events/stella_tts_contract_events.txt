@@ -50,11 +50,15 @@ country_event = {
 			class = official
 			species = owner_main_species
 			name = random
+			gender = female
 			skill = 2
 			randomize_traits = no
 		}
 		last_created_leader = {
 			add_trait = { trait = leader_trait_tts_healer show_message = no }
+			set_leader_flag = stella_tts_magical_girl
+			set_immortal = yes	# magical girls do not age
+			tts_become_puella_magi = yes
 		}
 		ai_chance = { factor = 2 }
 	}
@@ -75,11 +79,15 @@ country_event = {
 			class = scientist
 			species = owner_main_species
 			name = random
+			gender = female
 			skill = 2
 			randomize_traits = no
 		}
 		last_created_leader = {
 			add_trait = { trait = leader_trait_tts_clairvoyant show_message = no }
+			set_leader_flag = stella_tts_magical_girl
+			set_immortal = yes	# magical girls do not age
+			tts_become_puella_magi = yes
 		}
 		ai_chance = { factor = 2 }
 	}

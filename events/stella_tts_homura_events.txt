@@ -82,6 +82,7 @@ country_event = {
 			set_leader_flag = stella_tts_misa
 			set_leader_flag = stella_tts_magical_girl
 			set_immortal = yes	# magical girls do not age
+			tts_become_puella_magi = yes
 			add_trait = { trait = leader_trait_tts_many_bodies show_message = no }
 			add_trait = { trait = leader_trait_tts_taccomp show_message = no }
 		}

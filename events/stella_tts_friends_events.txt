@@ -54,6 +54,7 @@ country_event = {
 			set_leader_flag = stella_tts_asami
 			set_leader_flag = stella_tts_magical_girl
 			set_immortal = yes	# magical girls do not age
+			tts_become_puella_magi = yes
 			add_trait = { trait = leader_trait_tts_gravity_mage show_message = no }
 			add_trait = { trait = leader_trait_tts_taccomp show_message = no }
 		}
@@ -110,6 +111,7 @@ country_event = {
 			set_leader_flag = stella_tts_asaka
 			set_leader_flag = stella_tts_magical_girl
 			set_immortal = yes	# magical girls do not age
+			tts_become_puella_magi = yes
 			add_trait = { trait = leader_trait_tts_barrier_mage show_message = no }
 			add_trait = { trait = leader_trait_tts_taccomp show_message = no }
 		}
@@ -163,6 +165,7 @@ country_event = {
 			set_leader_flag = stella_tts_nadya
 			set_leader_flag = stella_tts_magical_girl
 			set_immortal = yes	# magical girls do not age
+			tts_become_puella_magi = yes
 			add_trait = { trait = leader_trait_tts_telekinetic show_message = no }
 		}
 	}
@@ -214,6 +217,7 @@ country_event = {
 			set_leader_flag = stella_tts_patricia
 			set_leader_flag = stella_tts_magical_girl
 			set_immortal = yes	# magical girls do not age
+			tts_become_puella_magi = yes
 			add_trait = { trait = leader_trait_tts_drone_summoner show_message = no }
 		}
 	}
@@ -265,6 +269,7 @@ country_event = {
 			set_leader_flag = stella_tts_clarisse_vr
 			set_leader_flag = stella_tts_magical_girl
 			set_immortal = yes	# magical girls do not age
+			tts_become_puella_magi = yes
 			add_trait = { trait = leader_trait_tts_msy_historian show_message = no }
 		}
 	}
@@ -316,6 +321,7 @@ country_event = {
 			set_leader_flag = stella_tts_sayaka
 			set_leader_flag = stella_tts_magical_girl
 			set_immortal = yes	# magical girls do not age
+			tts_become_puella_magi = yes
 			add_trait = { trait = leader_trait_tts_msy_finance show_message = no }
 		}
 	}
@@ -371,6 +377,7 @@ country_event = {
 			set_leader_flag = stella_tts_simona
 			set_leader_flag = stella_tts_magical_girl
 			set_immortal = yes	# magical girls do not age
+			tts_become_puella_magi = yes
 			add_trait = { trait = leader_trait_tts_mind_reader show_message = no }
 			add_trait = { trait = leader_trait_tts_taccomp show_message = no }
 		}

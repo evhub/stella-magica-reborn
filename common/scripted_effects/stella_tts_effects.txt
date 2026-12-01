@@ -14,3 +14,118 @@ tts_ceph_remove_mine = {
 		event_target:tts_thinker_empire = { remove_modifier = stella_tts_blink_mining }
 	}
 }
+
+
+# Leader scope. Makes a To the Stars magical girl a Puella Magi, the way the original mod's girls
+# are: a species of her own with the Puella Magi trait (immortal leaders, +2 skill) and the magi
+# trait for her class. Girls the original mod drew (Mami, Yuma, Kyouko, Sayaka) get its portraits;
+# the rest keep their own species' look, in a "Puella Magi" subspecies shared by every girl of that
+# species. Safe to run more than once.
+tts_become_puella_magi = {
+	if = {
+		limit = { has_leader_flag = stella_tts_mami }
+		tts_puella_magi_drawn = { PORTRAIT = mami }
+	}
+	else_if = {
+		limit = { has_leader_flag = stella_tts_yuma }
+		tts_puella_magi_drawn = { PORTRAIT = yuma }
+	}
+	else_if = {
+		limit = { has_leader_flag = stella_tts_kyouko }
+		tts_puella_magi_drawn = { PORTRAIT = kyoko }
+	}
+	else_if = {
+		limit = { has_leader_flag = stella_tts_sayaka }
+		tts_puella_magi_drawn = { PORTRAIT = sayaka }
+	}
+	else = {
+		tts_puella_magi_subspecies = yes
+	}
+	tts_puella_magi_class_trait = yes
+}
+
+# Leader scope: her own Puella Magi species and portrait, as in the original's stella_leader.3-9.
+tts_puella_magi_drawn = {
+	if = {
+		limit = { NOT = { species = { has_trait = trait_magi } } }
+		create_species = {
+			name = "Puella Magi"
+			plural = "Puella Magi"
+			class = PuellaMagi
+			portrait = $PORTRAIT$
+			gender = female
+			can_be_modified = no
+			traits = {
+				trait = trait_pc_continental_preference
+				trait = trait_charismatic
+				trait = trait_magi
+			}
+		}
+		change_species = last_created_species
+	}
+	change_leader_portrait = $PORTRAIT$
+}
+
+# Leader scope: move her into the Puella Magi subspecies of her species, creating it if needed.
+tts_puella_magi_subspecies = {
+	if = {
+		limit = { NOT = { species = { has_trait = trait_magi } } }
+		species = { save_event_target_as = tts_pm_base }
+		if = {
+			limit = { any_galaxy_species = { has_species_flag = tts_puella_magi_of@event_target:tts_pm_base } }
+			random_galaxy_species = {
+				limit = { has_species_flag = tts_puella_magi_of@event_target:tts_pm_base }
+				save_event_target_as = tts_pm_species
+			}
+		}
+		else = {
+			event_target:tts_pm_base = {
+				create_species = {
+					name = "Puella Magi"
+					plural = "Puella Magi"
+					class = this
+					portrait = this
+					traits = this
+					gender = female
+					can_be_modified = no
+				}
+			}
+			last_created_species = {
+				change_species_characteristics = {
+					add_trait = trait_magi
+					add_traits_at_start_of_list = yes
+				}
+				set_species_flag = tts_puella_magi
+				set_species_flag = tts_puella_magi_of@event_target:tts_pm_base
+				save_event_target_as = tts_pm_species
+			}
+		}
+		change_species = event_target:tts_pm_species
+	}
+}
+
+# Leader scope: the original mod's class-specific magi trait (stella_leader.1).
+tts_puella_magi_class_trait = {
+	if = {
+		limit = {
+			NOR = {
+				has_trait = leader_trait_admiral_magi
+				has_trait = leader_trait_general_magi
+				has_trait = leader_trait_governor_magi
+				has_trait = leader_trait_scientist_magi
+			}
+		}
+		if = {
+			limit = { leader_class = commander }
+			add_trait = { trait = leader_trait_admiral_magi show_message = no }
+		}
+		else_if = {
+			limit = { leader_class = official }
+			add_trait = { trait = leader_trait_governor_magi show_message = no }
+		}
+		else_if = {
+			limit = { leader_class = scientist }
+			add_trait = { trait = leader_trait_scientist_magi show_message = no }
+		}
+	}
+}

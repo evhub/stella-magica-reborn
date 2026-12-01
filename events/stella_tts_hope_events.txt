@@ -83,6 +83,7 @@ country_event = {
 			set_leader_flag = stella_tts_kyouko
 			set_leader_flag = stella_tts_magical_girl
 			set_immortal = yes	# magical girls do not age
+			tts_become_puella_magi = yes
 			add_trait = { trait = leader_trait_tts_priestess_of_hope show_message = no }
 		}
 	}

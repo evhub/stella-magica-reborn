@@ -117,6 +117,19 @@ Beyond the port, the mod adds new content inspired by Hieronym's Madoka Magica f
 Hope, Shizuki Ryouko and her mission to the Thinker Consensus, a disclosure policy, new ship components and an origin. All of it uses the
 `tts_` prefix. See [docs/TTS_CONTENT.md](docs/TTS_CONTENT.md).
 
+**Magical girls are Puella Magi.** Every To the Stars magical girl leader (Ryouko, the
+Mitakihara Four, Asami and the other legendary girls, contract girls, the MagOps founder) is
+made a Puella Magi the way the original mod's girls are. She gets a species of her own with the
+Puella Magi trait (immortal, +2 skill) and the magi trait for her class. Mami, Yuma, Kyouko and
+Sayaka use the original mod's portraits. The others have no art of their own, so they keep their
+species' look in a "Puella Magi" subspecies. Girls who joined in a game already in progress are
+converted within a month (`stella_tts_puella.1`).
+
+**Grief Studies at the start.** Magical Legacy and Entropic Wardens empires start with Grief
+Studies. In the original it had to be researched. The grief cube resource stays hidden until the
+tech is known, and To the Stars content hands out grief cubes from the start
+(`stella_tts_inst.6`, which also catches games in progress).
+
 ## Tests
 
 - `python -I tools/validate.py`: static checks (parsing, encoding, references, modifiers,
@@ -159,7 +172,8 @@ civic, or as the Incubators. Then check:
 
 1. The opening story event (`stella_story.0`) appears, and the debug options event
    (`stella_debug.2`) offers its settings.
-2. Grief Cube Studies appears, and grief cubes show in the top bar once you can see them.
+2. Grief Cube Studies is already researched, and grief cubes show in the top bar
+   (with UI Overhaul Dynamic, in the strategic resources dropdown).
 3. Magi Organization Center: it can be built, its jobs fill, it produces grief cubes,
    and the Grief Cube Distribution decision works.
 4. The magi leaders the story creates get their traits, and those traits show icons.

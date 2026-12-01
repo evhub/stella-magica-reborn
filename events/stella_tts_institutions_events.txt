@@ -106,6 +106,7 @@ country_event = {
 			class = commander
 			species = owner_main_species
 			name = random
+			gender = female
 			skill = 3
 			randomize_traits = no
 		}
@@ -115,6 +116,9 @@ country_event = {
 				show_message = no
 			}
 			set_leader_flag = stella_tts_magops_founder
+			set_leader_flag = stella_tts_magical_girl
+			set_immortal = yes	# magical girls do not age
+			tts_become_puella_magi = yes
 		}
 	}
 }
@@ -132,5 +136,27 @@ country_event = {
 
 	immediate = {
 		give_technology = { tech = tech_tts_cortical_implants }
+	}
+}
+
+# Game start and monthly (Magical Legacy or Entropic Wardens): these empires have always known
+# about grief cubes, so they start with Grief Studies. The grief cube resource is hidden until that
+# tech is researched, and the MSY charter and the Incubators hand out grief cubes from the start.
+# The monthly hook also catches games already in progress.
+country_event = {
+	id = stella_tts_inst.6
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			has_valid_civic = civic_magical_legacy
+			has_valid_civic = civic_hive_entropic_wardens
+		}
+		NOT = { has_technology = stella_tech_grief_studies }
+	}
+
+	immediate = {
+		give_technology = { tech = stella_tech_grief_studies message = no }
 	}
 }

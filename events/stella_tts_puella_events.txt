@@ -1,0 +1,41 @@
+# To the Stars content: magical girls are Puella Magi, as in the original Stella Magica.
+# Inspired by Hieronym's "To the Stars". See tts_become_puella_magi.
+
+namespace = stella_tts_puella
+
+# Monthly (any country): convert magical girls who joined before they were made Puella Magi,
+# including the unnamed contract girls and the MagOps founder, who were not flagged then.
+country_event = {
+	id = stella_tts_puella.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		any_owned_leader = {
+			OR = {
+				has_leader_flag = stella_tts_magical_girl
+				has_leader_flag = stella_tts_magops_founder
+				has_trait = leader_trait_tts_healer
+				has_trait = leader_trait_tts_clairvoyant
+			}
+			NOT = { species = { has_trait = trait_magi } }
+		}
+	}
+
+	immediate = {
+		every_owned_leader = {
+			limit = {
+				OR = {
+					has_leader_flag = stella_tts_magical_girl
+					has_leader_flag = stella_tts_magops_founder
+					has_trait = leader_trait_tts_healer
+					has_trait = leader_trait_tts_clairvoyant
+				}
+				NOT = { species = { has_trait = trait_magi } }
+			}
+			set_leader_flag = stella_tts_magical_girl
+			set_immortal = yes
+			tts_become_puella_magi = yes
+		}
+	}
+}

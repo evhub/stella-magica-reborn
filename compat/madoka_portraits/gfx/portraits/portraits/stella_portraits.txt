@@ -1,0 +1,477 @@
+# Stella Magica Reborn - Madoka portraits compatibility (Protection of the Circle, Workshop 3250607992).
+# Replaces Stella Magica Reborn's file of the same path: the Madoka-cast portrait groups use
+# that mod's portraits (defined in its madoka_mahoshoujo1.txt), and stella_tts_shoujo gives
+# To the Stars magical girls its generic magical girl portraits. Yuma and Kyubey keep Stella's.
+portraits = {
+	mado = {texturefile = "gfx/models/portraits/stella/madoka.dds"}
+	saya = {texturefile = "gfx/models/portraits/stella/sayaka.dds"}
+	mam = {texturefile = "gfx/models/portraits/stella/mami.dds"}
+	kyo = {texturefile = "gfx/models/portraits/stella/kyoko.dds"}
+	homu = {texturefile = "gfx/models/portraits/stella/homura.dds"}
+	yum = {texturefile = "gfx/models/portraits/stella/yuma.dds"}
+	
+	qb1 = {texturefile = "gfx/models/portraits/stella/kyubey1.dds"}
+	qb2 = {texturefile = "gfx/models/portraits/stella/kyubey2.dds"}
+	qb3 = {texturefile = "gfx/models/portraits/stella/kyubey3.dds"}
+}
+
+portrait_groups = {
+	#i don't know if I have to do all this, but just in case....
+	stella_kyubey = {
+		default = qb1
+		game_setup = {
+			add = {
+				portraits = {
+					qb1
+					qb2
+					qb3
+				}
+			}	
+		
+		}
+		
+		species = {
+			add = {
+				portraits = {
+				qb1
+				qb2
+				qb3
+				}
+			}
+		}
+		
+		pop = {
+			add = {
+				portraits = {
+				qb1
+				qb2
+				qb3
+				}
+			}
+		}
+        
+        leader = {
+			add = {
+				portraits = {
+				qb1
+				qb2
+				qb3
+				}
+			}
+		}
+        
+        ruler = {
+			add = {
+				portraits = {
+				qb1
+				qb2
+				qb3
+				}
+			}
+		}
+		
+	}
+
+	
+
+	stella_madoka = {
+		default = madoka1
+		game_setup = {
+			add = {
+				portraits = {
+					madoka1
+					madoka2
+					madoka3
+					madoka4
+					madoka5
+				}
+			}
+		}
+		species = {
+			add = {
+				portraits = {
+					madoka1
+					madoka2
+					madoka3
+					madoka4
+					madoka5
+				}
+			}
+		}
+		pop = {
+			add = {
+				portraits = {
+					madoka1
+					madoka2
+					madoka3
+					madoka4
+					madoka5
+				}
+			}
+		}
+		leader = {
+			add = {
+				portraits = {
+					madoka1
+					madoka2
+					madoka3
+					madoka4
+					madoka5
+				}
+			}
+		}
+		ruler = {
+			add = {
+				portraits = {
+					madoka1
+					madoka2
+					madoka3
+					madoka4
+					madoka5
+				}
+			}
+		}
+	}
+	stella_sayaka = {
+		default = sayaka1
+		game_setup = {
+			add = {
+				portraits = {
+					sayaka1
+					sayaka2
+					sayaka3
+				}
+			}
+		}
+		species = {
+			add = {
+				portraits = {
+					sayaka1
+					sayaka2
+					sayaka3
+				}
+			}
+		}
+		pop = {
+			add = {
+				portraits = {
+					sayaka1
+					sayaka2
+					sayaka3
+				}
+			}
+		}
+		leader = {
+			add = {
+				portraits = {
+					sayaka1
+					sayaka2
+					sayaka3
+				}
+			}
+		}
+		ruler = {
+			add = {
+				portraits = {
+					sayaka1
+					sayaka2
+					sayaka3
+				}
+			}
+		}
+	}
+	stella_mami = {
+		default = mami1
+		game_setup = {
+			add = {
+				portraits = {
+					mami1
+					mami2
+					mami3
+				}
+			}
+		}
+		species = {
+			add = {
+				portraits = {
+					mami1
+					mami2
+					mami3
+				}
+			}
+		}
+		pop = {
+			add = {
+				portraits = {
+					mami1
+					mami2
+					mami3
+				}
+			}
+		}
+		leader = {
+			add = {
+				portraits = {
+					mami1
+					mami2
+					mami3
+				}
+			}
+		}
+		ruler = {
+			add = {
+				portraits = {
+					mami1
+					mami2
+					mami3
+				}
+			}
+		}
+	}
+	stella_kyoko = {
+		default = kyoko1
+		game_setup = {
+			add = {
+				portraits = {
+					kyoko1
+					kyoko2
+				}
+			}
+		}
+		species = {
+			add = {
+				portraits = {
+					kyoko1
+					kyoko2
+				}
+			}
+		}
+		pop = {
+			add = {
+				portraits = {
+					kyoko1
+					kyoko2
+				}
+			}
+		}
+		leader = {
+			add = {
+				portraits = {
+					kyoko1
+					kyoko2
+				}
+			}
+		}
+		ruler = {
+			add = {
+				portraits = {
+					kyoko1
+					kyoko2
+				}
+			}
+		}
+	}
+	stella_homura = {
+		default = homura1
+		game_setup = {
+			add = {
+				portraits = {
+					homura1
+					homura2
+					homura3
+					homura4
+					homura5
+					homura6
+					homura7
+				}
+			}
+		}
+		species = {
+			add = {
+				portraits = {
+					homura1
+					homura2
+					homura3
+					homura4
+					homura5
+					homura6
+					homura7
+				}
+			}
+		}
+		pop = {
+			add = {
+				portraits = {
+					homura1
+					homura2
+					homura3
+					homura4
+					homura5
+					homura6
+					homura7
+				}
+			}
+		}
+		leader = {
+			add = {
+				portraits = {
+					homura1
+					homura2
+					homura3
+					homura4
+					homura5
+					homura6
+					homura7
+				}
+			}
+		}
+		ruler = {
+			add = {
+				portraits = {
+					homura1
+					homura2
+					homura3
+					homura4
+					homura5
+					homura6
+					homura7
+				}
+			}
+		}
+	}
+	stella_yuma = {
+	 default = yum
+		game_setup = {
+			add = {
+				portraits = {
+					yum
+				}
+			}	
+		
+		}
+		
+		species = {
+			add = {
+				portraits = {
+				yum
+				}
+			}
+		}
+		
+		pop = {
+			add = {
+				portraits = {
+				yum
+				}
+			}
+		}
+        
+        leader = {
+			add = {
+				portraits = {
+				yum
+				}
+			}
+		}
+        
+        ruler = {
+			add = {
+				portraits = {
+				yum
+				}
+			}
+		}
+		
+	}
+	
+
+	# To the Stars magical girls without canon art (tts_puella_magi_generic_portrait).
+	stella_tts_shoujo = {
+		default = shoujo1
+		game_setup = {
+			add = {
+				portraits = {
+					shoujo1
+					shoujo2
+					shoujo3
+					shoujo4
+					shoujo5
+					shoujo6
+					shoujo7
+					shoujo8
+					shoujo9
+					shoujo10
+					shoujo11
+				}
+			}
+		}
+		species = {
+			add = {
+				portraits = {
+					shoujo1
+					shoujo2
+					shoujo3
+					shoujo4
+					shoujo5
+					shoujo6
+					shoujo7
+					shoujo8
+					shoujo9
+					shoujo10
+					shoujo11
+				}
+			}
+		}
+		pop = {
+			add = {
+				portraits = {
+					shoujo1
+					shoujo2
+					shoujo3
+					shoujo4
+					shoujo5
+					shoujo6
+					shoujo7
+					shoujo8
+					shoujo9
+					shoujo10
+					shoujo11
+				}
+			}
+		}
+		leader = {
+			add = {
+				portraits = {
+					shoujo1
+					shoujo2
+					shoujo3
+					shoujo4
+					shoujo5
+					shoujo6
+					shoujo7
+					shoujo8
+					shoujo9
+					shoujo10
+					shoujo11
+				}
+			}
+		}
+		ruler = {
+			add = {
+				portraits = {
+					shoujo1
+					shoujo2
+					shoujo3
+					shoujo4
+					shoujo5
+					shoujo6
+					shoujo7
+					shoujo8
+					shoujo9
+					shoujo10
+					shoujo11
+				}
+			}
+		}
+	}
+}

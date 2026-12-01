@@ -19,27 +19,29 @@ tts_ceph_remove_mine = {
 # Leader scope. Makes a To the Stars magical girl a Puella Magi, the way the original mod's girls
 # are: a species of her own with the Puella Magi trait (immortal leaders, +2 skill) and the magi
 # trait for her class. Girls the original mod drew (Mami, Yuma, Kyouko, Sayaka) get its portraits;
-# the rest keep their own species' look, in a "Puella Magi" subspecies shared by every girl of that
-# species. Safe to run more than once.
+# the rest join a "Puella Magi" subspecies shared by every girl of that species, and keep their
+# species' look unless a portrait compatibility submod provides magical girl portraits
+# (tts_puella_magi_generic_portrait, compat/madoka_portraits). Safe to run more than once.
 tts_become_puella_magi = {
 	if = {
 		limit = { has_leader_flag = stella_tts_mami }
-		tts_puella_magi_drawn = { PORTRAIT = mami }
+		tts_puella_magi_drawn = { PORTRAIT = stella_mami }
 	}
 	else_if = {
 		limit = { has_leader_flag = stella_tts_yuma }
-		tts_puella_magi_drawn = { PORTRAIT = yuma }
+		tts_puella_magi_drawn = { PORTRAIT = stella_yuma }
 	}
 	else_if = {
 		limit = { has_leader_flag = stella_tts_kyouko }
-		tts_puella_magi_drawn = { PORTRAIT = kyoko }
+		tts_puella_magi_drawn = { PORTRAIT = stella_kyoko }
 	}
 	else_if = {
 		limit = { has_leader_flag = stella_tts_sayaka }
-		tts_puella_magi_drawn = { PORTRAIT = sayaka }
+		tts_puella_magi_drawn = { PORTRAIT = stella_sayaka }
 	}
 	else = {
 		tts_puella_magi_subspecies = yes
+		tts_puella_magi_generic_portrait = yes
 	}
 	tts_puella_magi_class_trait = yes
 }

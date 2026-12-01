@@ -119,7 +119,7 @@ country_event = {
 		create_species = {
 			name = "Puella Magi"
 			class = PuellaMagi
-			portrait = mami
+			portrait = stella_mami
 			traits = {
 				trait = trait_pc_continental_preference 
 				trait = trait_charismatic
@@ -165,7 +165,7 @@ country_event = {
 		create_species = {
 			name = "Puella Magi"
 			class = PuellaMagi
-			portrait = kyoko
+			portrait = stella_kyoko
 			traits = {
 				trait = trait_pc_continental_preference 
 				trait = trait_charismatic
@@ -209,7 +209,7 @@ country_event = {
 		create_species = {
 			name = "Puella Magi"
 			class = PuellaMagi
-			portrait = yuma
+			portrait = stella_yuma
 			traits = {
 				trait = trait_pc_continental_preference 
 				trait = trait_charismatic
@@ -254,7 +254,7 @@ country_event = {
 		create_species = {
 			name = "Puella Magi"
 			class = PuellaMagi
-			portrait = homura
+			portrait = stella_homura
 			traits = {
 				trait = trait_pc_continental_preference 
 				trait = trait_charismatic
@@ -297,7 +297,7 @@ country_event = {
 			create_species = {
 				name = "Puella Magi"
 				class = PuellaMagi
-				portrait = sayaka
+				portrait = stella_sayaka
 				traits = {
 					trait = trait_pc_continental_preference 
 					trait = trait_charismatic
@@ -341,7 +341,7 @@ country_event = {
 			create_species = {
 				name = "Puella Magi"
 				class = PuellaMagi
-				portrait = madoka
+				portrait = stella_madoka
 				traits = {
 					trait = trait_pc_continental_preference 
 					trait = trait_charismatic
@@ -385,7 +385,7 @@ country_event = {
 			create_species = {
 				name = "Puella Magi"
 				class = PuellaMagi
-				portrait = madoka
+				portrait = stella_madoka
 				traits = {
 					trait = trait_pc_continental_preference 
 					trait = trait_charismatic
@@ -466,7 +466,7 @@ country_event = {
 	}
 	
 	picture_event_data = {
-		portrait = madoka
+		portrait = stella_madoka
 		room = mado_room
 	}
 	
@@ -525,7 +525,7 @@ country_event = {
 	force_open = yes
 	
 	picture_event_data = {
-		portrait = madoka
+		portrait = stella_madoka
 		room = mado_room
 	}
 	
@@ -556,7 +556,7 @@ country_event = {
 	force_open = yes
 	
 	picture_event_data = {
-		portrait = madoka
+		portrait = stella_madoka
 		room = mado_room
 	}
 	
@@ -680,7 +680,7 @@ country_event = {
 	force_open = yes
 	
 	picture_event_data = {
-		portrait = madoka
+		portrait = stella_madoka
 		room = mado_room
 	}
 	
@@ -729,7 +729,7 @@ country_event = {
 	force_open = yes
 	
 	picture_event_data = {
-		portrait = madoka
+		portrait = stella_madoka
 		room = mado_room
 	}
 	
@@ -807,7 +807,7 @@ country_event = {
 	force_open = yes
 	
 	picture_event_data = {
-		portrait = madoka
+		portrait = stella_madoka
 		room = mado_room
 	}
 	

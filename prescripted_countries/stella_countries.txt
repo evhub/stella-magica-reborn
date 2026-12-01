@@ -83,7 +83,7 @@ incubators_stella = {
 	
 	species = {
 		class="Incubator"
-		portrait="kyubey"
+		portrait="stella_kyubey"
 		name = "Incubator" 
 		plural = "Incubators" 
 		adjective = "Incubator" 

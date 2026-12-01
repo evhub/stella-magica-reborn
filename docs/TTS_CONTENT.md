@@ -48,7 +48,15 @@ Every TtS magical girl leader is a Puella Magi, the way the original mod's girls
 original drew (Mami, Yuma, Kyouko, Sayaka) get its PuellaMagi species and portrait. The rest
 join a "Puella Magi" subspecies of their own species, created once per base species
 (species flag `tts_puella_magi_of@<base>`). All of them also get the class magi trait.
-`stella_tts_puella.1` (monthly) converts girls from games in progress. Magical Legacy and
+`stella_tts_puella.1` (monthly) converts girls from games in progress, and
+`stella_tts_puella.2` (console) rebuilds them on demand. Portrait groups are named `stella_*` so
+they cannot collide with other mods' groups; `compat/madoka_portraits` is an optional submod that
+replaces `stella_portraits.txt` and `stella_tts_portrait_hooks.txt` to use 圆环的庇护's portraits.
+
+**Balance.** Consensus Vanguard ships: +30 evasion, +20% damage, +25% hull (origin). Task forces:
+mothership + 4 Leviathans; swarms of 5 (+1) Skirmishers and 3 Harriers; incursion of 4 Leviathans
+and 6 Harriers. `leader_trait_admiral_magi` (every magical girl commander): +30 tracking, +15% fire
+rate, +10% damage. Blink Interdiction: +10 tracking. Magical Legacy and
 Entropic Wardens empires start with Grief Studies (`stella_tts_inst.6`), so the grief cube
 resource is visible from the start.
 

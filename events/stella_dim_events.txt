@@ -22,7 +22,7 @@ country_event = {
 	}
 	
 	picture_event_data = {
-		portrait = homura
+		portrait = stella_homura
 		room = ethic_spaceship_room
 	}
 	
@@ -44,7 +44,7 @@ country_event = {
 	diplomatic = yes
 	
 	picture_event_data = {
-		portrait = homura
+		portrait = stella_homura
 		room = ethic_spaceship_room
 	}
 	
@@ -66,7 +66,7 @@ country_event = {
 	diplomatic = yes
 	
 	picture_event_data = {
-		portrait = homura
+		portrait = stella_homura
 		room = ethic_spaceship_room
 	}
 	
@@ -304,7 +304,7 @@ country_event = {
 	diplomatic = yes
 	
 	picture_event_data = {
-		portrait = sayaka
+		portrait = stella_sayaka
 		room = personality_erudite_explorers_room
 		#planet_background = pc_junkheap_sky # PORT: no such planet class in 4.6 vanilla or this mod; removed so the room shows its default background
 	}
@@ -326,7 +326,7 @@ country_event = {
 	diplomatic = yes
 	
 	picture_event_data = {
-		portrait = sayaka
+		portrait = stella_sayaka
 		#planet_background = pc_junkheap_sky # PORT: no such planet class in 4.6 vanilla or this mod; removed so the room shows its default background
 	}
 	
@@ -347,7 +347,7 @@ country_event = {
 	diplomatic = yes
 	
 	picture_event_data = {
-		portrait = sayaka
+		portrait = stella_sayaka
 		room = personality_erudite_explorers_room
 		#planet_background = pc_junkheap_sky # PORT: no such planet class in 4.6 vanilla or this mod; removed so the room shows its default background
 	}
@@ -369,7 +369,7 @@ country_event = {
 	diplomatic = yes
 	
 	picture_event_data = {
-		portrait = sayaka
+		portrait = stella_sayaka
 		room = personality_erudite_explorers_room
 		#planet_background = pc_junkheap_sky # PORT: no such planet class in 4.6 vanilla or this mod; removed so the room shows its default background
 	}

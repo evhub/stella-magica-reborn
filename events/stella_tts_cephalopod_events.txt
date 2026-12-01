@@ -155,7 +155,7 @@ country_event = {
 						graphical_culture = "molluscoid_01"
 					}
 					while = {
-						count = 2
+						count = 4	# TtS balance: was 2
 						create_ship = {
 							name = random
 							design = "NAME_tts_Ceph_Leviathan"
@@ -324,7 +324,7 @@ country_event = {
 				set_owner = root
 				set_fleet_flag = stella_tts_ceph_raiders
 				while = {
-					count = 3
+					count = 5	# TtS balance: was 3
 					create_ship = {
 						name = random
 						design = "NAME_tts_Ceph_Skirmisher"
@@ -347,7 +347,7 @@ country_event = {
 					}
 				}
 				while = {
-					count = 2
+					count = 3	# TtS balance: was 2
 					create_ship = {
 						name = random
 						design = "NAME_tts_Ceph_Harrier"
@@ -434,7 +434,7 @@ country_event = {
 				set_fleet_flag = stella_tts_ceph_raiders
 				set_fleet_flag = stella_tts_ceph_incursion
 				while = {
-					count = 2
+					count = 4	# TtS balance: was 2
 					create_ship = {
 						name = random
 						design = "NAME_tts_Ceph_Leviathan"
@@ -442,7 +442,7 @@ country_event = {
 					}
 				}
 				while = {
-					count = 4
+					count = 6	# TtS balance: was 4
 					create_ship = {
 						name = random
 						design = "NAME_tts_Ceph_Harrier"

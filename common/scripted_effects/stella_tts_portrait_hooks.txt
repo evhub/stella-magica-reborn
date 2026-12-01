@@ -1,0 +1,11 @@
+# To the Stars content: portrait hooks for compatibility submods.
+# A submod that provides magical girl portraits replaces this whole file (same path, loaded after
+# Stella Magica Reborn). See compat/madoka_portraits.
+
+# Leader scope: portrait for a magical girl the original mod has no art for. Without a portrait
+# submod she keeps her species' look.
+tts_puella_magi_generic_portrait = {
+	if = {
+		limit = { always = no }
+	}
+}

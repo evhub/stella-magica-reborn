@@ -181,7 +181,7 @@
  trait_tts_emotionless_desc:0 "Thinkers say they do not have emotions as humans understand them. Their discipline is total."
  origin_tts_thinker_vanguard:0 "Consensus Vanguard"
  origin_tts_thinker_vanguard_desc:0 "This empire is only the forward edge of the Thinker Consensus, a civilization of over a trillion minds. Its ships carry technology far beyond anything its neighbours have built."
- origin_tooltip_tts_thinker_vanguard_effects:0 "Ship shields +15%\nShip armor regenerates +3 per day\nShip weapon range +10%\nStarts with improved lasers, shields, strike craft and destroyers\nCan take the Thinker species traits\n\n§HThis empire becomes the /Thinker-preserving Tentacle§!: from year 60 it sends enforcement fleets against empires with Magical Legacy. It replaces the built-in Cephalopods in that role (one Tentacle per galaxy)."
+ origin_tooltip_tts_thinker_vanguard_effects:0 "§YBlink drives§!: ship evasion +30\nShip weapon damage +20%\nShip hull +25%\nShip shields +15%\nShip armor regenerates +3 per day\nShip weapon range +10%\nStarts with improved lasers, shields, strike craft and destroyers\nCan take the Thinker species traits\n\n§HThis empire becomes the /Thinker-preserving Tentacle§!: from year 60 it sends enforcement fleets against empires with Magical Legacy. It replaces the built-in Cephalopods in that role (one Tentacle per galaxy)."
 
  # --- The Consensus ---
  leader_trait_tts_consensus_envoy:0 "Consensus Envoy"
@@ -459,7 +459,7 @@
  tech_tts_blink_theory:0 "Blink Theory"
  tech_tts_blink_theory_desc:0 "How the Cephalopods cross space without hyperlanes, pieced together from what they left behind. Only researchable after recovering pieces of a harvester or studying a mothership wreck."
  tech_tts_blink_interdiction:0 "Blink Interdiction"
- tech_tts_blink_interdiction_desc:0 "Fields that pull blinking ships out of their jumps before they finish. Every §YCephalopod raiding swarm§! sent against us arrives one ship short."
+ tech_tts_blink_interdiction_desc:0 "Fields that pull blinking ships out of their jumps before they finish. Every §YCephalopod raiding swarm§! sent against us arrives one ship short, and our gunners learn to track blinking ships (ship tracking +10)."
  tech_tts_project_armstrong:0 "Project Armstrong"
  tech_tts_project_armstrong_desc:0 "Long-range wormholes, stable long enough to send a strike team through. Unlocks the §YArmstrong Jumpstrike§! decision."
  decision_tts_armstrong_jumpstrike:0 "Armstrong Jumpstrike"

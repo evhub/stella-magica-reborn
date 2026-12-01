@@ -65,8 +65,12 @@ leader_trait_admiral_magi = {
 	}
 	immortal_leaders = yes
 	randomized = no
+	# TtS balance: magical girls are what it takes to beat the Cephalopods. Her precognition
+	# tracks blinking ships (+30 tracking cancels their blink drives).
 	fleet_modifier = {
-		ship_fire_rate_mult = 0.05
+		ship_fire_rate_mult = 0.15
+		ship_weapon_damage = 0.10
+		ship_tracking_add = 30
 	}
 	leader_class = { commander }
 	ai_weight = 100

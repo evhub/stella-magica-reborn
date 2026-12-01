@@ -45,7 +45,7 @@ country_event = {
 	diplomatic = yes
 	
 	picture_event_data = {
-		portrait = madoka
+		portrait = stella_madoka
 		room = black_hole_orbit_room
 	}
 	
@@ -67,7 +67,7 @@ country_event = {
 	diplomatic = yes
 	
 	picture_event_data = {
-		portrait = madoka
+		portrait = stella_madoka
 		room = black_hole_orbit_room
 	}
 	
@@ -89,7 +89,7 @@ country_event = {
 	diplomatic = yes
 	
 	picture_event_data = {
-		portrait = madoka
+		portrait = stella_madoka
 		room = black_hole_orbit_room
 	}
 	
@@ -115,7 +115,7 @@ country_event = {
 	diplomatic = yes
 	
 	picture_event_data = {
-		portrait = madoka
+		portrait = stella_madoka
 		room = black_hole_orbit_room
 	}
 	

@@ -74,9 +74,15 @@ origin_tts_thinker_vanguard = {
 
 	random_weight = { base = 0 }
 
+	# Blink drives: their ships flicker out of the way of incoming fire (+30 evasion). Only a
+	# commander who can see the next jump coming (a magical girl: leader_trait_admiral_magi gives
+	# +30 tracking) can reliably hit them.
 	modifier = {
 		ship_shield_mult = 0.15
 		ship_armor_regen_add_static = 3
 		ship_weapon_range_mult = 0.10
+		ship_evasion_add = 30
+		ship_weapon_damage = 0.20
+		ship_hull_mult = 0.25
 	}
 }

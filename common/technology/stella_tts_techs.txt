@@ -228,6 +228,7 @@ tech_tts_blink_interdiction = {
 	prerequisites = { "tech_tts_blink_theory" }
 
 	modifier = {
+		ship_tracking_add = 10	# a partial answer to Cephalopod blink drives
 		starbase_defense_platform_capacity_add = 1
 	}
 

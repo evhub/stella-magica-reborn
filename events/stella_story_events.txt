@@ -610,7 +610,7 @@ country_event = {
 
 
 	picture_event_data = {
-		portrait = homura
+		portrait = stella_homura
 		room = ethic_spaceship_room
 		planet_background = pc_arctic # PORT: was GFX_evt_arctic (an event picture, not a planet class); pc_arctic gives the intended arctic backdrop
 	}
@@ -657,7 +657,7 @@ country_event = {
 
 
 	picture_event_data = {
-		portrait = homura
+		portrait = stella_homura
 		room = ethic_spaceship_room
 		planet_background = pc_arctic # PORT: was GFX_evt_arctic (an event picture, not a planet class); pc_arctic gives the intended arctic backdrop
 	}
@@ -692,7 +692,7 @@ country_event = {
 
 
 	picture_event_data = {
-		portrait = homura
+		portrait = stella_homura
 		room = ethic_spaceship_room
 		planet_background = pc_arctic # PORT: was GFX_evt_arctic (an event picture, not a planet class); pc_arctic gives the intended arctic backdrop
 	}

@@ -8,12 +8,12 @@ stella_puella_magi = {
 		playable = { always = no }		# event-only species, as in the original
 		randomizable = { always = no }
 		portraits = {
-			"madoka"
-			"sayaka"
-			"mami"
-			"kyoko"
-			"homura"
-			"yuma"
+			"stella_madoka"
+			"stella_sayaka"
+			"stella_mami"
+			"stella_kyoko"
+			"stella_homura"
+			"stella_yuma"
 		}
 	}
 }
@@ -22,6 +22,6 @@ stella_incubators = {
 	species_class = Incubator
 
 	portraits = {
-		"kyubey"
+		"stella_kyubey"
 	}
 }

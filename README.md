@@ -123,7 +123,21 @@ made a Puella Magi the way the original mod's girls are. She gets a species of h
 Puella Magi trait (immortal, +2 skill) and the magi trait for her class. Mami, Yuma, Kyouko and
 Sayaka use the original mod's portraits. The others have no art of their own, so they keep their
 species' look in a "Puella Magi" subspecies. Girls who joined in a game already in progress are
-converted within a month (`stella_tts_puella.1`).
+converted within a month (`stella_tts_puella.1`). To rebuild them right away, for example after
+adding the portrait submod mid-game, open the console and run `event stella_tts_puella.2`.
+
+**Optional: Madoka portraits.** With [圆环的庇护](https://steamcommunity.com/sharedfiles/filedetails/?id=3250607992)
+installed, add the submod in [compat/madoka_portraits](compat/madoka_portraits) and load it after
+both mods. The original's Madoka, Homura, Sayaka, Kyoko and Mami then use that mod's portraits, and
+every other To the Stars magical girl gets one of its magical girl portraits.
+
+**The Cephalopods hit hard, and magical girls are the answer.** Cephalopod ships have blink
+drives: +30 evasion, +20% weapon damage and +25% hull, on top of their shields, armor regeneration
+and range. Their task forces are large: a mothership with 4 Leviathans, raiding swarms of 5-6
+Skirmishers and 3 Harriers, and later an incursion of 4 Leviathans and 6 Harriers. A magical girl
+in command of a fleet gives +30 tracking, which cancels the blink drives, plus +15% fire rate and
++10% damage. Without one, your ships miss far more often. Blink Interdiction gives every ship +10
+tracking, a partial answer.
 
 **Grief Studies at the start.** Magical Legacy and Entropic Wardens empires start with Grief
 Studies. In the original it had to be researched. The grief cube resource stays hidden until the

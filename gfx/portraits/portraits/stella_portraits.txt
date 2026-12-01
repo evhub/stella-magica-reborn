@@ -1,3 +1,5 @@
+# PORT: portrait groups renamed stella_* so they cannot collide with other mods' groups
+# (Anime Collection also defines "madoka" and "kyubey").
 portraits = {
 	mado = {texturefile = "gfx/models/portraits/stella/madoka.dds"}
 	saya = {texturefile = "gfx/models/portraits/stella/sayaka.dds"}
@@ -13,7 +15,7 @@ portraits = {
 
 portrait_groups = {
 	#i don't know if I have to do all this, but just in case....
-	kyubey = {
+	stella_kyubey = {
 		default = qb1
 		game_setup = {
 			add = {
@@ -70,7 +72,7 @@ portrait_groups = {
 
 	
 
-	madoka = {
+	stella_madoka = {
 	 default = mado
 		game_setup = {
 			add = {
@@ -114,7 +116,7 @@ portrait_groups = {
 		}
 		
 	}
-	sayaka = {
+	stella_sayaka = {
 	 default = saya
 		game_setup = {
 			add = {
@@ -158,7 +160,7 @@ portrait_groups = {
 		}
 		
 	}
-	mami = {
+	stella_mami = {
 	 default = mam
 		game_setup = {
 			add = {
@@ -202,7 +204,7 @@ portrait_groups = {
 		}
 		
 	}
-	kyoko = {
+	stella_kyoko = {
 	 default = kyo
 		game_setup = {
 			add = {
@@ -246,7 +248,7 @@ portrait_groups = {
 		}
 		
 	}
-	homura = {
+	stella_homura = {
 	 default = homu
 		game_setup = {
 			add = {
@@ -290,7 +292,7 @@ portrait_groups = {
 		}
 		
 	}
-	yuma = {
+	stella_yuma = {
 	 default = yum
 		game_setup = {
 			add = {

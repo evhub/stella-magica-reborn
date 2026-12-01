@@ -65,9 +65,10 @@ stella_goddess_might = {
 	ship_weapon_damage = 0.10
 }
 
+# PORT: 4.6 counts accuracy and tracking in points (vanilla uses 5-10), so 0.10 did nothing.
 stella_goddess_guidance = {
-	ship_accuracy_add = 0.10
-	ship_tracking_add = 0.10
+	ship_accuracy_add = 10
+	ship_tracking_add = 10
 }
 
 stella_goddess_protection = {

@@ -88,7 +88,13 @@ leader_trait_governor_magi = {
 	}
 	immortal_leaders = yes
 	randomized = no
+	# PORT: 2.2 governors ran whole sectors. planet_modifier covers the planet she governs,
+	# sector_modifier the rest of her sector when she governs its capital.
 	planet_modifier = {
+		planet_jobs_energy_produces_mult = 0.05
+		planet_building_build_speed_mult = 0.1
+	}
+	sector_modifier = {
 		planet_jobs_energy_produces_mult = 0.05
 		planet_building_build_speed_mult = 0.1
 	}
@@ -190,7 +196,12 @@ leader_trait_carefree_demeanor = {
 		TIER = none
 	}
 	randomized = no
+	# PORT: sector-wide as in 2.2 (see leader_trait_governor_magi).
 	planet_modifier = {
+		planet_crime_add = -25
+		pop_happiness = 0.05
+	}
+	sector_modifier = {
 		planet_crime_add = -25
 		pop_happiness = 0.05
 	}

@@ -33,7 +33,13 @@ Every porting change is marked in the files with a `# PORT` comment explaining w
   (100 = 1 job).
 - **Leader traits:** classes mapped admiral/general -> commander and
   governor/ruler -> official. Bonuses use fleet/army/planet/council modifier blocks.
-  The ruler trait applies only while ruling.
+  The ruler trait applies only while ruling. Governor traits (Governor magi, Carefree
+  Demeanor) apply to her planet and, when she governs the sector capital, the whole sector,
+  as 2.2 governors did. The goddess traits' gray goo bonus, which the author left commented
+  out because gray goo didn't exist yet, is enabled. The commander magi trait was buffed for
+  the To the Stars balance (see "The Cephalopods hit hard").
+- **A Goddess' Guidance:** +10 accuracy and tracking. 4.6 counts these in points, so the
+  original's 0.10 did nothing.
 - **Technologies:** `research_leader` expertise checks became council expertise checks.
 - **Events:** fixed parse cascades that corrupted most crisis and dimension events.
   Updated leader creation, the bombardment handler (now a carrier event) and

@@ -95,8 +95,9 @@ the Directorate's priorities and the TCF Conspiracy still works.
 
 **The Cephalopods need no setup.** Their empire, the /Thinker-preserving Tentacle, is a preset that
 spawns at game start like the other presets. To be sure it appears, set it to **Spawning Forced** in
-the empire list. From year 60 they send enforcement fleets against empires with **Magical Legacy**, so the
-build above makes you a target. Each campaign is a war they declare on you; destroying the
+the empire list. From year 40 they may send enforcement fleets against empires with **Magical Legacy**
+(20% a year), and by year 60 they certainly do, so the build above makes you a target. To start a
+campaign right away, open the console and run `event stella_tts_ceph.70`. Each campaign is a war they declare on you; destroying the
 mothership ends it with a truce. They are Fanatic Purifiers: they never negotiate, until Ryouko wins over the Consensus. Then they
 give up purification and become an ordinary xenophobic empire: their wars end and they sign a truce with you. They show up in your
 galaxy even if you don't build for TtS.

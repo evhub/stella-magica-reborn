@@ -1,0 +1,15 @@
+# Stella Magica Reborn - Madoka portraits compatibility.
+# Lets Puella Magi species use the generic magical girl portraits (stella_tts_shoujo): a leader can
+# only take a portrait her species' class allows.
+
+stella_puella_magi_shoujo = {
+	species_class = PuellaMagi
+
+	conditional_portraits = {
+		playable = { always = no }
+		randomizable = { always = no }
+		portraits = {
+			"stella_tts_shoujo"
+		}
+	}
+}

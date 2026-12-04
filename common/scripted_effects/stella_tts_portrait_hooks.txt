@@ -2,10 +2,8 @@
 # A submod that provides magical girl portraits replaces this whole file (same path, loaded after
 # Stella Magica Reborn). See compat/madoka_portraits.
 
-# Leader scope: portrait for a magical girl the original mod has no art for. Without a portrait
-# submod she keeps her species' look.
-tts_puella_magi_generic_portrait = {
-	if = {
-		limit = { always = no }
-	}
+# Leader scope: a magical girl the original mod has no art for. By default she joins the Puella
+# Magi subspecies of her own species and keeps its look.
+tts_puella_magi_generic = {
+	tts_puella_magi_subspecies = yes
 }

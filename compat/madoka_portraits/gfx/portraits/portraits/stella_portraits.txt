@@ -385,7 +385,7 @@ portrait_groups = {
 	}
 	
 
-	# To the Stars magical girls without canon art (tts_puella_magi_generic_portrait).
+	# To the Stars magical girls without canon art (tts_puella_magi_generic).
 	stella_tts_shoujo = {
 		default = shoujo1
 		game_setup = {

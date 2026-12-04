@@ -64,8 +64,9 @@ country_event = {
 	}
 }
 
-# Yearly check (Thinker empire): from year 60, a small chance each year to send an enforcement
-# task force against a magic-using empire. One campaign at a time, with a long pause between them.
+# Yearly check (Thinker empire): from year 40, a 20% chance each year to send an enforcement task
+# force against a magic-using empire; from year 60 it is certain. One campaign at a time, with a
+# long pause (the cooldown) between them.
 country_event = {
 	id = stella_tts_ceph.1
 	hide_window = yes
@@ -73,7 +74,7 @@ country_event = {
 
 	trigger = {
 		has_country_flag = tts_thinker_preserving
-		years_passed >= 60
+		years_passed >= 40
 		exists = capital_scope
 		NOR = {
 			has_global_flag = stella_tts_ceph_war
@@ -87,9 +88,15 @@ country_event = {
 	}
 
 	immediate = {
-		random_list = {
-			90 = { }
-			10 = { country_event = { id = stella_tts_ceph.2 } }
+		if = {
+			limit = { years_passed >= 60 }
+			country_event = { id = stella_tts_ceph.2 }
+		}
+		else = {
+			random_list = {
+				80 = { }
+				20 = { country_event = { id = stella_tts_ceph.2 } }
+			}
 		}
 	}
 }
@@ -127,6 +134,34 @@ country_event = {
 				set_global_flag = stella_tts_ceph_war
 				set_star_flag = stella_tts_ceph_base
 				save_global_event_target_as = tts_ceph_base_system
+			}
+			# Late in the game the space near the target may all be claimed: settle for any
+			# unclaimed system within reach, then any unclaimed system at all.
+			if = {
+				limit = { NOT = { has_global_flag = stella_tts_ceph_war } }
+				random_system = {
+					limit = {
+						NOT = { exists = owner }
+						distance = {
+							source = event_target:tts_ceph_first_target.capital_scope.solar_system
+							use_bypasses = no
+							min_jumps = 2
+							max_jumps = 30
+						}
+					}
+					set_global_flag = stella_tts_ceph_war
+					set_star_flag = stella_tts_ceph_base
+					save_global_event_target_as = tts_ceph_base_system
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_flag = stella_tts_ceph_war } }
+				random_system = {
+					limit = { NOT = { exists = owner } }
+					set_global_flag = stella_tts_ceph_war
+					set_star_flag = stella_tts_ceph_base
+					save_global_event_target_as = tts_ceph_base_system
+				}
 			}
 		}
 		if = {
@@ -668,5 +703,29 @@ country_event = {
 	after = {
 		remove_country_flag = stella_tts_jumpstrike_kill
 		remove_country_flag = stella_tts_jumpstrike_hit
+	}
+}
+
+# Console: "event stella_tts_ceph.70". Launches a Cephalopod campaign now, skipping the wait and
+# any cooldown, unless one is already under way or the Consensus withdrew the mandate.
+country_event = {
+	id = stella_tts_ceph.70
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				exists = event_target:tts_thinker_empire
+				NOR = {
+					has_global_flag = stella_tts_ceph_war
+					has_global_flag = stella_tts_ceph_disabled
+				}
+			}
+			remove_global_flag = stella_tts_ceph_cooldown
+			event_target:tts_thinker_empire = {
+				country_event = { id = stella_tts_ceph.2 }
+			}
+		}
 	}
 }

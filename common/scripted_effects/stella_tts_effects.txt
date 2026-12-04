@@ -19,9 +19,10 @@ tts_ceph_remove_mine = {
 # Leader scope. Makes a To the Stars magical girl a Puella Magi, the way the original mod's girls
 # are: a species of her own with the Puella Magi trait (immortal leaders, +2 skill) and the magi
 # trait for her class. Girls the original mod drew (Mami, Yuma, Kyouko, Sayaka) get its portraits;
-# the rest join a "Puella Magi" subspecies shared by every girl of that species, and keep their
-# species' look unless a portrait compatibility submod provides magical girl portraits
-# (tts_puella_magi_generic_portrait, compat/madoka_portraits). Safe to run more than once.
+# the rest go through tts_puella_magi_generic (stella_tts_portrait_hooks.txt): by default a
+# "Puella Magi" subspecies shared by every girl of her species, keeping her species' look; a
+# portrait compatibility submod (compat/madoka_portraits) gives them magical girl portraits instead.
+# Safe to run more than once.
 tts_become_puella_magi = {
 	if = {
 		limit = { has_leader_flag = stella_tts_mami }
@@ -40,30 +41,47 @@ tts_become_puella_magi = {
 		tts_puella_magi_drawn = { PORTRAIT = stella_sayaka }
 	}
 	else = {
-		tts_puella_magi_subspecies = yes
-		tts_puella_magi_generic_portrait = yes
+		tts_puella_magi_generic = yes
 	}
 	tts_puella_magi_class_trait = yes
 }
 
-# Leader scope: her own Puella Magi species and portrait, as in the original's stella_leader.3-9.
+# Leader scope: a Puella Magi species (class PuellaMagi) with portrait group $PORTRAIT$, as in the
+# original's stella_leader.3-9. One species per portrait group, shared by every girl who uses it.
+# The portrait group must be in a PuellaMagi portrait set (stella_portrait_sets.txt): a leader can
+# only take a portrait her species allows.
 tts_puella_magi_drawn = {
 	if = {
-		limit = { NOT = { species = { has_trait = trait_magi } } }
-		create_species = {
-			name = "Puella Magi"
-			plural = "Puella Magi"
-			class = PuellaMagi
-			portrait = $PORTRAIT$
-			gender = female
-			can_be_modified = no
-			traits = {
-				trait = trait_pc_continental_preference
-				trait = trait_charismatic
-				trait = trait_magi
+		limit = { NOT = { species = { has_species_flag = tts_pm_group_$PORTRAIT$ } } }
+		if = {
+			limit = { any_galaxy_species = { has_species_flag = tts_pm_group_$PORTRAIT$ } }
+			random_galaxy_species = {
+				limit = { has_species_flag = tts_pm_group_$PORTRAIT$ }
+				save_event_target_as = tts_pm_species
 			}
 		}
-		change_species = last_created_species
+		else = {
+			create_species = {
+				name = "Puella Magi"
+				plural = "Puella Magi"
+				class = PuellaMagi
+				portrait = $PORTRAIT$
+				namelist = random	# PuellaMagi has no name list of its own
+				gender = female
+				can_be_modified = no
+				traits = {
+					trait = trait_pc_continental_preference
+					trait = trait_charismatic
+					trait = trait_magi
+				}
+			}
+			last_created_species = {
+				set_species_flag = tts_puella_magi_drawn
+				set_species_flag = tts_pm_group_$PORTRAIT$
+				save_event_target_as = tts_pm_species
+			}
+		}
+		change_species = event_target:tts_pm_species
 	}
 	change_leader_portrait = $PORTRAIT$
 }
@@ -73,10 +91,19 @@ tts_puella_magi_subspecies = {
 	if = {
 		limit = { NOT = { species = { has_trait = trait_magi } } }
 		species = { save_event_target_as = tts_pm_base }
+		# (Species can't carry flag@target links in 4.6, so match by lineage.)
 		if = {
-			limit = { any_galaxy_species = { has_species_flag = tts_puella_magi_of@event_target:tts_pm_base } }
+			limit = {
+				any_galaxy_species = {
+					has_species_flag = tts_puella_magi
+					is_subspecies = event_target:tts_pm_base
+				}
+			}
 			random_galaxy_species = {
-				limit = { has_species_flag = tts_puella_magi_of@event_target:tts_pm_base }
+				limit = {
+					has_species_flag = tts_puella_magi
+					is_subspecies = event_target:tts_pm_base
+				}
 				save_event_target_as = tts_pm_species
 			}
 		}
@@ -98,7 +125,6 @@ tts_puella_magi_subspecies = {
 					add_traits_at_start_of_list = yes
 				}
 				set_species_flag = tts_puella_magi
-				set_species_flag = tts_puella_magi_of@event_target:tts_pm_base
 				save_event_target_as = tts_pm_species
 			}
 		}

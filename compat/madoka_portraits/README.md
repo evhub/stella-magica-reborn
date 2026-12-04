@@ -10,8 +10,10 @@ Optional compatibility submod. It needs **Stella Magica Reborn** and **圆环的
 
 It works by replacing two Stella Magica Reborn files of the same path:
 `gfx/portraits/portraits/stella_portraits.txt` (portrait groups) and
-`common/scripted_effects/stella_tts_portrait_hooks.txt` (the `tts_puella_magi_generic_portrait`
-hook). Keep them in sync when the main mod's copies change.
+`common/scripted_effects/stella_tts_portrait_hooks.txt` (the `tts_puella_magi_generic` hook), and by
+adding a Puella Magi portrait set for the generic portraits
+(`common/portrait_sets/stella_madoka_portrait_sets.txt`). Keep them in sync when the main mod's
+copies change.
 
 To install as a local mod, point a descriptor in `Documents/Paradox Interactive/Stellaris/mod/`
 at this folder.

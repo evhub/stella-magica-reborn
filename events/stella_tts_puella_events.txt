@@ -41,8 +41,8 @@ country_event = {
 }
 
 # Console: "event stella_tts_puella.2". Rebuilds every magical girl of your empire now: Puella Magi
-# species, magi traits, and (with a portrait submod) a freshly chosen portrait. She keeps her
-# name, skill, experience and job. Use it after adding a portrait submod to a game in progress.
+# species, magi traits, and (with a portrait submod) its portraits. She keeps her name, skill,
+# experience and job. Use it after adding a portrait submod to a game in progress.
 country_event = {
 	id = stella_tts_puella.2
 	hide_window = yes
@@ -60,7 +60,6 @@ country_event = {
 			}
 			set_leader_flag = stella_tts_magical_girl
 			set_immortal = yes
-			remove_leader_flag = stella_tts_pm_portrait
 			tts_become_puella_magi = yes
 		}
 	}

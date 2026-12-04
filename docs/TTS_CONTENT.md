@@ -21,7 +21,7 @@ the content makes its own choices. Every TtS object uses the `tts_` prefix (even
 | 6. Policy and society | Magical Girl Disclosure policy; Grief Cube Rationing and MSY Recruitment Drive edicts | passed |
 | 7. Ship components | TacComp Fire Control and Soul Gem Resonator; also a fix so the original magitech components work again | passed |
 | 8. Origin | The Unified Earth (includes Governance, so all TtS content fits the starting 2 civic points). Governance was also a civic until it was made origin-only, so the two no longer overlap | passed |
-| 9. The Thinkers | the Cephalopods as a real AI empire, always spawned: the /Thinker-preserving Tentacle (Fanatic Purifiers, aquatic molluscoids on the Great Sea), Thinker traits Mind Backups, Empathize-Opening and Emotionless, origin Consensus Vanguard (better shields, regenerating armor, range, early techs), hyphenated star-name name list; they launch the wave 2 campaigns from year 60. Also the United Earth preset empire | passed (load); galaxy spawn not yet playtested |
+| 9. The Thinkers | the Cephalopods as a real AI empire, always spawned: the /Thinker-preserving Tentacle (Fanatic Purifiers, aquatic molluscoids on the Great Sea), Thinker traits Mind Backups, Empathize-Opening and Emotionless, origin Consensus Vanguard (better shields, regenerating armor, range, early techs), hyphenated star-name name list; they launch the wave 2 campaigns from year 40 (20%/year; certain from year 60, then after each 20-year cooldown; console `event stella_tts_ceph.70` starts one now). Also the United Earth preset empire | passed (load); galaxy spawn not yet playtested |
 | 10. The Consensus | Vol IV arc: Peace-cultivating of /Ahimsa-extending contacts Ryouko with Homura's claim that /Thinker-preserving is compromised; Ryouko travels to the Thinker galaxy and seeks the support of /Somatic-diversity (share soul gem research) and /Eukleia-chasing (ceremonial duel or Martial Debate); with enough support the Consensus withdraws its mandate (no more campaigns, /Thinker-preserving censured, Consensus Envoy trait, Contact with the Consensus). Ryouko now appears for any species | passed |
 | 11. The MSY and the Mitakihara Four | MSY Divisions tech: Soul Guard army, Black Heart Operations and Consult the Far Seers edicts; legendary leaders Tomoe Mami (Field Marshal, flagship HSS Georgy Konstantinovich Zhukov), Chitose Yuma (Leadership Committee), Kuroi Kana (Director of the Black Heart) and Sakura Kyouko (the Church's first priestess); the Ribbon Chamber (unique; doubles visions of the Goddess); Version Two Tactical Computers tech; United Earth name list | passed |
 | 12. The war grows | named magical girl leaders (Ryouko, Mami, Yuma, Kana, Kyouko) never age; when one falls, 70% chance her soul gem is recovered and she is restored in a new body, otherwise the Goddess takes her home; a Cephalopod campaign that lasts three reinforcement cycles escalates into the Incursion (heavy battle group), answered by convening the Emergency Defense Committee or holding the line | passed |
@@ -45,13 +45,15 @@ Every wave passed `tools/validate.py` and `tools/test_validator.py` before it wa
 
 Every TtS magical girl leader is a Puella Magi, the way the original mod's girls are
 (`tts_become_puella_magi` in `common/scripted_effects/stella_tts_effects.txt`). Girls the
-original drew (Mami, Yuma, Kyouko, Sayaka) get its PuellaMagi species and portrait. The rest
-join a "Puella Magi" subspecies of their own species, created once per base species
-(species flag `tts_puella_magi_of@<base>`). All of them also get the class magi trait.
+original drew (Mami, Yuma, Kyouko, Sayaka) get a PuellaMagi species with its portrait, one per
+portrait group (species flag `tts_pm_group_<group>`). The rest join a "Puella Magi" subspecies of
+their own species (flag `tts_puella_magi`, found again with `is_subspecies`). All of them also get the class magi trait.
 `stella_tts_puella.1` (monthly) converts girls from games in progress, and
 `stella_tts_puella.2` (console) rebuilds them on demand. Portrait groups are named `stella_*` so
 they cannot collide with other mods' groups; `compat/madoka_portraits` is an optional submod that
-replaces `stella_portraits.txt` and `stella_tts_portrait_hooks.txt` to use 圆环的庇护's portraits.
+replaces `stella_portraits.txt` and `stella_tts_portrait_hooks.txt` (`tts_puella_magi_generic`) to use
+圆环的庇护's portraits, and adds a PuellaMagi portrait set for them: a leader can only take a portrait
+her species' class allows, so generic girls join a PuellaMagi species with those portraits.
 
 **Balance.** Consensus Vanguard ships: +30 evasion, +20% damage, +25% hull (origin). Task forces:
 mothership + 4 Leviathans; swarms of 5 (+1) Skirmishers and 3 Harriers; incursion of 4 Leviathans

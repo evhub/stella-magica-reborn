@@ -1,12 +1,8 @@
 # Stella Magica Reborn - Madoka portraits compatibility (Protection of the Circle, 3250607992).
 # Replaces Stella Magica Reborn's file of the same path.
 
-# Leader scope: a magical girl the original mod has no art for gets one of that mod's magical
-# girl portraits, once (so she keeps it).
-tts_puella_magi_generic_portrait = {
-	if = {
-		limit = { NOT = { has_leader_flag = stella_tts_pm_portrait } }
-		set_leader_flag = stella_tts_pm_portrait
-		change_leader_portrait = stella_tts_shoujo
-	}
+# Leader scope: a magical girl the original mod has no art for joins the Puella Magi species that
+# uses that mod's generic magical girl portraits (group stella_tts_shoujo).
+tts_puella_magi_generic = {
+	tts_puella_magi_drawn = { PORTRAIT = stella_tts_shoujo }
 }

@@ -8,7 +8,9 @@ grief_cube = {
     max = 10000
 
     prerequisites = { "stella_tech_grief_studies" }
-    visibility_prerequisite = { always = no }
+    # PORT (4.6): was "always = no", which hid grief cubes from the top bar and every other resource
+    # display. Vanilla shows its rare resources with "always = yes"; prerequisites still applies.
+    visibility_prerequisite = { always = yes }
 
     # TtS content: a grief cube deficit starts the Grief Cube Crisis situation
     deficit_situation = situation_tts_grief_cube_deficit

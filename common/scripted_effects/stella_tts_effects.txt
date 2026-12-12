@@ -15,6 +15,135 @@ tts_ceph_remove_mine = {
 	}
 }
 
+# Choose the Cephalopod forward position against event_target:tts_ceph_first_target and save it as
+# event_target:tts_ceph_base_system (sets global flag stella_tts_ceph_base_picked when one is found;
+# the old position is kept otherwise). The task force must be able to reach the target: first an
+# unclaimed system on the target's border (not right next to its capital, if possible), then a
+# colony-free system at the edge of the target's own space, then any unclaimed system within 30
+# jumps, then any unclaimed system at all.
+tts_ceph_pick_base = {
+	remove_global_flag = stella_tts_ceph_base_picked
+	random_system = {
+		limit = {
+			NOT = { exists = owner }
+			any_neighbor_system = { is_owned_by = event_target:tts_ceph_first_target }
+			distance = {
+				source = event_target:tts_ceph_first_target.capital_scope.solar_system
+				use_bypasses = no
+				min_jumps = 3
+				max_jumps = 20
+			}
+		}
+		tts_ceph_set_base = yes
+	}
+	if = {
+		limit = { NOT = { has_global_flag = stella_tts_ceph_base_picked } }
+		random_system = {
+			limit = {
+				NOT = { exists = owner }
+				any_neighbor_system = { is_owned_by = event_target:tts_ceph_first_target }
+			}
+			tts_ceph_set_base = yes
+		}
+	}
+	if = {
+		limit = { NOT = { has_global_flag = stella_tts_ceph_base_picked } }
+		event_target:tts_ceph_first_target = {
+			random_system_within_border = {
+				limit = {
+					NOT = { any_system_planet = { exists = owner } }
+					any_neighbor_system = { NOT = { is_owned_by = event_target:tts_ceph_first_target } }
+				}
+				tts_ceph_set_base = yes
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { has_global_flag = stella_tts_ceph_base_picked } }
+		random_system = {
+			limit = {
+				NOT = { exists = owner }
+				distance = {
+					source = event_target:tts_ceph_first_target.capital_scope.solar_system
+					use_bypasses = no
+					min_jumps = 2
+					max_jumps = 30
+				}
+			}
+			tts_ceph_set_base = yes
+		}
+	}
+	if = {
+		limit = { NOT = { has_global_flag = stella_tts_ceph_base_picked } }
+		random_system = {
+			limit = { NOT = { exists = owner } }
+			tts_ceph_set_base = yes
+		}
+	}
+}
+
+# System scope: make this the forward position (used by tts_ceph_pick_base).
+tts_ceph_set_base = {
+	if = {
+		limit = { exists = event_target:tts_ceph_base_system }
+		event_target:tts_ceph_base_system = { remove_star_flag = stella_tts_ceph_base }
+	}
+	set_global_flag = stella_tts_ceph_base_picked
+	set_star_flag = stella_tts_ceph_base
+	save_global_event_target_as = tts_ceph_base_system
+}
+
+# Fleet scope: send a Cephalopod raiding swarm at one of the target's colonies, preferring one
+# within 6 jumps. The order clears on arrival, so the swarm moves on to another colony next month
+# (stella_tts_ceph.14).
+tts_ceph_raid_order = {
+	solar_system = { save_event_target_as = tts_ceph_raid_from }
+	if = {
+		limit = {
+			event_target:tts_ceph_first_target = {
+				any_owned_colony = {
+					solar_system = {
+						distance = {
+							source = event_target:tts_ceph_raid_from
+							use_bypasses = no
+							max_jumps = 6
+						}
+					}
+				}
+			}
+		}
+		event_target:tts_ceph_first_target = {
+			random_owned_colony = {
+				limit = {
+					solar_system = {
+						distance = {
+							source = event_target:tts_ceph_raid_from
+							use_bypasses = no
+							max_jumps = 6
+						}
+					}
+				}
+				planet = { save_event_target_as = tts_ceph_raid_planet }
+			}
+		}
+	}
+	else = {
+		event_target:tts_ceph_first_target = {
+			random_owned_colony = {
+				planet = { save_event_target_as = tts_ceph_raid_planet }
+			}
+		}
+	}
+	if = {
+		limit = { exists = event_target:tts_ceph_raid_planet }
+		set_fleet_stance = aggressive
+		auto_move_to_planet = {
+			target = event_target:tts_ceph_raid_planet
+			clear_auto_move_on_arrival = yes
+		}
+	}
+}
+
 
 # Leader scope. Makes a To the Stars magical girl a Puella Magi, the way the original mod's girls
 # are: a species of her own with the Puella Magi trait (immortal leaders, +2 skill) and the magi

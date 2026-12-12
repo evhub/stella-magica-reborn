@@ -121,47 +121,13 @@ country_event = {
 		}
 		if = {
 			limit = { exists = event_target:tts_ceph_first_target }
-			random_system = {
-				limit = {
-					NOT = { exists = owner }
-					distance = {
-						source = event_target:tts_ceph_first_target.capital_scope.solar_system
-						use_bypasses = no
-						min_jumps = 6
-						max_jumps = 14
-					}
-				}
+			# The forward position is on the target's border, so the task force can reach it.
+			tts_ceph_pick_base = yes
+			if = {
+				limit = { has_global_flag = stella_tts_ceph_base_picked }
 				set_global_flag = stella_tts_ceph_war
-				set_star_flag = stella_tts_ceph_base
-				save_global_event_target_as = tts_ceph_base_system
-			}
-			# Late in the game the space near the target may all be claimed: settle for any
-			# unclaimed system within reach, then any unclaimed system at all.
-			if = {
-				limit = { NOT = { has_global_flag = stella_tts_ceph_war } }
-				random_system = {
-					limit = {
-						NOT = { exists = owner }
-						distance = {
-							source = event_target:tts_ceph_first_target.capital_scope.solar_system
-							use_bypasses = no
-							min_jumps = 2
-							max_jumps = 30
-						}
-					}
-					set_global_flag = stella_tts_ceph_war
-					set_star_flag = stella_tts_ceph_base
-					save_global_event_target_as = tts_ceph_base_system
-				}
-			}
-			if = {
-				limit = { NOT = { has_global_flag = stella_tts_ceph_war } }
-				random_system = {
-					limit = { NOT = { exists = owner } }
-					set_global_flag = stella_tts_ceph_war
-					set_star_flag = stella_tts_ceph_base
-					save_global_event_target_as = tts_ceph_base_system
-				}
+				# A new campaign brings a new harvester: their blink drives work again.
+				remove_global_flag = stella_tts_ceph_blink_cut
 			}
 		}
 		if = {
@@ -251,6 +217,91 @@ country_event = {
 			}
 			event_target:tts_ceph_first_target = {
 				country_event = { id = stella_tts_ceph.3 days = 10 }
+			}
+		}
+	}
+}
+
+# Campaign orders (monthly, Thinker empire). The Cephalopods are a real AI empire, and left to
+# itself the AI can pull the task force home or leave it idle far from the target. While a campaign
+# runs: a forward position no longer near the target's space moves to its border; the mothership
+# blinks back to the forward position if it strays; a raiding swarm more than 3 jumps from the
+# target's space blinks to the forward position. Blinking needs the spacetime harvester:
+# destroying it (stella_tts_ceph.61) ends that. Swarms that are idle or have just blinked are sent
+# at the target's colonies.
+country_event = {
+	id = stella_tts_ceph.14
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = tts_thinker_preserving
+		has_global_flag = stella_tts_ceph_war
+		exists = event_target:tts_ceph_first_target
+		exists = event_target:tts_ceph_base_system
+		event_target:tts_ceph_first_target = { exists = capital_scope }
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				event_target:tts_ceph_base_system = {
+					NOR = {
+						is_owned_by = event_target:tts_ceph_first_target
+						closest_system = {
+							max_steps = 2
+							use_bypasses = no
+							limit = { is_owned_by = event_target:tts_ceph_first_target }
+						}
+					}
+				}
+			}
+			tts_ceph_pick_base = yes
+		}
+		if = {
+			limit = { NOT = { has_global_flag = stella_tts_ceph_blink_cut } }
+			every_owned_fleet = {
+				limit = {
+					has_fleet_flag = stella_tts_ceph_mothership
+					NOT = { is_in_combat = yes }
+					solar_system = { NOT = { has_star_flag = stella_tts_ceph_base } }
+				}
+				set_location = {
+					target = event_target:tts_ceph_base_system
+					distance = 20
+					angle = random
+				}
+			}
+		}
+		every_owned_fleet = {
+			limit = {
+				has_fleet_flag = stella_tts_ceph_raiders
+				NOT = { is_in_combat = yes }
+			}
+			if = {
+				limit = {
+					NOT = { has_global_flag = stella_tts_ceph_blink_cut }
+					solar_system = {
+						NOR = {
+							is_owned_by = event_target:tts_ceph_first_target
+							closest_system = {
+								max_steps = 3
+								use_bypasses = no
+								limit = { is_owned_by = event_target:tts_ceph_first_target }
+							}
+						}
+					}
+				}
+				set_location = {
+					target = event_target:tts_ceph_base_system
+					distance = 30
+					angle = random
+				}
+				tts_ceph_raid_order = yes
+			}
+			else_if = {
+				limit = { is_fleet_idle = yes }
+				tts_ceph_raid_order = yes
 			}
 		}
 	}
@@ -612,6 +663,8 @@ country_event = {
 	immediate = {
 		set_country_flag = stella_tts_blink_samples
 		tts_ceph_remove_mine = yes
+		# Without the harvester their ships can no longer blink back to the front (stella_tts_ceph.14).
+		set_global_flag = stella_tts_ceph_blink_cut
 	}
 
 	# Gather what is left of their blink machinery.

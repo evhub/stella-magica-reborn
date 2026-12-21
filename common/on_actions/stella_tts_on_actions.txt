@@ -74,6 +74,9 @@ on_yearly_pulse_country = {
 		stella_tts_ito.1
 		stella_tts_fa.1
 		stella_tts_akari.1
+		stella_tts_yenisei.1
+		stella_tts_persepolis.1
+		stella_tts_kaname.1
 	}
 }
 

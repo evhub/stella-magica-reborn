@@ -35,6 +35,8 @@ country_event = {
 			20 = {
 				# Homura's evidence (stella_tts_hidden.4) makes /Ahimsa-extending reach out sooner.
 				modifier = { factor = 2 has_country_flag = stella_tts_homura_evidence }
+				# So does the truth about first contact (stella_tts_yenisei.4).
+				modifier = { factor = 2 has_country_flag = stella_tts_first_contact_truth }
 				country_event = { id = stella_tts_cons.2 }
 			}
 		}
@@ -84,6 +86,11 @@ country_event = {
 			limit = { has_country_flag = stella_tts_homura_evidence }
 			change_variable = { which = stella_tts_consensus_support value = 1 }
 			custom_tooltip = stella_tts_cons.3.evidence.tooltip
+		}
+		if = {
+			limit = { has_country_flag = stella_tts_first_contact_truth }
+			change_variable = { which = stella_tts_consensus_support value = 1 }
+			custom_tooltip = stella_tts_cons.3.truth.tooltip
 		}
 		country_event = { id = stella_tts_cons.4 days = 360 }
 	}

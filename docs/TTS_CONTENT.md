@@ -49,6 +49,9 @@ the content makes its own choices. Every TtS object uses the `tts_` prefix (even
 | 34. Underworld Dreams | MSY empires keeping magical girls secret (Magical Girl Disclosure: veiled): Inspector Kugimiya Ito traces missing girls to D&E Corporation, an MSY front (its chairman looks a lot like Kyouko, if she serves). Recruit him as a Trusted Non-Contractee (official: -15% crime, +1 decryption; two years later he finds Nakanishi Aiko, who wished for his cure, and they marry), bury the case (40% the story breaks: -5 stability for 5 years) or close D&E down | static checks; load test passed |
 | 35. Remnants of the Freedom Alliance | Governance empires (from year 20): a sealed Unification Wars bunker on the frontier (special project, science ship, 90 days) full of FA Elites in stasis (Zhou Meiqing recognises her ancestor Zhou Zhi Yi's signature on the implant designs, if she serves): free them (Freed Elites on the capital), study the implants or let them sleep. In the last pod, Martha Augustina, an FA magical girl listed as dead: wake her (Magical Legacy: commander, Freedom Alliance Veteran), a tribunal, or let her sleep | static checks; load test passed |
 | 36. Manifest Destiny | with Tomoe Mami serving (from year 15): a photograph of her with a girl she does not remember, and a memory she asked the MHD to seal in 2071. Open it and she remembers Akiyama Akari and the plane over Korea (Remembers Everything trait; a note from Homura if allied) | static checks; load test passed |
+| 37. The asteroid base | Magical Legacy empires with Yuma, once the Cephalopods have attacked (10%/year): data crystals lead to a hidden asteroid base (special project, military fleet, 120 days). A Cephalopod ambush (Kyouko and the Church's faithful turn it, if she serves); Yuma's supersaturated cubes; a captured blink drive (Blink Interdiction, or Blink Theory, or research if known). The base's logs show the war began with a secret meeting whose alien envoys died: tell everyone (unity; How the War Began: -3 stability for 5 years) or only the envoys (influence); either way the Consensus arc comes twice as often and the truth counts as support before the Consensus | static checks; load test passed |
+| 38. Persepolis | the target of a campaign with 100+ grief cubes (20%/year, once): alien commandos raid a grief cube repository. Hold it (50 cubes; The Repository Held) or blow it (100 cubes; the raiders are hampered for a year). Allied with Homura: her girls get there first and nothing is lost | static checks; load test passed |
+| 39. The Kaname line | Ryouko serving and the Church recognised (8%/year): her grandmother tells her the family descends from Kaname Tatsuya, the Goddess's younger brother. Ryouko gets The Kaname Line (+5 evasion, +5% shields; visions of the Goddess 1.5x as often); tell the Church (unity, a miracle at the capital) or keep it in the family | static checks; load test passed |
 
 Every wave passed `tools/validate.py` and `tools/test_validator.py` before it was committed.
 
@@ -78,7 +81,7 @@ resource is visible from the start.
 - A MagOps tradition tree or ascension perk. Needs icon art.
 - A Blink Cannon weapon component (needs a reusable weapon entity).
 - More Cephalopod War events: refugees (no canon source; the fic's refugee crisis is from the Unification Wars).
-- Further story arcs: the St. Petersburg Atrocity and the MSY's vote in the Unification Wars; Yuma's asteroid-base expedition (Ch. 59-63) and the raids on Carthago, Persepolis and Sarnath; Ryouko's family history (Kaname Tatsuya).
+- Further story arcs: the St. Petersburg Atrocity and the MSY's vote in the Unification Wars; the Carthago defense and the Sarnath audit.
 
 ## Testing
 

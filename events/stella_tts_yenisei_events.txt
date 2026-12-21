@@ -1,0 +1,160 @@
+# To the Stars content: the asteroid base
+# Volume III: data crystals recovered on Yenisei lead Chitose Yuma's field team of Ancients (the
+# oldest magical girls) to a hidden asteroid base; Kyouko follows with members of the Cult. There
+# they find evidence of an early, secret contact between Governance and the Cephalopods that ended
+# with the alien representatives dead. A Cephalopod ambush costs ships and lives; Yuma plants
+# supersaturated grief cubes on departing bombers; they capture an alien blink drive and drain its
+# exotic matter for interdiction charges. Inspired by Hieronym's "To the Stars". The text is
+# original. See docs/TTS_CONTENT.md.
+
+namespace = stella_tts_yenisei
+
+# Yearly roll: Yuma is serving and the Cephalopods have attacked.
+country_event = {
+	id = stella_tts_yenisei.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_valid_civic = civic_magical_legacy
+		exists = capital_scope
+		NOT = { has_country_flag = stella_tts_yenisei_started }
+		OR = {
+			has_global_flag = stella_tts_ceph_war
+			has_global_flag = stella_tts_ceph_won
+		}
+		any_owned_leader = { has_leader_flag = stella_tts_yuma }
+	}
+
+	immediate = {
+		random_list = {
+			90 = { }
+			10 = {
+				set_country_flag = stella_tts_yenisei_started
+				country_event = { id = stella_tts_yenisei.2 }
+			}
+		}
+	}
+}
+
+# Data crystals.
+country_event = {
+	id = stella_tts_yenisei.2
+	title = stella_tts_yenisei.2.name
+	desc = stella_tts_yenisei.2.desc
+	picture = GFX_evt_ancient_databank
+	is_triggered_only = yes
+
+	immediate = {
+		random_system = {
+			limit = {
+				NOT = { exists = owner }
+				distance = {
+					source = root.capital_scope.solar_system
+					use_bypasses = yes
+					min_jumps = 2
+					max_jumps = 15
+				}
+			}
+			save_event_target_as = tts_yenisei_system
+		}
+		if = {
+			limit = { NOT = { exists = event_target:tts_yenisei_system } }
+			random_system = {
+				limit = { NOT = { exists = owner } }
+				save_event_target_as = tts_yenisei_system
+			}
+		}
+	}
+
+	# Yuma goes herself.
+	option = {
+		name = stella_tts_yenisei.2.a
+		trigger = { exists = event_target:tts_yenisei_system }
+		enable_special_project = {
+			name = "TTS_YENISEI_BASE"
+			location = event_target:tts_yenisei_system.star
+			owner = root
+		}
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = stella_tts_yenisei.2.b
+		ai_chance = { factor = 1 }
+	}
+}
+
+# The ambush (special project TTS_YENISEI_BASE complete).
+country_event = {
+	id = stella_tts_yenisei.3
+	title = stella_tts_yenisei.3.name
+	desc = {
+		trigger = { any_owned_leader = { has_leader_flag = stella_tts_kyouko } }
+		text = stella_tts_yenisei.3.desc.kyouko
+	}
+	desc = {
+		trigger = { NOT = { any_owned_leader = { has_leader_flag = stella_tts_kyouko } } }
+		text = stella_tts_yenisei.3.desc
+	}
+	picture = GFX_evt_interior_battle
+	is_triggered_only = yes
+
+	# Drain its exotic matter for interdiction charges.
+	option = {
+		name = stella_tts_yenisei.3.a
+		if = {
+			limit = { NOT = { has_technology = tech_tts_blink_interdiction } }
+			give_technology = { tech = tech_tts_blink_interdiction }
+		}
+		else = {
+			add_resource = { engineering_research = 750 }
+		}
+		country_event = { id = stella_tts_yenisei.4 days = 30 }
+	}
+	# Bring the drive home intact.
+	option = {
+		name = stella_tts_yenisei.3.b
+		set_country_flag = stella_tts_blink_samples
+		if = {
+			limit = { NOT = { has_technology = tech_tts_blink_theory } }
+			give_technology = { tech = tech_tts_blink_theory }
+		}
+		else = {
+			add_resource = { physics_research = 750 }
+		}
+		country_event = { id = stella_tts_yenisei.4 days = 30 }
+	}
+}
+
+# What the base remembered.
+country_event = {
+	id = stella_tts_yenisei.4
+	title = stella_tts_yenisei.4.name
+	desc = stella_tts_yenisei.4.desc
+	picture = GFX_evt_ancient_records
+	is_triggered_only = yes
+
+	# Tell everyone.
+	option = {
+		name = stella_tts_yenisei.4.a
+		set_country_flag = stella_tts_first_contact_truth
+		add_resource = { unity = 300 }
+		add_modifier = { modifier = stella_tts_first_contact_scandal days = 1800 }
+		custom_tooltip = stella_tts_yenisei.4.tooltip
+		ai_chance = { factor = 1 }
+	}
+	# Only those who need to know: the envoys.
+	option = {
+		name = stella_tts_yenisei.4.b
+		set_country_flag = stella_tts_first_contact_truth
+		add_resource = { influence = -50 }
+		custom_tooltip = stella_tts_yenisei.4.tooltip
+		ai_chance = { factor = 2 }
+	}
+	# It changes nothing now. Destroy it.
+	option = {
+		name = stella_tts_yenisei.4.c
+		add_resource = { unity = 100 }
+		ai_chance = { factor = 1 }
+	}
+}

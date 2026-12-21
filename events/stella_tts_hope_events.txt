@@ -23,6 +23,11 @@ country_event = {
 					factor = 2
 					any_owned_planet = { has_building = building_tts_ribbon_chamber }
 				}
+				# The Goddess keeps an eye on her brother's descendants (stella_tts_kaname).
+				modifier = {
+					factor = 1.5
+					any_owned_leader = { has_trait = leader_trait_tts_kaname_line }
+				}
 				country_event = { id = stella_tts_hope.2 }
 			}
 		}

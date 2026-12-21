@@ -1,0 +1,92 @@
+# To the Stars content: the raid on Persepolis
+# Volume IV: an alien commando raid hits an armory and grief cube repository on Persepolis. Kuroi
+# Abe, back on the front, responds; unknown magical girls (Homura's) come out of nowhere to help.
+# Inspired by Hieronym's "To the Stars". The text is original. See docs/TTS_CONTENT.md.
+
+namespace = stella_tts_persepolis
+
+# Yearly roll: the target of a campaign, with grief cubes worth stealing. Once per game.
+country_event = {
+	id = stella_tts_persepolis.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = stella_tts_ceph_war
+		exists = event_target:tts_ceph_first_target
+		is_same_value = event_target:tts_ceph_first_target
+		NOT = { has_country_flag = stella_tts_persepolis_done }
+		has_resource = { type = grief_cube amount >= 100 }
+	}
+
+	immediate = {
+		random_list = {
+			80 = { }
+			20 = {
+				set_country_flag = stella_tts_persepolis_done
+				country_event = { id = stella_tts_persepolis.2 }
+			}
+		}
+	}
+}
+
+# The repository.
+country_event = {
+	id = stella_tts_persepolis.2
+	title = stella_tts_persepolis.2.name
+	desc = {
+		trigger = { has_country_flag = stella_tts_homura_allied }
+		text = stella_tts_persepolis.2.desc.homura
+	}
+	desc = {
+		trigger = { NOT = { has_country_flag = stella_tts_homura_allied } }
+		text = stella_tts_persepolis.2.desc
+	}
+	picture = GFX_evt_ground_combat
+	is_triggered_only = yes
+
+	immediate = {
+		random_owned_planet = {
+			limit = { is_capital = no }
+			save_event_target_as = tts_persepolis_planet
+		}
+		if = {
+			limit = { NOT = { exists = event_target:tts_persepolis_planet } }
+			capital_scope = { save_event_target_as = tts_persepolis_planet }
+		}
+	}
+
+	# Homura's girls got there first.
+	option = {
+		name = stella_tts_persepolis.2.c
+		trigger = { has_country_flag = stella_tts_homura_allied }
+		add_resource = { unity = 150 }
+		ai_chance = { factor = 5 }
+	}
+	# Hold the repository.
+	option = {
+		name = stella_tts_persepolis.2.a
+		trigger = { NOT = { has_country_flag = stella_tts_homura_allied } }
+		add_resource = { grief_cube = -50 }
+		event_target:tts_persepolis_planet = {
+			add_modifier = { modifier = stella_tts_repository_held days = 1800 }
+		}
+		ai_chance = { factor = 2 }
+	}
+	# Blow it before they can take it.
+	option = {
+		name = stella_tts_persepolis.2.b
+		trigger = { NOT = { has_country_flag = stella_tts_homura_allied } }
+		add_resource = { grief_cube = -100 }
+		if = {
+			limit = { exists = event_target:tts_thinker_empire }
+			event_target:tts_thinker_empire = {
+				every_owned_fleet = {
+					limit = { has_fleet_flag = stella_tts_ceph_raiders }
+					add_modifier = { modifier = stella_tts_ceph_ambushed days = 360 }
+				}
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+}

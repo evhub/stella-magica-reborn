@@ -1,0 +1,64 @@
+# To the Stars content: the Kaname line
+# Volume III: Ryouko learns that her grandmother's family descends from Kaname Tatsuya, the younger
+# brother of Kaname Madoka, the girl the Church of Hope calls the Goddess. Inspired by Hieronym's
+# "To the Stars". The text is original. See docs/TTS_CONTENT.md.
+
+namespace = stella_tts_kaname
+
+# Yearly roll: Ryouko serving, the Church recognised.
+country_event = {
+	id = stella_tts_kaname.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		tts_has_church_of_hope = yes
+		NOT = { has_country_flag = stella_tts_kaname_told }
+		any_owned_leader = {
+			has_leader_flag = stella_tts_ryouko
+			NOT = { has_leader_flag = stella_tts_ryouko_away }
+		}
+	}
+
+	immediate = {
+		random_list = {
+			92 = { }
+			8 = {
+				set_country_flag = stella_tts_kaname_told
+				country_event = { id = stella_tts_kaname.2 }
+			}
+		}
+	}
+}
+
+# Ryouko's grandmother.
+country_event = {
+	id = stella_tts_kaname.2
+	title = stella_tts_kaname.2.name
+	desc = stella_tts_kaname.2.desc
+	picture = GFX_evt_temple_of_whispers
+	is_triggered_only = yes
+
+	immediate = {
+		random_owned_leader = {
+			limit = { has_leader_flag = stella_tts_ryouko }
+			add_trait = { trait = leader_trait_tts_kaname_line show_message = no }
+		}
+	}
+
+	# Tell the Church.
+	option = {
+		name = stella_tts_kaname.2.a
+		add_resource = { unity = 300 }
+		capital_scope = {
+			add_modifier = { modifier = stella_tts_miracle days = 1800 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	# Keep it in the family.
+	option = {
+		name = stella_tts_kaname.2.b
+		add_resource = { society_research = 300 }
+		ai_chance = { factor = 1 }
+	}
+}

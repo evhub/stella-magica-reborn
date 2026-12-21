@@ -569,3 +569,23 @@ leader_trait_tts_fa_veteran = {
 	leader_class = { commander }
 	ai_weight = 100
 }
+
+# The Kaname Line: descended from Kaname Tatsuya, the Goddess's younger brother. The Goddess seems to
+# keep an eye on her family: visions of the Goddess come more often (stella_tts_hope.1).
+leader_trait_tts_kaname_line = {
+	inline_script = {
+		script = trait/icon
+		CLASS = commander
+		ICON = "GFX_leader_trait_psionic_chosen_one"
+		RARITY = paragon
+		COUNCIL = no
+		TIER = none
+	}
+	randomized = no
+	fleet_modifier = {
+		ship_evasion_add = 5
+		ship_shield_mult = 0.05
+	}
+	leader_class = { commander }
+	ai_weight = 100
+}

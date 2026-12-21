@@ -348,3 +348,17 @@ stella_tts_fa_freed = {
 	planet_stability_add = 2
 	icon = "gfx/interface/icons/planet_modifiers/pm_consecrated_worlds.dds"
 }
+
+# The public learned how the war really began.
+stella_tts_first_contact_scandal = {
+	planet_stability_add = -3
+	pop_ethics_shift_speed_mult = 0.25
+	icon = "gfx/interface/icons/planet_modifiers/pm_unrest.dds"
+}
+
+# Persepolis: the repository held against an alien commando raid.
+stella_tts_repository_held = {
+	planet_stability_add = 5
+	army_defense_damage_mult = 0.15
+	icon = "gfx/interface/icons/planet_modifiers/pm_consecrated_worlds.dds"
+}

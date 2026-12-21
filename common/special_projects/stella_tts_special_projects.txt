@@ -163,3 +163,25 @@ special_project = {
 
 	on_fail = {}
 }
+
+# Yuma's field team goes to the hidden asteroid base (event stella_tts_yenisei.2).
+special_project = {
+	key = "TTS_YENISEI_BASE"
+	cost = 0
+	days_to_research = 120
+	tech_department = society_technology
+	timelimit = -1
+	picture = GFX_evt_asteroid_field
+
+	event_scope = ship_event
+
+	requirements = {
+		shipclass_military = 1
+	}
+
+	on_success = {
+		owner = { country_event = { id = stella_tts_yenisei.3 } }
+	}
+
+	on_fail = {}
+}

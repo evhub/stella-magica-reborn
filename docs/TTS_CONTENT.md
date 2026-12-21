@@ -52,6 +52,7 @@ the content makes its own choices. Every TtS object uses the `tts_` prefix (even
 | 37. The asteroid base | Magical Legacy empires with Yuma, once the Cephalopods have attacked (10%/year): data crystals lead to a hidden asteroid base (special project, military fleet, 120 days). A Cephalopod ambush (Kyouko and the Church's faithful turn it, if she serves); Yuma's supersaturated cubes; a captured blink drive (Blink Interdiction, or Blink Theory, or research if known). The base's logs show the war began with a secret meeting whose alien envoys died: tell everyone (unity; How the War Began: -3 stability for 5 years) or only the envoys (influence); either way the Consensus arc comes twice as often and the truth counts as support before the Consensus | static checks; load test passed |
 | 38. Persepolis | the target of a campaign with 100+ grief cubes (20%/year, once): alien commandos raid a grief cube repository. Hold it (50 cubes; The Repository Held) or blow it (100 cubes; the raiders are hampered for a year). Allied with Homura: her girls get there first and nothing is lost | static checks; load test passed |
 | 39. The Kaname line | Ryouko serving and the Church recognised (8%/year): her grandmother tells her the family descends from Kaname Tatsuya, the Goddess's younger brother. Ryouko gets The Kaname Line (+5 evasion, +5% shields; visions of the Goddess 1.5x as often); tell the Church (unity, a miracle at the capital) or keep it in the family | static checks; load test passed |
+| 40. The Sarnath audit | during the TCF Conspiracy, with Zhou Meiqing serving (20%/year, once): Auntie Shu opens the Zhou Matriarchy's books to Meiqing and her friends; drones that use magic attack the compound (Simona senses the minds in them, if she serves). Follow the money (+15 investigation progress) or take the drones apart (research, +5 progress) | static checks; load test passed |
 
 Every wave passed `tools/validate.py` and `tools/test_validator.py` before it was committed.
 
@@ -81,7 +82,7 @@ resource is visible from the start.
 - A MagOps tradition tree or ascension perk. Needs icon art.
 - A Blink Cannon weapon component (needs a reusable weapon entity).
 - More Cephalopod War events: refugees (no canon source; the fic's refugee crisis is from the Unification Wars).
-- Further story arcs: the St. Petersburg Atrocity and the MSY's vote in the Unification Wars; the Carthago defense and the Sarnath audit.
+- Further story arcs: the St. Petersburg Atrocity and the MSY's vote in the Unification Wars; the Carthago defense.
 
 ## Testing
 

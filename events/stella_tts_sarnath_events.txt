@@ -1,0 +1,100 @@
+# To the Stars content: the Sarnath audit
+# Volume IV: Asami, Azrael, Simona, Zhou Meiqing and others audit the Zhou Matriarchy's records at
+# Auntie Shu's compound on Sarnath, and are ambushed by drones that use magic. Here it is part of
+# the TCF Conspiracy (wave 19): the conspiracy's money went somewhere, and the Zhou keep good books.
+# Inspired by Hieronym's "To the Stars". The text is original. See docs/TTS_CONTENT.md.
+
+namespace = stella_tts_sarnath
+
+# Yearly roll: the TCF Conspiracy is under way and Zhou Meiqing is serving.
+country_event = {
+	id = stella_tts_sarnath.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = stella_tts_tcf_started
+		NOT = { has_country_flag = stella_tts_sarnath_done }
+		any_owned_leader = { has_leader_flag = stella_tts_meiqing }
+		any_situation = { is_situation_type = situation_tts_tcf_conspiracy }
+	}
+
+	immediate = {
+		random_list = {
+			80 = { }
+			20 = {
+				set_country_flag = stella_tts_sarnath_done
+				country_event = { id = stella_tts_sarnath.2 }
+			}
+		}
+	}
+}
+
+# Auntie Shu's ledgers.
+country_event = {
+	id = stella_tts_sarnath.2
+	title = stella_tts_sarnath.2.name
+	desc = stella_tts_sarnath.2.desc
+	picture = GFX_evt_ancient_records
+	is_triggered_only = yes
+
+	immediate = {
+		random_owned_planet = {
+			limit = { is_capital = no }
+			save_global_event_target_as = tts_sarnath_planet
+		}
+		if = {
+			limit = { NOT = { exists = event_target:tts_sarnath_planet } }
+			capital_scope = { save_global_event_target_as = tts_sarnath_planet }
+		}
+	}
+
+	option = {
+		name = stella_tts_sarnath.2.a
+		country_event = { id = stella_tts_sarnath.3 days = 60 }
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = stella_tts_sarnath.2.b
+		add_resource = { unity = 50 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Drones in the garden.
+country_event = {
+	id = stella_tts_sarnath.3
+	title = stella_tts_sarnath.3.name
+	desc = {
+		trigger = { any_owned_leader = { has_leader_flag = stella_tts_simona } }
+		text = stella_tts_sarnath.3.desc.simona
+	}
+	desc = {
+		trigger = { NOT = { any_owned_leader = { has_leader_flag = stella_tts_simona } } }
+		text = stella_tts_sarnath.3.desc
+	}
+	picture = GFX_evt_interior_battle
+	is_triggered_only = yes
+
+	# Follow the money.
+	option = {
+		name = stella_tts_sarnath.3.a
+		every_situation = {
+			limit = { is_situation_type = situation_tts_tcf_conspiracy }
+			add_situation_progress = 15
+		}
+		custom_tooltip = stella_tts_sarnath.3.a.tooltip
+		ai_chance = { factor = 2 }
+	}
+	# Take the drones apart.
+	option = {
+		name = stella_tts_sarnath.3.b
+		add_resource = { engineering_research = 500 }
+		every_situation = {
+			limit = { is_situation_type = situation_tts_tcf_conspiracy }
+			add_situation_progress = 5
+		}
+		custom_tooltip = stella_tts_sarnath.3.b.tooltip
+		ai_chance = { factor = 1 }
+	}
+}

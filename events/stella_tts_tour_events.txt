@@ -1,0 +1,137 @@
+# To the Stars content: Ryouko's first tour
+# Ryouko's first deployments in Volume II: embedded with a ground unit on the jungle world Giungla,
+# where she teleports a strike team into an alien column; a convoy ambush in which a flash from her
+# soul gem gives the ship warning and the girls end up fighting in open space under her command;
+# and Acheron, a volcanic garrison world, where they arrive as minor heroes for the October Three
+# celebration (and where Asami confesses). Then they are recalled to the front: this makes the
+# Orpheus raid (stella_tts_orpheus) more likely. Inspired by Hieronym's "To the Stars". The text is
+# original. See docs/TTS_CONTENT.md.
+
+namespace = stella_tts_tour
+
+# Yearly roll: the target of a Cephalopod campaign, with Ryouko serving.
+country_event = {
+	id = stella_tts_tour.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = stella_tts_ceph_war
+		exists = event_target:tts_ceph_first_target
+		is_same_value = event_target:tts_ceph_first_target
+		NOT = { has_country_flag = stella_tts_tour_started }
+		any_owned_leader = {
+			has_leader_flag = stella_tts_ryouko
+			NOT = { has_leader_flag = stella_tts_ryouko_away }
+		}
+	}
+
+	immediate = {
+		random_list = {
+			60 = { }
+			40 = {
+				set_country_flag = stella_tts_tour_started
+				country_event = { id = stella_tts_tour.2 }
+			}
+		}
+	}
+}
+
+# Giungla.
+country_event = {
+	id = stella_tts_tour.2
+	title = stella_tts_tour.2.name
+	desc = stella_tts_tour.2.desc
+	picture = GFX_evt_ground_combat
+	is_triggered_only = yes
+
+	immediate = {
+		random_owned_planet = {
+			limit = { is_capital = no }
+			save_global_event_target_as = tts_tour_planet
+		}
+		if = {
+			limit = { NOT = { exists = event_target:tts_tour_planet } }
+			capital_scope = { save_global_event_target_as = tts_tour_planet }
+		}
+	}
+
+	# Into the column.
+	option = {
+		name = stella_tts_tour.2.a
+		event_target:tts_tour_planet = {
+			add_modifier = { modifier = stella_tts_giungla_held days = 1800 }
+		}
+		random_owned_leader = {
+			limit = { has_leader_flag = stella_tts_ryouko }
+			add_experience = 300
+		}
+		country_event = { id = stella_tts_tour.3 days = 60 }
+		ai_chance = { factor = 3 }
+	}
+	# She is too valuable to risk.
+	option = {
+		name = stella_tts_tour.2.b
+		add_resource = { unity = 50 }
+		country_event = { id = stella_tts_tour.3 days = 60 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# The convoy.
+country_event = {
+	id = stella_tts_tour.3
+	title = stella_tts_tour.3.name
+	desc = stella_tts_tour.3.desc
+	picture = GFX_evt_small_space_battle
+	is_triggered_only = yes
+
+	# Make it doctrine: when a soul gem flares, the helm listens.
+	option = {
+		name = stella_tts_tour.3.a
+		add_modifier = { modifier = stella_tts_soul_gem_warning days = 3600 }
+		random_owned_leader = {
+			limit = { has_leader_flag = stella_tts_ryouko }
+			add_experience = 300
+		}
+		country_event = { id = stella_tts_tour.4 days = 45 }
+		ai_chance = { factor = 2 }
+	}
+	# Find out what she sensed.
+	option = {
+		name = stella_tts_tour.3.b
+		add_resource = { society_research = 300 }
+		country_event = { id = stella_tts_tour.4 days = 45 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Acheron: October Three.
+country_event = {
+	id = stella_tts_tour.4
+	title = stella_tts_tour.4.name
+	desc = {
+		trigger = {
+			any_owned_leader = { has_leader_flag = stella_tts_asami }
+		}
+		text = stella_tts_tour.4.desc.asami
+	}
+	desc = {
+		trigger = {
+			NOT = { any_owned_leader = { has_leader_flag = stella_tts_asami } }
+		}
+		text = stella_tts_tour.4.desc
+	}
+	picture = GFX_evt_cosmic_storms_celebration
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = stella_tts_tour_done
+	}
+
+	option = {
+		name = stella_tts_tour.4.a
+		add_resource = { unity = 200 }
+		add_modifier = { modifier = stella_tts_october_three days = 720 }
+	}
+}

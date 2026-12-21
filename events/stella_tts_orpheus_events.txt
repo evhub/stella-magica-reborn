@@ -1,0 +1,267 @@
+# To the Stars content: the Orpheus raid
+# Volume II: the Cephalopods build a wormhole stabilizer at the gas giant Orpheus in the Kepler-37
+# system, the tip of their offensive. Mami's fleet offensive is the diversion; Nadya Antipova's MagOps
+# team goes in. The stabilizer activates early; of its dozen cores only a few are real, and Ryouko's
+# soul gem tells them apart. The Field Marshal, Roland Erwynmark, dies with his flagship. As the
+# wormhole collapses the Goddess shows Ryouko a cloaked fleet that has already come through, and she
+# sends it back. Afterwards Mami becomes Chair of the General Staff, as Erwynmark wished. Inspired by
+# Hieronym's "To the Stars". The text is original. See docs/TTS_CONTENT.md.
+
+namespace = stella_tts_orpheus
+
+# Yearly roll: the target of a campaign that has run at least one reinforcement cycle (or whose
+# Ryouko has finished her first tour, stella_tts_tour).
+country_event = {
+	id = stella_tts_orpheus.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = stella_tts_ceph_war
+		exists = event_target:tts_ceph_first_target
+		is_same_value = event_target:tts_ceph_first_target
+		exists = event_target:tts_ceph_base_system
+		exists = event_target:tts_thinker_empire
+		NOT = { has_country_flag = stella_tts_orpheus_started }
+		OR = {
+			has_country_flag = stella_tts_tour_done
+			event_target:tts_thinker_empire = {
+				check_variable = { which = stella_tts_ceph_cycles value >= 1 }
+			}
+		}
+	}
+
+	immediate = {
+		random_list = {
+			75 = {
+				modifier = { factor = 0.5 has_country_flag = stella_tts_tour_done }
+			}
+			25 = {
+				set_country_flag = stella_tts_orpheus_started
+				country_event = { id = stella_tts_orpheus.2 }
+			}
+		}
+	}
+}
+
+# The stabilizer.
+country_event = {
+	id = stella_tts_orpheus.2
+	title = stella_tts_orpheus.2.name
+	desc = stella_tts_orpheus.2.desc
+	picture = GFX_evt_wormhole
+	is_triggered_only = yes
+
+	immediate = {
+		# A gas giant near their forward position; failing that, the forward position itself.
+		random_system = {
+			limit = {
+				any_system_planet = { is_planet_class = pc_gas_giant }
+				distance = {
+					source = event_target:tts_ceph_base_system
+					use_bypasses = no
+					max_jumps = 3
+				}
+			}
+			save_global_event_target_as = tts_orpheus_system
+		}
+		if = {
+			limit = { NOT = { exists = event_target:tts_orpheus_system } }
+			event_target:tts_ceph_base_system = { save_global_event_target_as = tts_orpheus_system }
+		}
+		# If nobody stops it, it opens (stella_tts_orpheus.9).
+		country_event = { id = stella_tts_orpheus.9 days = 1080 }
+	}
+
+	# The fleet attacks somewhere else; the girls go in.
+	option = {
+		name = stella_tts_orpheus.2.a
+		enable_special_project = {
+			name = "TTS_ORPHEUS_RAID"
+			location = event_target:tts_orpheus_system.star
+			owner = root
+		}
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = stella_tts_orpheus.2.b
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Twelve cores (special project TTS_ORPHEUS_RAID complete).
+country_event = {
+	id = stella_tts_orpheus.3
+	title = stella_tts_orpheus.3.name
+	desc = stella_tts_orpheus.3.desc
+	picture = GFX_evt_interior_battle
+	is_triggered_only = yes
+
+	# Ryouko can feel which ones are real.
+	option = {
+		name = stella_tts_orpheus.3.a
+		trigger = {
+			any_owned_leader = {
+				has_leader_flag = stella_tts_ryouko
+				NOT = { has_leader_flag = stella_tts_ryouko_away }
+			}
+		}
+		random_list = {
+			90 = { }
+			10 = { set_country_flag = stella_tts_orpheus_costly }
+		}
+		country_event = { id = stella_tts_orpheus.4 }
+		ai_chance = { factor = 5 }
+	}
+	# A charge on every core: certain, and expensive.
+	option = {
+		name = stella_tts_orpheus.3.b
+		add_resource = { grief_cube = -100 }
+		country_event = { id = stella_tts_orpheus.4 }
+		ai_chance = { factor = 2 }
+	}
+	# Trust the scans.
+	option = {
+		name = stella_tts_orpheus.3.c
+		random_list = {
+			50 = { }
+			50 = { set_country_flag = stella_tts_orpheus_costly }
+		}
+		country_event = { id = stella_tts_orpheus.4 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# The wormhole collapses.
+country_event = {
+	id = stella_tts_orpheus.4
+	title = stella_tts_orpheus.4.name
+	desc = {
+		trigger = { has_country_flag = stella_tts_orpheus_costly }
+		text = stella_tts_orpheus.4.desc.costly
+	}
+	desc = {
+		trigger = { NOT = { has_country_flag = stella_tts_orpheus_costly } }
+		text = stella_tts_orpheus.4.desc
+	}
+	picture = GFX_evt_wormhole
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = stella_tts_orpheus_destroyed
+		# The offensive loses its momentum: the Incursion is one cycle further off (only if it has
+		# not come yet: stella_tts_ceph.10 sends it when the counter reaches 3).
+		if = {
+			limit = {
+				exists = event_target:tts_thinker_empire
+				event_target:tts_thinker_empire = {
+					check_variable = { which = stella_tts_ceph_cycles value < 3 }
+				}
+			}
+			event_target:tts_thinker_empire = {
+				change_variable = { which = stella_tts_ceph_cycles value = -1 }
+			}
+		}
+		if = {
+			limit = { has_country_flag = stella_tts_orpheus_costly }
+			# The fleet commander who led the diversion goes down with the flagship.
+			random_owned_leader = {
+				limit = {
+					leader_class = commander
+					NOT = { has_leader_flag = stella_tts_magical_girl }
+				}
+				kill_leader = { show_notification = yes }
+			}
+			add_modifier = { modifier = stella_tts_orpheus_memorial days = 3600 }
+		}
+	}
+
+	# The Goddess shows Ryouko the fleet that already came through.
+	option = {
+		name = stella_tts_orpheus.4.a
+		trigger = {
+			any_owned_leader = {
+				has_leader_flag = stella_tts_ryouko
+				NOT = { has_leader_flag = stella_tts_ryouko_away }
+			}
+		}
+		custom_tooltip = stella_tts_orpheus.4.a.tooltip
+		if = {
+			limit = { exists = event_target:tts_thinker_empire }
+			event_target:tts_thinker_empire = {
+				every_owned_fleet = {
+					limit = { has_fleet_flag = stella_tts_ceph_raiders }
+					destroy_fleet = this
+				}
+			}
+		}
+		random_owned_leader = {
+			limit = { has_leader_flag = stella_tts_ryouko }
+			add_experience = 500
+		}
+		country_event = { id = stella_tts_orpheus.5 days = 30 }
+	}
+	option = {
+		name = stella_tts_orpheus.4.b
+		add_resource = { engineering_research = 500 }
+		country_event = { id = stella_tts_orpheus.5 days = 30 }
+	}
+}
+
+# Aftermath: Mami becomes Chair of the General Staff.
+country_event = {
+	id = stella_tts_orpheus.5
+	title = stella_tts_orpheus.5.name
+	desc = {
+		trigger = { has_country_flag = stella_tts_orpheus_costly }
+		text = stella_tts_orpheus.5.desc.costly
+	}
+	desc = {
+		trigger = { NOT = { has_country_flag = stella_tts_orpheus_costly } }
+		text = stella_tts_orpheus.5.desc
+	}
+	picture = GFX_evt_fleet_good
+	is_triggered_only = yes
+
+	trigger = {
+		any_owned_leader = { has_leader_flag = stella_tts_mami }
+	}
+
+	option = {
+		name = stella_tts_orpheus.5.a
+		add_modifier = { modifier = stella_tts_general_staff days = 7200 }
+	}
+}
+
+# Three years on: if the stabilizer still stands, it opens.
+country_event = {
+	id = stella_tts_orpheus.9
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_country_flag = stella_tts_orpheus_destroyed }
+		has_global_flag = stella_tts_ceph_war
+		exists = event_target:tts_thinker_empire
+	}
+
+	immediate = {
+		event_target:tts_thinker_empire = {
+			country_event = { id = stella_tts_ceph.12 }
+		}
+		country_event = { id = stella_tts_orpheus.10 }
+	}
+}
+
+# It opened.
+country_event = {
+	id = stella_tts_orpheus.10
+	title = stella_tts_orpheus.10.name
+	desc = stella_tts_orpheus.10.desc
+	picture = GFX_evt_wormhole
+	is_triggered_only = yes
+
+	option = {
+		name = stella_tts_orpheus.10.a
+	}
+}

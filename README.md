@@ -122,7 +122,7 @@ empire without making your own turns the Cephalopod War off. You can also play a
 
 Beyond the port, the mod adds new content inspired by Hieronym's Madoka Magica fanfic
 *To the Stars*: the MSY and Governance, the Cephalopod War, contracts and wishes, the Church of
-Hope, Shizuki Ryouko and her mission to the Thinker Consensus, a disclosure policy, new ship components and an origin. All of it uses the
+Hope, Shizuki Ryouko and her mission to the Thinker Consensus, story questlines from the fic (Aurora and New Athens, Ryouko's first tour, the Orpheus raid, Terra Roja and many more), a disclosure policy, new ship components and an origin. All of it uses the
 `tts_` prefix. See [docs/TTS_CONTENT.md](docs/TTS_CONTENT.md).
 
 **Magical girls are Puella Magi.** Every To the Stars magical girl leader (Ryouko, the

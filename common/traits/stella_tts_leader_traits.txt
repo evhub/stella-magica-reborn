@@ -491,3 +491,23 @@ leader_trait_tts_soul_mage = {
 	leader_class = { scientist }
 	ai_weight = 100
 }
+
+# Rogue Colony Scout: Azrael Maslanka, who kept her wings. A telepath who finds the colonies nobody
+# registered.
+leader_trait_tts_rogue_colony_scout = {
+	inline_script = {
+		script = trait/icon
+		CLASS = scientist
+		ICON = "GFX_leader_trait_scout"
+		RARITY = paragon
+		COUNCIL = no
+		TIER = none
+	}
+	randomized = no
+	modifier = {
+		science_ship_survey_speed = 0.20
+		ship_anomaly_generation_chance_mult = 0.10
+	}
+	leader_class = { scientist }
+	ai_weight = 100
+}

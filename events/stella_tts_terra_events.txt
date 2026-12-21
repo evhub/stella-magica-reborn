@@ -1,0 +1,188 @@
+# To the Stars content: Terra Roja
+# Terra Roja was a secret floating colony whose people gave themselves wings. A civil war destroyed
+# it, and Governance found it through a distress signal. Governance meant to return the survivors to
+# baseline humanity; Azrael Maslanka, whose parents died in the war, contracted at fourteen with the
+# wish to keep her wings. She became a telepath and a scout of rogue colonies, of which there are far
+# more than the records admit. Inspired by Hieronym's "To the Stars". The text is original. See
+# docs/TTS_CONTENT.md.
+
+namespace = stella_tts_terra
+
+# Yearly roll (Governance empires).
+country_event = {
+	id = stella_tts_terra.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		tts_has_governance = yes
+		years_passed >= 25
+		exists = capital_scope
+		NOT = { has_country_flag = stella_tts_terra_found }
+	}
+
+	immediate = {
+		random_list = {
+			96 = { }
+			4 = {
+				set_country_flag = stella_tts_terra_found
+				country_event = { id = stella_tts_terra.2 }
+			}
+		}
+	}
+}
+
+# A distress signal.
+country_event = {
+	id = stella_tts_terra.2
+	title = stella_tts_terra.2.name
+	desc = stella_tts_terra.2.desc
+	picture = GFX_evt_gas_giant
+	is_triggered_only = yes
+
+	immediate = {
+		random_system = {
+			limit = {
+				NOT = { exists = owner }
+				any_system_planet = { is_planet_class = pc_gas_giant }
+				distance = {
+					source = root.capital_scope.solar_system
+					use_bypasses = yes
+					min_jumps = 3
+					max_jumps = 25
+				}
+			}
+			save_event_target_as = tts_terra_system
+		}
+		if = {
+			limit = { NOT = { exists = event_target:tts_terra_system } }
+			random_system = {
+				limit = {
+					NOT = { exists = owner }
+					any_system_planet = { is_planet_class = pc_gas_giant }
+				}
+				save_event_target_as = tts_terra_system
+			}
+		}
+	}
+
+	option = {
+		name = stella_tts_terra.2.a
+		trigger = { exists = event_target:tts_terra_system }
+		enable_special_project = {
+			name = "TTS_TERRA_ROJA"
+			location = event_target:tts_terra_system.star
+			owner = root
+		}
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = stella_tts_terra.2.b
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Terra Roja (special project TTS_TERRA_ROJA complete).
+country_event = {
+	id = stella_tts_terra.3
+	title = stella_tts_terra.3.name
+	desc = stella_tts_terra.3.desc
+	picture = GFX_evt_burning_settlement
+	is_triggered_only = yes
+
+	# The law is the law: back to baseline.
+	option = {
+		name = stella_tts_terra.3.a
+		set_country_flag = stella_tts_terra_baselined
+		add_resource = { unity = 250 }
+		add_modifier = { modifier = stella_tts_terra_baselined days = 3600 }
+		if = {
+			limit = { has_valid_civic = civic_magical_legacy }
+			country_event = { id = stella_tts_terra.4 days = 90 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	# Let them keep their wings.
+	option = {
+		name = stella_tts_terra.3.b
+		add_resource = { society_research = 400 }
+		capital_scope = {
+			add_modifier = { modifier = stella_tts_winged_settlers days = -1 }
+		}
+		if = {
+			limit = { has_valid_civic = civic_magical_legacy }
+			country_event = { id = stella_tts_terra.4 days = 90 }
+		}
+		ai_chance = { factor = 2 }
+	}
+}
+
+# Azrael Maslanka.
+country_event = {
+	id = stella_tts_terra.4
+	title = stella_tts_terra.4.name
+	desc = {
+		trigger = { has_country_flag = stella_tts_terra_baselined }
+		text = stella_tts_terra.4.desc.baselined
+	}
+	desc = {
+		trigger = { NOT = { has_country_flag = stella_tts_terra_baselined } }
+		text = stella_tts_terra.4.desc
+	}
+	picture = GFX_evt_stella
+	is_triggered_only = yes
+
+	option = {
+		name = stella_tts_terra.4.a
+		create_leader = {
+			class = scientist
+			species = owner_main_species
+			name = "NAME_tts_azrael"
+			gender = female
+			skill = 2
+			randomize_traits = no
+		}
+		last_created_leader = {
+			set_leader_flag = stella_tts_azrael
+			set_leader_flag = stella_tts_magical_girl
+			set_immortal = yes	# magical girls do not age
+			tts_become_puella_magi = yes
+			add_trait = { trait = leader_trait_tts_rogue_colony_scout show_message = no }
+		}
+		country_event = { id = stella_tts_terra.5 days = 720 }
+	}
+}
+
+# More rogue colonies than anyone admits.
+country_event = {
+	id = stella_tts_terra.5
+	title = stella_tts_terra.5.name
+	desc = {
+		trigger = { has_country_flag = stella_tts_homura_allied }
+		text = stella_tts_terra.5.desc.homura
+	}
+	desc = {
+		trigger = { NOT = { has_country_flag = stella_tts_homura_allied } }
+		text = stella_tts_terra.5.desc
+	}
+	picture = GFX_evt_alien_city
+	is_triggered_only = yes
+
+	trigger = {
+		any_owned_leader = { has_leader_flag = stella_tts_azrael }
+	}
+
+	# Find them, and bring them into Governance.
+	option = {
+		name = stella_tts_terra.5.a
+		add_resource = { society_research = 500 }
+		add_modifier = { modifier = stella_tts_rogue_survey days = 3600 }
+		ai_chance = { factor = 2 }
+	}
+	# They chose to leave. Let them be.
+	option = {
+		name = stella_tts_terra.5.b
+		add_resource = { unity = 200 }
+		ai_chance = { factor = 1 }
+	}
+}

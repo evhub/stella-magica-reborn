@@ -1,0 +1,200 @@
+# To the Stars content: Aurora and New Athens
+# In the fic the Contact War opened with the loss of the colonies Aurora and Atlas. At the next
+# target, New Athens, Akemi Homura rallied the MSY's magical girls and turned aside a Cephalopod
+# superweapon, nearly emptying her soul gem. She received the Directorate Citation, left the MSY
+# and vanished; her post of First Executive was left empty in her honour. A year later, on the
+# anniversary, Sakura Kyouko gave the speech that founded the Cult of Hope. Inspired by
+# Hieronym's "To the Stars". The text is original. See docs/TTS_CONTENT.md.
+
+namespace = stella_tts_aurora
+
+# A colony goes dark (target empire; sent once per game by stella_tts_ceph.3).
+country_event = {
+	id = stella_tts_aurora.1
+	title = stella_tts_aurora.1.name
+	desc = stella_tts_aurora.1.desc
+	picture = GFX_evt_burning_settlement
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = stella_tts_ceph_war
+		exists = capital_scope
+	}
+
+	immediate = {
+		random_owned_planet = {
+			limit = { is_capital = no }
+			save_global_event_target_as = tts_aurora_planet
+		}
+		if = {
+			limit = { NOT = { exists = event_target:tts_aurora_planet } }
+			capital_scope = { save_global_event_target_as = tts_aurora_planet }
+		}
+		event_target:tts_aurora_planet = {
+			add_modifier = { modifier = stella_tts_aurora_struck days = 3600 }
+		}
+		# Intelligence says where they will strike next.
+		random_owned_planet = {
+			limit = {
+				NOT = { is_same_value = event_target:tts_aurora_planet }
+			}
+			save_global_event_target_as = tts_new_athens
+		}
+		if = {
+			limit = { NOT = { exists = event_target:tts_new_athens } }
+			capital_scope = { save_global_event_target_as = tts_new_athens }
+		}
+	}
+
+	option = {
+		name = stella_tts_aurora.1.a
+		country_event = { id = stella_tts_aurora.2 days = 30 }
+	}
+}
+
+# The next target.
+country_event = {
+	id = stella_tts_aurora.2
+	title = stella_tts_aurora.2.name
+	desc = stella_tts_aurora.2.desc
+	picture = GFX_evt_unknown_ships
+	is_triggered_only = yes
+
+	trigger = {
+		exists = event_target:tts_new_athens
+	}
+
+	# Every magical girl who can fight.
+	option = {
+		name = stella_tts_aurora.2.a
+		trigger = { has_valid_civic = civic_magical_legacy }
+		add_resource = { grief_cube = -50 }
+		country_event = { id = stella_tts_aurora.3 days = 30 }
+		ai_chance = { factor = 3 }
+	}
+	# The fleet will hold it.
+	option = {
+		name = stella_tts_aurora.2.b
+		event_target:tts_new_athens = {
+			add_modifier = { modifier = stella_tts_aurora_struck days = 1800 }
+		}
+		add_resource = { unity = 100 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# The battle: a girl in black turns the superweapon aside.
+country_event = {
+	id = stella_tts_aurora.3
+	title = stella_tts_aurora.3.name
+	desc = stella_tts_aurora.3.desc
+	picture = GFX_evt_psionic_battle
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = stella_tts_new_athens_held
+		event_target:tts_new_athens = {
+			add_modifier = { modifier = stella_tts_new_athens_held days = 3600 }
+		}
+		if = {
+			limit = { exists = event_target:tts_thinker_empire }
+			event_target:tts_thinker_empire = {
+				every_owned_fleet = {
+					limit = { has_fleet_flag = stella_tts_ceph_mothership }
+					add_modifier = { modifier = stella_tts_ceph_sabotaged days = 360 }
+				}
+			}
+		}
+	}
+
+	# The Directorate Citation, in public.
+	option = {
+		name = stella_tts_aurora.3.a
+		add_resource = { unity = 300 }
+		country_event = { id = stella_tts_aurora.4 days = 60 }
+		ai_chance = { factor = 2 }
+	}
+	# Keep her name out of the news, and study what she did.
+	option = {
+		name = stella_tts_aurora.3.b
+		add_resource = { society_research = 300 }
+		country_event = { id = stella_tts_aurora.4 days = 60 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# The empty chair: she resigns and disappears.
+country_event = {
+	id = stella_tts_aurora.4
+	title = stella_tts_aurora.4.name
+	desc = stella_tts_aurora.4.desc
+	picture = GFX_evt_stella
+	is_triggered_only = yes
+
+	immediate = {
+		# Someone saw her afterwards: the way to Homura's faction (stella_tts_homura.1).
+		set_country_flag = stella_tts_homura_rumour
+	}
+
+	option = {
+		name = stella_tts_aurora.4.a
+		add_modifier = { modifier = stella_tts_empty_chair days = -1 }
+		country_event = { id = stella_tts_aurora.5 days = 300 }
+	}
+}
+
+# The anniversary: Sakura Kyouko's speech.
+country_event = {
+	id = stella_tts_aurora.5
+	title = stella_tts_aurora.5.name
+	desc = {
+		trigger = { tts_has_church_of_hope = yes }
+		text = stella_tts_aurora.5.desc.church
+	}
+	desc = {
+		trigger = { NOT = { tts_has_church_of_hope = yes } }
+		text = stella_tts_aurora.5.desc
+	}
+	picture = GFX_evt_temple_of_whispers
+	is_triggered_only = yes
+
+	# The Church is already recognised: a day of remembrance.
+	option = {
+		name = stella_tts_aurora.5.a
+		trigger = { tts_has_church_of_hope = yes }
+		add_resource = { unity = 300 }
+		capital_scope = {
+			add_modifier = { modifier = stella_tts_miracle days = 1800 }
+		}
+	}
+	# Not yet asked: the Church asks now (stella_tts_hope.10).
+	option = {
+		name = stella_tts_aurora.5.b
+		trigger = {
+			NOT = { tts_has_church_of_hope = yes }
+			NOT = { has_country_flag = stella_tts_church_decided }
+		}
+		country_event = { id = stella_tts_hope.10 }
+	}
+	# Turned down before: a second chance.
+	option = {
+		name = stella_tts_aurora.5.c
+		trigger = {
+			NOT = { tts_has_church_of_hope = yes }
+			has_country_flag = stella_tts_church_decided
+		}
+		set_country_flag = stella_tts_church_of_hope
+		add_modifier = { modifier = stella_tts_church_recognised }
+		custom_tooltip = stella_tts_hope.10.a.tooltip
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = stella_tts_aurora.5.d
+		trigger = {
+			NOT = { tts_has_church_of_hope = yes }
+			has_country_flag = stella_tts_church_decided
+		}
+		add_resource = { unity = 100 }
+		ai_chance = { factor = 1 }
+	}
+}

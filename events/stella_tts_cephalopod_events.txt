@@ -315,6 +315,15 @@ country_event = {
 	picture = GFX_evt_unknown_ships
 	is_triggered_only = yes
 
+	immediate = {
+		# The first campaign of the game opens with the loss of a colony (stella_tts_aurora).
+		if = {
+			limit = { NOT = { has_global_flag = stella_tts_aurora_done } }
+			set_global_flag = stella_tts_aurora_done
+			country_event = { id = stella_tts_aurora.1 days = 20 }
+		}
+	}
+
 	option = {
 		name = stella_tts_ceph.3.a
 	}

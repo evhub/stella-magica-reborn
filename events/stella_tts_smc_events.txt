@@ -1,0 +1,180 @@
+# To the Stars content: the rival society
+# In the fic's backstory the MSY had a rival: the Systeme Magique Cordial, a wealthy, corporate
+# league of European magical girls. Tomoe Mami, as Chief Diplomat, favoured conciliation; Shizuki
+# Sayaka, as Finance Director, did not. A decade of cold war followed: brinkmanship, covert
+# operations, corporate warfare, deaths on both sides that the MSY still will not discuss. In 2110
+# the SMC merged into the MSY in exchange for concessions. Here the rival is the magical girl
+# society of another Magical Legacy empire. Inspired by Hieronym's "To the Stars". The text is
+# original. See docs/TTS_CONTENT.md.
+
+namespace = stella_tts_smc
+
+# Yearly roll (MSY empires that know a Magical Legacy empire without the MSY). One chain at a time.
+country_event = {
+	id = stella_tts_smc.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_valid_civic = civic_tts_msy
+		years_passed >= 15
+		NOT = { has_country_flag = stella_tts_smc_started }
+		NOT = { has_global_flag = stella_tts_smc_active }
+		any_playable_country = {
+			NOT = { is_same_value = root }
+			has_valid_civic = civic_magical_legacy
+			NOT = { has_valid_civic = civic_tts_msy }
+			has_communications = root
+		}
+	}
+
+	immediate = {
+		random_list = {
+			94 = { }
+			6 = { country_event = { id = stella_tts_smc.2 } }
+		}
+	}
+}
+
+# The Systeme Magique Cordial.
+country_event = {
+	id = stella_tts_smc.2
+	title = stella_tts_smc.2.name
+	desc = stella_tts_smc.2.desc
+	picture = GFX_evt_arguing_senate
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = stella_tts_smc_started
+		set_global_flag = stella_tts_smc_active
+		random_playable_country = {
+			limit = {
+				NOT = { is_same_value = root }
+				has_valid_civic = civic_magical_legacy
+				NOT = { has_valid_civic = civic_tts_msy }
+				has_communications = root
+			}
+			save_global_event_target_as = tts_smc_rival
+		}
+	}
+
+	# Mami's way: talk.
+	option = {
+		name = stella_tts_smc.2.a
+		add_opinion_modifier = { who = event_target:tts_smc_rival modifier = opinion_tts_smc_concord }
+		event_target:tts_smc_rival = {
+			add_opinion_modifier = { who = root modifier = opinion_tts_smc_concord }
+		}
+		add_resource = { energy = -200 }
+		country_event = { id = stella_tts_smc.3 days = 1800 }
+		ai_chance = { factor = 2 }
+	}
+	# Sayaka's way: squeeze them.
+	option = {
+		name = stella_tts_smc.2.b
+		add_modifier = { modifier = stella_tts_magical_cold_war days = 3600 }
+		event_target:tts_smc_rival = {
+			add_modifier = { modifier = stella_tts_magical_cold_war days = 3600 }
+			add_opinion_modifier = { who = root modifier = opinion_tts_smc_cold_war }
+		}
+		add_opinion_modifier = { who = event_target:tts_smc_rival modifier = opinion_tts_smc_cold_war }
+		country_event = { id = stella_tts_smc.4 days = 900 }
+		country_event = { id = stella_tts_smc.5 days = 3600 }
+		ai_chance = { factor = 1 }
+	}
+	# Their girls are their business.
+	option = {
+		name = stella_tts_smc.2.c
+		remove_global_flag = stella_tts_smc_active
+		ai_chance = { factor = 1 }
+	}
+}
+
+# The merger (after conciliation).
+country_event = {
+	id = stella_tts_smc.3
+	title = stella_tts_smc.3.name
+	desc = {
+		trigger = { exists = event_target:tts_smc_rival }
+		text = stella_tts_smc.3.desc
+	}
+	desc = {
+		trigger = { NOT = { exists = event_target:tts_smc_rival } }
+		text = stella_tts_smc.3.desc.gone
+	}
+	picture = GFX_evt_hand_shake
+	is_triggered_only = yes
+
+	immediate = {
+		remove_global_flag = stella_tts_smc_active
+	}
+
+	option = {
+		name = stella_tts_smc.3.a
+		if = {
+			limit = { exists = event_target:tts_smc_rival }
+			add_modifier = { modifier = stella_tts_smc_merged days = -1 }
+			event_target:tts_smc_rival = {
+				add_modifier = { modifier = stella_tts_smc_merged days = -1 }
+			}
+		}
+		add_resource = { unity = 200 }
+	}
+}
+
+# Deaths nobody will discuss (during the cold war).
+country_event = {
+	id = stella_tts_smc.4
+	title = stella_tts_smc.4.name
+	desc = stella_tts_smc.4.desc
+	picture = GFX_evt_dark_alley
+	is_triggered_only = yes
+
+	trigger = {
+		exists = event_target:tts_smc_rival
+	}
+
+	# The Black Heart answers in kind.
+	option = {
+		name = stella_tts_smc.4.a
+		add_resource = { influence = -50 }
+		event_target:tts_smc_rival = {
+			add_modifier = { modifier = stella_tts_smc_sabotaged days = 1800 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	# Swallow it.
+	option = {
+		name = stella_tts_smc.4.b
+		add_resource = { grief_cube = -50 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Ten years on: the rival society folds.
+country_event = {
+	id = stella_tts_smc.5
+	title = stella_tts_smc.5.name
+	desc = {
+		trigger = { exists = event_target:tts_smc_rival }
+		text = stella_tts_smc.5.desc
+	}
+	desc = {
+		trigger = { NOT = { exists = event_target:tts_smc_rival } }
+		text = stella_tts_smc.3.desc.gone
+	}
+	picture = GFX_evt_arguing_senate
+	is_triggered_only = yes
+
+	immediate = {
+		remove_global_flag = stella_tts_smc_active
+	}
+
+	option = {
+		name = stella_tts_smc.5.a
+		if = {
+			limit = { exists = event_target:tts_smc_rival }
+			add_modifier = { modifier = stella_tts_smc_absorbed days = -1 }
+		}
+	}
+}

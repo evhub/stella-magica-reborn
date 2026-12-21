@@ -50,3 +50,22 @@ stella_wardens_opinion_spirtualist = {
 		}
 	}
 }
+
+# To the Stars: two magical girl societies (stella_tts_smc).
+opinion_tts_smc_concord = {
+	opinion = {
+		base = 50
+	}
+	decay = {
+		base = 1
+	}
+}
+
+opinion_tts_smc_cold_war = {
+	opinion = {
+		base = -50
+	}
+	decay = {
+		base = 1
+	}
+}

@@ -1,0 +1,162 @@
+# To the Stars content: remnants of the Freedom Alliance
+# In the fic's backstory the Unification Wars (2160-2230) were fought between the United Front and
+# the Freedom Alliance. The FA's Elites were cloned, implant-controlled soldiers: hulking assault
+# troopers, giant-eyed snipers and "Tankers" that were almost all head. The FA had magical girls of
+# its own; Zhou Zhi Yi, an ancestor of Zhou Meiqing, worked on the Elites, and Martha Augustina was
+# believed dead. Here a sealed FA bunker turns up on the frontier. Inspired by Hieronym's "To the
+# Stars". The text is original. See docs/TTS_CONTENT.md.
+
+namespace = stella_tts_fa
+
+# Yearly roll (Governance empires).
+country_event = {
+	id = stella_tts_fa.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		tts_has_governance = yes
+		years_passed >= 20
+		exists = capital_scope
+		NOT = { has_country_flag = stella_tts_fa_found }
+	}
+
+	immediate = {
+		random_list = {
+			97 = { }
+			3 = {
+				set_country_flag = stella_tts_fa_found
+				country_event = { id = stella_tts_fa.2 }
+			}
+		}
+	}
+}
+
+# A sealed bunker.
+country_event = {
+	id = stella_tts_fa.2
+	title = stella_tts_fa.2.name
+	desc = stella_tts_fa.2.desc
+	picture = GFX_evt_derelict_interior
+	is_triggered_only = yes
+
+	immediate = {
+		random_system = {
+			limit = {
+				NOT = { exists = owner }
+				distance = {
+					source = root.capital_scope.solar_system
+					use_bypasses = yes
+					min_jumps = 3
+					max_jumps = 20
+				}
+			}
+			save_event_target_as = tts_fa_system
+		}
+		if = {
+			limit = { NOT = { exists = event_target:tts_fa_system } }
+			random_system = {
+				limit = { NOT = { exists = owner } }
+				save_event_target_as = tts_fa_system
+			}
+		}
+	}
+
+	option = {
+		name = stella_tts_fa.2.a
+		trigger = { exists = event_target:tts_fa_system }
+		enable_special_project = {
+			name = "TTS_FA_BUNKER"
+			location = event_target:tts_fa_system.star
+			owner = root
+		}
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = stella_tts_fa.2.b
+		ai_chance = { factor = 1 }
+	}
+}
+
+# The Elites (special project TTS_FA_BUNKER complete).
+country_event = {
+	id = stella_tts_fa.3
+	title = stella_tts_fa.3.name
+	desc = {
+		trigger = { any_owned_leader = { has_leader_flag = stella_tts_meiqing } }
+		text = stella_tts_fa.3.desc.meiqing
+	}
+	desc = {
+		trigger = { NOT = { any_owned_leader = { has_leader_flag = stella_tts_meiqing } } }
+		text = stella_tts_fa.3.desc
+	}
+	picture = GFX_evt_clones
+	is_triggered_only = yes
+
+	# Wake them and cut the implants out.
+	option = {
+		name = stella_tts_fa.3.a
+		add_resource = { unity = 300 }
+		capital_scope = {
+			add_modifier = { modifier = stella_tts_fa_freed days = 3600 }
+		}
+		country_event = { id = stella_tts_fa.4 days = 30 }
+		ai_chance = { factor = 2 }
+	}
+	# Study the implants.
+	option = {
+		name = stella_tts_fa.3.b
+		add_resource = { society_research = 400 engineering_research = 400 }
+		country_event = { id = stella_tts_fa.4 days = 30 }
+		ai_chance = { factor = 1 }
+	}
+	# Seal it again and let them sleep.
+	option = {
+		name = stella_tts_fa.3.c
+		add_resource = { unity = 100 }
+		country_event = { id = stella_tts_fa.4 days = 30 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# The last pod.
+country_event = {
+	id = stella_tts_fa.4
+	title = stella_tts_fa.4.name
+	desc = stella_tts_fa.4.desc
+	picture = GFX_evt_stella
+	is_triggered_only = yes
+
+	# Wake her. The war is over.
+	option = {
+		name = stella_tts_fa.4.a
+		trigger = { has_valid_civic = civic_magical_legacy }
+		create_leader = {
+			class = commander
+			species = owner_main_species
+			name = "NAME_tts_martha"
+			gender = female
+			skill = 2
+			randomize_traits = no
+		}
+		last_created_leader = {
+			set_leader_flag = stella_tts_martha
+			set_leader_flag = stella_tts_magical_girl
+			set_immortal = yes	# magical girls do not age
+			tts_become_puella_magi = yes
+			add_trait = { trait = leader_trait_tts_fa_veteran show_message = no }
+		}
+		ai_chance = { factor = 2 }
+	}
+	# A tribunal, two centuries late.
+	option = {
+		name = stella_tts_fa.4.b
+		add_resource = { unity = 200 }
+		ai_chance = { factor = 1 }
+	}
+	# Let her sleep.
+	option = {
+		name = stella_tts_fa.4.c
+		ai_chance = { factor = 1 }
+	}
+}

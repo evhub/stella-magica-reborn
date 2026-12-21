@@ -119,3 +119,47 @@ special_project = {
 
 	on_fail = {}
 }
+
+# The Saharan Raid on the Cephalopod staging yards (event stella_tts_sahara.1).
+special_project = {
+	key = "TTS_SAHARAN_RAID"
+	cost = 0
+	days_to_research = 180
+	tech_department = engineering_technology
+	timelimit = -1
+	picture = GFX_evt_fleet_good
+
+	event_scope = ship_event
+
+	requirements = {
+		shipclass_military = 3
+	}
+
+	on_success = {
+		owner = { country_event = { id = stella_tts_sahara.2 } }
+	}
+
+	on_fail = {}
+}
+
+# Open the sealed Freedom Alliance bunker (event stella_tts_fa.2).
+special_project = {
+	key = "TTS_FA_BUNKER"
+	cost = 0
+	days_to_research = 90
+	tech_department = society_technology
+	timelimit = -1
+	picture = GFX_evt_derelict_interior
+
+	event_scope = ship_event
+
+	requirements = {
+		shipclass_science_ship = 1
+	}
+
+	on_success = {
+		owner = { country_event = { id = stella_tts_fa.3 } }
+	}
+
+	on_fail = {}
+}

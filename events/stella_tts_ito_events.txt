@@ -1,0 +1,120 @@
+# To the Stars content: Underworld Dreams
+# Interlude I: Kugimiya Ito, a police inspector who specialised in missing children, traced
+# vanished teenage girls to D&E Corporation, a front of the then-secret MSY whose chairman,
+# "Fukuzawa Anko", was Sakura Kyouko. He would not back down, so the MSY brought him in as a Trusted
+# Non-Contractee. He learned that his girlfriend Nakanishi Aiko, who vanished after his leukemia was
+# cured, had wished for the cure; they married. Inspired by Hieronym's "To the Stars". The text is
+# original. See docs/TTS_CONTENT.md.
+
+namespace = stella_tts_ito
+
+# Yearly roll (MSY empires keeping magical girls secret).
+country_event = {
+	id = stella_tts_ito.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_valid_civic = civic_tts_msy
+		has_policy_flag = tts_disclosure_veiled
+		years_passed >= 5
+		NOT = { has_country_flag = stella_tts_ito_started }
+	}
+
+	immediate = {
+		random_list = {
+			95 = { }
+			5 = {
+				set_country_flag = stella_tts_ito_started
+				country_event = { id = stella_tts_ito.2 }
+			}
+		}
+	}
+}
+
+# The missing girls case.
+country_event = {
+	id = stella_tts_ito.2
+	title = stella_tts_ito.2.name
+	desc = {
+		trigger = { any_owned_leader = { has_leader_flag = stella_tts_kyouko } }
+		text = stella_tts_ito.2.desc.kyouko
+	}
+	desc = {
+		trigger = { NOT = { any_owned_leader = { has_leader_flag = stella_tts_kyouko } } }
+		text = stella_tts_ito.2.desc
+	}
+	picture = GFX_evt_city_planet
+	is_triggered_only = yes
+
+	# Tell him the truth, and keep him.
+	option = {
+		name = stella_tts_ito.2.a
+		create_leader = {
+			class = official
+			species = owner_main_species
+			name = "NAME_tts_ito"
+			gender = male
+			skill = 2
+			randomize_traits = no
+		}
+		last_created_leader = {
+			set_leader_flag = stella_tts_ito
+			add_trait = { trait = leader_trait_tts_trusted_non_contractee show_message = no }
+		}
+		country_event = { id = stella_tts_ito.3 days = 720 }
+		ai_chance = { factor = 3 }
+	}
+	# Make the case go away.
+	option = {
+		name = stella_tts_ito.2.b
+		add_resource = { influence = -50 }
+		random_list = {
+			60 = { }
+			40 = { country_event = { id = stella_tts_ito.4 days = 180 } }
+		}
+		ai_chance = { factor = 1 }
+	}
+	# Close D&E down.
+	option = {
+		name = stella_tts_ito.2.c
+		add_resource = { energy = -300 unity = 100 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Nakanishi Aiko.
+country_event = {
+	id = stella_tts_ito.3
+	title = stella_tts_ito.3.name
+	desc = stella_tts_ito.3.desc
+	picture = GFX_evt_happy_reunion
+	is_triggered_only = yes
+
+	trigger = {
+		any_owned_leader = { has_leader_flag = stella_tts_ito }
+	}
+
+	option = {
+		name = stella_tts_ito.3.a
+		add_resource = { unity = 150 }
+		random_owned_leader = {
+			limit = { has_leader_flag = stella_tts_ito }
+			add_experience = 300
+		}
+	}
+}
+
+# The story breaks.
+country_event = {
+	id = stella_tts_ito.4
+	title = stella_tts_ito.4.name
+	desc = stella_tts_ito.4.desc
+	picture = GFX_evt_news_room
+	is_triggered_only = yes
+
+	option = {
+		name = stella_tts_ito.4.a
+		add_modifier = { modifier = stella_tts_de_scandal days = 1800 }
+	}
+}

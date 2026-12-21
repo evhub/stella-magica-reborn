@@ -295,3 +295,56 @@ stella_tts_rogue_survey = {
 	country_society_research_produces_mult = 0.05
 	icon = "gfx/interface/icons/planet_modifiers/pm_consecrated_worlds.dds"
 }
+
+# Cephalopods: their staging yards burned in the Saharan Raid.
+stella_tts_yards_burned = {
+	ships_upkeep_mult = 0.20
+	starbase_shipyard_build_speed_mult = -0.50
+	icon = "gfx/interface/icons/planet_modifiers/pm_unrest.dds"
+}
+
+# Cephalopods: demons feeding through supersaturated grief cubes.
+stella_tts_demon_feeding = {
+	ship_fire_rate_mult = -0.20
+	ship_armor_mult = -0.10
+	icon = "gfx/interface/icons/planet_modifiers/pm_unrest.dds"
+}
+
+# A cold war between two magical girl societies.
+stella_tts_magical_cold_war = {
+	intel_encryption_add = 1
+	country_energy_produces_mult = -0.05
+	icon = "gfx/interface/icons/planet_modifiers/pm_unrest.dds"
+}
+
+# The rival society merged on agreed terms.
+stella_tts_smc_merged = {
+	country_grief_cube_produces_mult = 0.10
+	country_trade_produces_mult = 0.05
+	icon = "gfx/interface/icons/planet_modifiers/pm_consecrated_worlds.dds"
+}
+
+# Covert operations against a rival magical girl society.
+stella_tts_smc_sabotaged = {
+	country_energy_produces_mult = -0.10
+	icon = "gfx/interface/icons/planet_modifiers/pm_unrest.dds"
+}
+
+# The rival society folded into ours.
+stella_tts_smc_absorbed = {
+	country_grief_cube_produces_mult = 0.10
+	icon = "gfx/interface/icons/planet_modifiers/pm_consecrated_worlds.dds"
+}
+
+# The D&E story broke.
+stella_tts_de_scandal = {
+	planet_stability_add = -5
+	icon = "gfx/interface/icons/planet_modifiers/pm_unrest.dds"
+}
+
+# Freed Freedom Alliance Elites, learning to live without their implants.
+stella_tts_fa_freed = {
+	army_damage_mult = 0.10
+	planet_stability_add = 2
+	icon = "gfx/interface/icons/planet_modifiers/pm_consecrated_worlds.dds"
+}

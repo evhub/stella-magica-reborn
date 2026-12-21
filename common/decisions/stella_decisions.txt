@@ -98,3 +98,47 @@ decision_tts_armstrong_jumpstrike = {
 		weight = 1
 	}
 }
+
+# To the Stars content: Supersaturated Cubes. Grief cubes filled past capacity, planted on the
+# Cephalopod raiders: demons come through and feed (event stella_tts_silhouette.10). Chitose Yuma's
+# trick, learned from the Southern Group. Once every three years.
+decision_tts_saturated_cubes = {
+	owned_planets_only = yes
+	icon = decision_surreal_visions
+
+	resources = {
+		category = decisions
+		cost = {
+			grief_cube = 100
+			influence = 50
+		}
+	}
+
+	potential = {
+		is_capital = yes
+		owner = { has_country_flag = stella_tts_saturated_known }
+	}
+
+	allow = {
+		custom_tooltip = {
+			fail_text = decision_tts_saturated_no_target
+			has_global_flag = stella_tts_ceph_war
+			exists = event_target:tts_thinker_empire
+			event_target:tts_thinker_empire = {
+				any_owned_fleet = { has_fleet_flag = stella_tts_ceph_raiders }
+			}
+		}
+		owner = { NOT = { has_country_flag = stella_tts_saturated_cooldown } }
+	}
+
+	effect = {
+		owner = {
+			set_timed_country_flag = { flag = stella_tts_saturated_cooldown days = 1080 }
+			country_event = { id = stella_tts_silhouette.10 }
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+	}
+}

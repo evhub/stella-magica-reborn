@@ -1,0 +1,115 @@
+# To the Stars content: Story in Silhouette
+# Interlude 2.5: as a child, Chitose Yuma was taken in by Mikuni Oriko's Southern Group, and learned
+# what Oriko did with grief cubes filled past capacity: they become a door, and demons come through
+# wherever she wanted them. Yuma turned the trick on the group itself. Centuries later (Volume III)
+# she plants supersaturated cubes on alien ships and lets the demons feed. Inspired by Hieronym's
+# "To the Stars". The text is original. See docs/TTS_CONTENT.md.
+
+namespace = stella_tts_silhouette
+
+# Yearly roll: Yuma is serving.
+country_event = {
+	id = stella_tts_silhouette.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_valid_civic = civic_magical_legacy
+		years_passed >= 10
+		NOT = { has_country_flag = stella_tts_silhouette_told }
+		any_owned_leader = { has_leader_flag = stella_tts_yuma }
+	}
+
+	immediate = {
+		random_list = {
+			90 = { }
+			10 = {
+				set_country_flag = stella_tts_silhouette_told
+				country_event = { id = stella_tts_silhouette.2 }
+			}
+		}
+	}
+}
+
+# Yuma tells her story.
+country_event = {
+	id = stella_tts_silhouette.2
+	title = stella_tts_silhouette.2.name
+	desc = {
+		trigger = { any_owned_leader = { has_leader_flag = stella_tts_kana } }
+		text = stella_tts_silhouette.2.desc.kana
+	}
+	desc = {
+		trigger = { NOT = { any_owned_leader = { has_leader_flag = stella_tts_kana } } }
+		text = stella_tts_silhouette.2.desc
+	}
+	picture = GFX_evt_ancient_records
+	is_triggered_only = yes
+
+	# Seal it in the MSY archive.
+	option = {
+		name = stella_tts_silhouette.2.a
+		add_resource = { society_research = 250 }
+		country_event = { id = stella_tts_silhouette.3 days = 60 }
+		ai_chance = { factor = 1 }
+	}
+	# Let people read it.
+	option = {
+		name = stella_tts_silhouette.2.b
+		add_resource = { unity = 250 }
+		country_event = { id = stella_tts_silhouette.3 days = 60 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# What she learned: supersaturated cubes.
+country_event = {
+	id = stella_tts_silhouette.3
+	title = stella_tts_silhouette.3.name
+	desc = stella_tts_silhouette.3.desc
+	picture = GFX_evt_psionic_battle
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = stella_tts_saturated_known
+	}
+
+	option = {
+		name = stella_tts_silhouette.3.a
+		custom_tooltip = stella_tts_silhouette.3.a.tooltip
+	}
+}
+
+# Supersaturated cubes planted on the raiders (decision_tts_saturated_cubes).
+country_event = {
+	id = stella_tts_silhouette.10
+	title = stella_tts_silhouette.10.name
+	desc = stella_tts_silhouette.10.desc
+	picture = GFX_evt_psionic_battle
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { exists = event_target:tts_thinker_empire }
+			event_target:tts_thinker_empire = {
+				random_owned_fleet = {
+					limit = { has_fleet_flag = stella_tts_ceph_raiders }
+					destroy_fleet = this
+				}
+				every_owned_fleet = {
+					limit = { has_fleet_flag = stella_tts_ceph_raiders }
+					add_modifier = { modifier = stella_tts_demon_feeding days = 360 }
+				}
+			}
+		}
+	}
+
+	option = {
+		name = stella_tts_silhouette.10.a
+		# Doors do not always open where you want them.
+		random_list = {
+			85 = { }
+			15 = { country_event = { id = stella_tts_wish.21 days = 30 } }
+		}
+	}
+}

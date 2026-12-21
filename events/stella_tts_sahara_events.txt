@@ -1,0 +1,109 @@
+# To the Stars content: the Saharan Raid
+# In the fic's backstory the Cephalopods' Samsara offensive (2452) ended in a debacle, and Field
+# Marshal Roland Erwynmark saw an opening: the Saharan Raid (2452-53) destroyed a shipyard and a
+# wormhole stabilizer and for a time ended the aliens' ability to sustain offensives. It worked
+# because three fleets under Field Marshal Tomoe Mami arrived in time. Erwynmark was remembered as
+# the Hero of Aurelia and Sahara. Inspired by Hieronym's "To the Stars". The text is original. See
+# docs/TTS_CONTENT.md.
+
+namespace = stella_tts_sahara
+
+# An opening (target empire, after a campaign is defeated: stella_tts_ceph.20). Once per game.
+country_event = {
+	id = stella_tts_sahara.1
+	title = stella_tts_sahara.1.name
+	desc = stella_tts_sahara.1.desc
+	picture = GFX_evt_fleet_good
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_country_flag = stella_tts_sahara_done }
+		exists = capital_scope
+		exists = event_target:tts_thinker_empire
+		event_target:tts_thinker_empire = {
+			exists = capital_scope
+			NOT = { has_global_flag = stella_tts_consensus_won }
+		}
+	}
+
+	immediate = {
+		set_country_flag = stella_tts_sahara_done
+		# Their staging yards: the Thinker system nearest to us.
+		capital_scope = {
+			closest_system = {
+				max_steps = 60
+				use_bypasses = yes
+				limit = { is_owned_by = event_target:tts_thinker_empire }
+				save_global_event_target_as = tts_sahara_system
+			}
+		}
+		if = {
+			limit = { NOT = { exists = event_target:tts_sahara_system } }
+			event_target:tts_thinker_empire = {
+				capital_scope = {
+					solar_system = { save_global_event_target_as = tts_sahara_system }
+				}
+			}
+		}
+	}
+
+	# Strike back.
+	option = {
+		name = stella_tts_sahara.1.a
+		enable_special_project = {
+			name = "TTS_SAHARAN_RAID"
+			location = event_target:tts_sahara_system.star
+			owner = root
+		}
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = stella_tts_sahara.1.b
+		add_resource = { unity = 100 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# The raid (special project TTS_SAHARAN_RAID complete).
+country_event = {
+	id = stella_tts_sahara.2
+	title = stella_tts_sahara.2.name
+	desc = {
+		trigger = { any_owned_leader = { has_leader_flag = stella_tts_mami } }
+		text = stella_tts_sahara.2.desc.mami
+	}
+	desc = {
+		trigger = { NOT = { any_owned_leader = { has_leader_flag = stella_tts_mami } } }
+		text = stella_tts_sahara.2.desc
+	}
+	picture = GFX_evt_space_debris
+	is_triggered_only = yes
+
+	immediate = {
+		# They cannot mount another campaign for a long while (stella_tts_ceph.1 waits for this).
+		remove_global_flag = stella_tts_ceph_cooldown
+		set_timed_global_flag = { flag = stella_tts_ceph_cooldown days = 10800 }
+		if = {
+			limit = { exists = event_target:tts_thinker_empire }
+			event_target:tts_thinker_empire = {
+				add_modifier = { modifier = stella_tts_yards_burned days = 3600 }
+			}
+		}
+	}
+
+	option = {
+		name = stella_tts_sahara.2.a
+		add_resource = { engineering_research = 750 }
+		random_owned_leader = {
+			limit = {
+				leader_class = commander
+				NOT = { has_trait = leader_trait_tts_hero_of_sahara }
+			}
+			weights = {
+				base = 1
+				modifier = { factor = 3 NOT = { has_leader_flag = stella_tts_magical_girl } }
+			}
+			add_trait = { trait = leader_trait_tts_hero_of_sahara show_message = no }
+		}
+	}
+}

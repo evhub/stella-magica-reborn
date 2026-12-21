@@ -511,3 +511,61 @@ leader_trait_tts_rogue_colony_scout = {
 	leader_class = { scientist }
 	ai_weight = 100
 }
+
+# Hero of Sahara: led the raid that burned the Cephalopod staging yards.
+leader_trait_tts_hero_of_sahara = {
+	inline_script = {
+		script = trait/icon
+		CLASS = commander
+		ICON = "GFX_leader_trait_unification_hero"
+		RARITY = veteran
+		COUNCIL = no
+		TIER = none
+	}
+	randomized = no
+	fleet_modifier = {
+		ship_fire_rate_mult = 0.10
+	}
+	leader_class = { commander }
+	ai_weight = 100
+}
+
+# Trusted Non-Contractee: Kugimiya Ito, the inspector the MSY could not scare off, so it let him in.
+leader_trait_tts_trusted_non_contractee = {
+	inline_script = {
+		script = trait/icon
+		CLASS = official
+		ICON = "GFX_leader_trait_curator"
+		RARITY = paragon
+		COUNCIL = yes
+		TIER = none
+	}
+	randomized = no
+	councilor_modifier = {
+		planet_crime_mult = -0.15
+		intel_decryption_add = 1
+	}
+	leader_class = { official }
+	ai_weight = 100
+}
+
+# Freedom Alliance Veteran: Martha Augustina, a magical girl of the losing side, two centuries late.
+leader_trait_tts_fa_veteran = {
+	inline_script = {
+		script = trait/icon
+		CLASS = commander
+		ICON = "GFX_leader_trait_unification_hero"
+		RARITY = paragon
+		COUNCIL = no
+		TIER = none
+	}
+	randomized = no
+	army_modifier = {
+		army_damage_mult = 0.20
+	}
+	fleet_modifier = {
+		ship_hull_mult = 0.05
+	}
+	leader_class = { commander }
+	ai_weight = 100
+}

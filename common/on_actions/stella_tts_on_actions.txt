@@ -69,6 +69,11 @@ on_yearly_pulse_country = {
 		stella_tts_tour.1
 		stella_tts_orpheus.1
 		stella_tts_terra.1
+		stella_tts_silhouette.1
+		stella_tts_smc.1
+		stella_tts_ito.1
+		stella_tts_fa.1
+		stella_tts_akari.1
 	}
 }
 

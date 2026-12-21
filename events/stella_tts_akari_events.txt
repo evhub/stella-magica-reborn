@@ -1,0 +1,86 @@
+# To the Stars content: Manifest Destiny
+# Interlude III: around 2070 the soul mage Akiyama Akari freed Tomoe Mami from a rogue soul mage's
+# love-control by taking it onto herself, and the two became a couple. When the MSY expanded into
+# Korea, radicals bombed their plane; Mami spent nearly all her magic and could not save it. Akari's
+# soul gem decayed while she was linked to Mami's mind. Afterwards Mami asked Homura to help her
+# Reformat herself, sealing the memories away. Inspired by Hieronym's "To the Stars". The text is
+# original. See docs/TTS_CONTENT.md.
+
+namespace = stella_tts_akari
+
+# Yearly roll: Mami is serving.
+country_event = {
+	id = stella_tts_akari.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		years_passed >= 15
+		NOT = { has_country_flag = stella_tts_akari_started }
+		any_owned_leader = { has_leader_flag = stella_tts_mami }
+	}
+
+	immediate = {
+		random_list = {
+			95 = { }
+			5 = {
+				set_country_flag = stella_tts_akari_started
+				country_event = { id = stella_tts_akari.2 }
+			}
+		}
+	}
+}
+
+# A photograph.
+country_event = {
+	id = stella_tts_akari.2
+	title = stella_tts_akari.2.name
+	desc = stella_tts_akari.2.desc
+	picture = GFX_evt_ancient_records
+	is_triggered_only = yes
+
+	# Help her remember.
+	option = {
+		name = stella_tts_akari.2.a
+		country_event = { id = stella_tts_akari.3 days = 60 }
+		ai_chance = { factor = 1 }
+	}
+	# Some doors were closed for a reason.
+	option = {
+		name = stella_tts_akari.2.b
+		add_resource = { unity = 100 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Akari.
+country_event = {
+	id = stella_tts_akari.3
+	title = stella_tts_akari.3.name
+	desc = {
+		trigger = { has_country_flag = stella_tts_homura_allied }
+		text = stella_tts_akari.3.desc.homura
+	}
+	desc = {
+		trigger = { NOT = { has_country_flag = stella_tts_homura_allied } }
+		text = stella_tts_akari.3.desc
+	}
+	picture = GFX_evt_space_funeral
+	is_triggered_only = yes
+
+	trigger = {
+		any_owned_leader = { has_leader_flag = stella_tts_mami }
+	}
+
+	option = {
+		name = stella_tts_akari.3.a
+		add_resource = { unity = 200 }
+		random_owned_leader = {
+			limit = {
+				has_leader_flag = stella_tts_mami
+				NOT = { has_trait = leader_trait_tts_remembers }
+			}
+			add_trait = { trait = leader_trait_tts_remembers show_message = no }
+		}
+	}
+}

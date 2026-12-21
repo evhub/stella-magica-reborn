@@ -468,6 +468,11 @@ country_event = {
 	picture = GFX_evt_debris
 	is_triggered_only = yes
 
+	immediate = {
+		# Their offensive has broken: an opening for a counterattack (stella_tts_sahara).
+		country_event = { id = stella_tts_sahara.1 days = 90 }
+	}
+
 	option = {
 		name = stella_tts_ceph.20.a
 		# The Chitose Yuma Medal, for the commander who held the line.
